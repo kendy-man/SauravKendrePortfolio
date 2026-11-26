@@ -7,12 +7,14 @@ interface Props {
   size?: 'lg' | 'md';
   dark?: boolean;
   explore?: string | false;
-  class?: string;
+  /** Space above and below, in px (the design sets these per section). */
+  mt?: number;
+  mb?: number;
 }
-const { title, id, level = 'h2', size = 'lg', dark = false, explore = '/work', class: cls } = Astro.props;
+const { title, id, level = 'h2', size = 'lg', dark = false, explore = '/work', mt = 0, mb = 0 } = Astro.props;
 const Tag = level;
 ---
-<div class:list={['sh', cls]} id={id}>
+<div class="sh" id={id} style={`margin:${mt}px 0 ${mb}px`}>
   <Tag class:list={['sh-t', size === 'md' && 'sh-t--md']}>{title}</Tag>
   {explore && <a class:list={['btn', dark ? 'btn--secondary-dark' : 'btn--secondary']} href={explore} aria-label={`Explore all ${title.toLowerCase()}`}>Explore</a>}
 </div>

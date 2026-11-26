@@ -42,7 +42,7 @@ const { src, alt = '', label, tint, ink, line, chips = [], aspect = '16 / 9', fr
   }
   .ms--dark { border-bottom: 1px solid var(--dark-border); }
   .ms-inset { position: absolute; inset: 56px 28px 0; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: 0 8px 28px rgba(23,24,26,.12); }
-  .ms-pic { width: 100%; height: 100%; object-fit: cover; object-position: var(--ms-pos); }
+  .ms-inset :global(img), .ms-box :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: var(--ms-pos); }
   .ms--dark.ms--img .ms-inset { inset: 0; border-radius: 0; box-shadow: none; }
   .ms--frame { aspect-ratio: auto; min-height: 300px; padding: 56px 32px 28px; }
   .ms-box {

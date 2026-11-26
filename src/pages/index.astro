@@ -57,7 +57,7 @@ import { resume } from '../data/site';
   </section>
 
   <section id="work" class="container work">
-    <SectionHead title="Product case studies" class="mb-28" explore="/work?cat=product" />
+    <SectionHead title="Product case studies" mb={28} explore="/work?cat=product" />
 
     <ProductCard
       featured
@@ -90,7 +90,7 @@ import { resume } from '../data/site';
       />
     </div>
 
-    <SectionHead id="focused" title="Focused UX work" class="mt-80 mb-16" explore="/work?cat=focused" />
+    <SectionHead id="focused" title="Focused UX work" mt={80} mb={16} explore="/work?cat=focused" />
     <p class="sec-intro">Smaller pieces of work that changed how something behaves. Short reads, but often the decisions I'm proudest of.</p>
     <div class="row row--20">
       <FocusedCard eyebrow="Workflow" title="Intuitive Cost Updating" href="/work/intuitive-cost-updating">
@@ -107,7 +107,7 @@ import { resume } from '../data/site';
       </FocusedCard>
     </div>
 
-    <SectionHead id="consumer" title="Consumer work" level="h3" size="md" class="mt-72 mb-24" explore="/work?cat=consumer" />
+    <SectionHead id="consumer" title="Consumer work" level="h3" size="md" mt={72} mb={24} explore="/work?cat=consumer" />
     <div class="row">
       <ConsumerCard
         eyebrow="B2C · Jio Platforms · Beauty commerce"
@@ -201,11 +201,6 @@ import { resume } from '../data/site';
   .work { padding-bottom: var(--section); }
   .row { display: flex; flex-wrap: wrap; gap: 24px; }
   .row--20 { gap: 20px; }
-  .mb-28 { margin-bottom: 28px; }
-  .mb-16 { margin-bottom: 16px; }
-  .mb-24 { margin-bottom: 24px; }
-  .mt-80 { margin-top: 80px; }
-  .mt-72 { margin-top: 72px; }
   .sec-intro { margin-bottom: 28px; max-width: 600px; color: var(--text-2); }
 
   .research { background: var(--ink); color: var(--dark-text); }
