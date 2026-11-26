@@ -25,6 +25,18 @@
   --dark-muted-2: #B9BAB4;
   --white: #FFFFFF;
 
+  /* Case study template */
+  --seg-bg: #E9E8E1;            /* Skim/Full and Before/After switches */
+  --dash: #A9A79E;              /* dashed outlines: optional steps, "Before", "Next time" */
+  --rule-soft: #ECEBE5;         /* table rows */
+  --red: #B4361C;               /* Rejected */
+  --amber: #8A5A00;             /* Trade-off, Next time */
+  --amber-tint: #F6EBD3;  --amber-ink: #6E4700;
+  --green: #1F7A45;             /* Outcome label */
+  --live: #1F8A4C;              /* Live status dot */
+  --on-accent: #DDE2FA;         /* labels on cobalt */
+  --on-accent-2: #E3E7FB;
+
   /* Work categories: tint, ink, line, dot */
   --product-tint: #E9ECFB;  --product-ink: #3A4BB0;  --product-line: #8C9AE8;  --product-dot: #2B45D4;
   --focused-tint: #EFE9DD;  --focused-ink: #6B5A3A;  --focused-line: #B9A57E;  --focused-dot: #A8884E;

@@ -1,230 +1,130 @@
 ---
-// Case study template: design-reference/CaseStudy.dc.html. HANDOFF.md section 7.3.
-// One template for every case study. The section order is fixed: do not add or reorder.
+// Case study template: canvas board "Case study: Invoicing, 0 to 1" (CaseStudy-a1t1.dc.html).
+// Back link and hero, then a sticky chapter rail with Skim/Full beside the chapters.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Img from '../../components/Img.astro';
-import { block, inline } from '../../lib/rich';
-import { work, nextSlug } from '../../data/work';
+import Shot from '../../components/case/Shot.astro';
+import Block from '../../components/case/Block.astro';
+import { inline } from '../../lib/rich';
+import '../../styles/case-study.css';
 
 export async function getStaticPaths() {
   const all = await getCollection('caseStudies');
-  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, slugs: all.map((e) => e.id) } }));
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-interface Props { entry: CollectionEntry<'caseStudies'>; slugs: string[] }
-const { entry, slugs } = Astro.props;
+interface Props { entry: CollectionEntry<'caseStudies'> }
+const { entry } = Astro.props;
 const d = entry.data;
-
-const tones = {
-  product: { tint: 'var(--product-tint)', ink: 'var(--product-ink)', line: 'var(--product-line)' },
-  focused: { tint: 'var(--focused-tint)', ink: 'var(--focused-ink)', line: 'var(--focused-line)' },
-  consumer: { tint: 'var(--consumer-tint)', ink: 'var(--consumer-ink)', line: 'var(--consumer-line)' },
-  research: { tint: 'var(--research-tint)', ink: 'var(--research-ink)', line: 'var(--research-line)' },
-};
-// The invoicing hero uses the focused (sand) tone in the design; other cases use their category tone.
-const tone = entry.id === 'invoicing-0-to-1' ? tones.focused : tones[d.category];
-
-const nextId = d.next ?? nextSlug(entry.id, slugs);
-const nextEntry = nextId ? (await getCollection('caseStudies')).find((e) => e.id === nextId) : undefined;
-const nextTitle = nextEntry?.data.shortTitle ?? work.find((w) => w.slug === nextId)?.title;
-
-const factList = [
-  ['Role', d.facts.role],
-  ['Team', d.facts.team],
-  ['Timeline', d.facts.timeline],
-  ['Platform', d.facts.platform],
-];
-const pad = (n: number) => String(n + 1).padStart(2, '0');
+const nn = (i: number) => String(i).padStart(2, '0');
+const back = 'M19 12H5M11 6l-6 6 6 6';
 ---
-<Base page="case" autoHide title={d.shortTitle} description={d.description ?? d.intro}>
-  <nav aria-label="Back" class="container cs-back">
-    <a class="btn btn--quiet" href="/work">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work
-    </a>
-  </nav>
+<Base page="case" flush title={d.shortTitle} description={d.description}>
+  <div class="cs" data-mode="full" data-case>
+    <nav class="cs-mbar" aria-label="Case study chapters">
+      <label for="cs-jump" class="sr-only">Jump to a chapter</label>
+      <select id="cs-jump" data-jump>
+        {d.chapters.map((c, i) => <option value={c.id}>{nn(i)} {c.nav}</option>)}
+      </select>
+      <div class="seg" role="group" aria-label="Reading length">
+        <button type="button" data-set="skim" aria-pressed="false">Skim</button>
+        <button type="button" data-set="full" aria-pressed="true" class="on">Full</button>
+      </div>
+    </nav>
 
-  <article class="cs">
-    <!-- 2. Hero -->
-    <header class="container cs-hero">
-      <p class="eyebrow cs-eyebrow">{d.eyebrow}</p>
-      <h1 class="cs-h1" set:html={inline(d.title)} />
-      <p class="cs-intro" set:html={inline(d.intro)} />
-    </header>
+    <header id="top" class="cs-wrap cs-top">
+      <a class="cs-back" href="/work"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={back}></path></svg>All work</a>
 
-    <!-- 3. Facts -->
-    <section aria-label="Project facts" class="container cs-facts-wrap">
+      <div class="cs-intro">
+        <div class="cs-intro-main">
+          <p class="kick">{d.kicker}</p>
+          <h1 class="cs-h1" set:html={inline(d.title)} />
+          <p class="cs-sub" set:html={inline(d.subtitle)} />
+        </div>
+        <div class="card cs-read">
+          <p class="lbl">Read it your way</p>
+          <div class="seg" role="group" aria-label="Reading length">
+            <button type="button" data-set="skim" aria-pressed="false">Skim <span class="min">{d.readTime.skim}</span></button>
+            <button type="button" data-set="full" aria-pressed="true" class="on">Full <span class="min">{d.readTime.full}</span></button>
+          </div>
+          <p class="cs-hint" data-hint>Full: every chapter with its detail, trade-offs and process.</p>
+        </div>
+      </div>
+
+      {d.stats.length > 0 && (
+        <div class="cs-stats">
+          {d.stats.map((s) => (
+            <div class="card cs-stat">
+              <p class="cs-stat-v">{s.value}{s.unit && <> <span>{s.unit}</span></>}</p>
+              <p class="cs-stat-l" set:html={inline(s.label)} />
+            </div>
+          ))}
+        </div>
+      )}
+
       <dl class="cs-facts">
-        {factList.map(([k, v]) => (
-          <div class="cs-fact"><dt class="eyebrow">{k}</dt><dd set:html={inline(v)} /></div>
+        {d.facts.map((f) => (
+          <div><dt class="lbl">{f.label}</dt><dd class:list={[f.live && 'cs-live']} set:html={inline(f.value)} /></div>
         ))}
       </dl>
-    </section>
 
-    <!-- 4. Hero shot -->
-    <section class="container cs-sec" aria-label="Hero shot">
-      <figure>
-        <div class:list={['cs-shot', !d.cover && 'cs-shot--slot']} style={`--tint:${tone.tint};--ink:${tone.ink};--line:${tone.line}`}>
-          {d.cover ? (
-            <div class="cs-shot-in"><Img src={d.cover} alt={d.coverAlt} eager sizes="(min-width: 1240px) 1100px, 92vw" class="cs-shot-img" /></div>
-          ) : (
-            <span>{d.coverLabel}</span>
-          )}
+      <figure class="cs-cover">
+        <div class="cs-cover-panel">
+          {d.cover.src
+            ? <Shot shot={{ src: d.cover.src, alt: d.cover.alt, pins: [], notes: [] }} />
+            : <div class="cs-cover-slot">{d.cover.label}</div>}
         </div>
-        {d.coverCaption && <figcaption class="cs-cap cs-cap--hero" set:html={inline(d.coverCaption)} />}
+        {d.cover.caption && <figcaption set:html={inline(d.cover.caption)} />}
       </figure>
-    </section>
+    </header>
 
-    <!-- 5. The challenge -->
-    <section class="container cs-sec cs-split" aria-labelledby="challenge">
-      <h2 id="challenge" class="h2 cs-split-h">The challenge</h2>
-      <div class="cs-split-b prose" set:html={block(d.challenge)} />
-    </section>
+    <div class="cs-wrap">
+      <div class="cs-layout">
+        <aside class="cs-rail" aria-label="On this page">
+          <div class="seg" role="group" aria-label="Reading length">
+            <button type="button" data-set="skim" aria-pressed="false">Skim <span class="min">{d.readTime.skim.replace(' min', 'm')}</span></button>
+            <button type="button" data-set="full" aria-pressed="true" class="on">Full <span class="min">{d.readTime.full.replace(' min', 'm')}</span></button>
+          </div>
+          <div aria-hidden="true" class="cs-progress"><div data-progress></div></div>
+          <ol class="toc">
+            {d.chapters.map((c, i) => (
+              <li><a href={`#${c.id}`} data-toc={c.id} aria-current={i === 0 ? 'location' : undefined}><span class="n">{nn(i)}</span>{c.nav}</a></li>
+            ))}
+          </ol>
+        </aside>
 
-    <!-- 6. Key decisions -->
-    <section class="container cs-sec" aria-labelledby="decisions">
-      <h2 id="decisions" class="h2 cs-h2">Key decisions</h2>
-      <ol class="cs-decisions">
-        {d.decisions.map((dec, i) => (
-          <li class="cs-dec">
-            <p class="cs-dec-n" aria-hidden="true">{pad(i)}</p>
-            <div class="cs-dec-b">
-              <h3 class="cs-dec-t" set:html={inline(dec.title)} />
-              <div class="prose" set:html={block(dec.body)} />
+        <div class="cs-main">
+          {d.chapters.map((c, i) => (
+            <section id={c.id} class="ch" aria-labelledby={`${c.id}-h`} data-chapter>
+              <p class="kick"><b>{nn(i)}</b> · {c.kicker}</p>
+              <h2 id={`${c.id}-h`} class="ch-h" set:html={inline(c.title)} />
+              {c.lede && <p class="ch-lede" set:html={inline(c.lede)} />}
+              {c.blocks.map((b, bi) => <Block block={b} index={bi} />)}
+              {c.skimNote && (
+                <p class="more only-skim"><span set:html={inline(c.skimNote)} /><button type="button" data-set="full" data-from={c.id}>Read in Full</button></p>
+              )}
+            </section>
+          ))}
+
+          <section class="cs-end" aria-label="Keep exploring">
+            <div class="cs-end-in">
+              <div>
+                <p class="lbl">Keep exploring</p>
+                <p class="cs-end-t">More case studies and focused UX work</p>
+              </div>
+              <div class="cs-end-actions">
+                <a class="btn btn--secondary" href="#top">Back to top</a>
+                <a class="btn btn--primary" href="/work">All work →</a>
+              </div>
             </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <!-- 7. Process -->
-    <section class="container cs-sec" aria-labelledby="process">
-      <h2 id="process" class="h2 cs-h2 cs-h2--32">Process</h2>
-      {d.processIntro && <div class="prose cs-process-intro" set:html={block(d.processIntro)} />}
-      <div class="cs-process">
-        {d.process.map((p) => (
-          <figure class="cs-fig">
-            <div class:list={['cs-fig-media', !p.src && 'cs-fig-media--slot']}>
-              {p.src ? <Img src={p.src} alt={p.alt} sizes="(min-width: 1240px) 400px, (min-width: 760px) 45vw, 92vw" class="cs-fig-img" /> : <span>{p.label ?? p.caption}</span>}
-            </div>
-            <figcaption class="cs-cap">
-              {p.label && <span class="cs-cap-label">{p.label}</span>}
-              <span set:html={inline(p.caption)} />
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-
-    <!-- 8. Results -->
-    <section class="cs-results" data-nav-dark="true" aria-labelledby="results">
-      <div class="container cs-results-in">
-        <h2 id="results" class="h2 cs-split-h">Results</h2>
-        <div class="cs-split-b">
-          {d.results.length > 0 ? (
-            <dl class="cs-metrics">
-              {d.results.map((r) => (
-                <div class="cs-metric"><dt class="cs-metric-v" set:html={inline(r.value)} /><dd class="cs-metric-l" set:html={inline(r.label)} /></div>
-              ))}
-            </dl>
-          ) : (
-            <p class="cs-measuring-empty">No numbers yet. Here is what I'm measuring.</p>
-          )}
-          {d.measuring.length > 0 && (
-            <div class="cs-tracking">
-              <p class="eyebrow">What I'm tracking, and why</p>
-              <ul>
-                {d.measuring.map((m) => (
-                  <li><strong set:html={inline(m.title)} /> <span set:html={inline(m.body)} /></li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {d.resultsNote && <div class="prose cs-results-note" set:html={block(d.resultsNote)} />}
+          </section>
         </div>
       </div>
-    </section>
-
-    <!-- 9. What I'd do differently -->
-    <section class="container cs-sec cs-sec--top cs-split" aria-labelledby="differently">
-      <h2 id="differently" class="h2 cs-split-h">What I'd do differently</h2>
-      <div class="cs-split-b prose" set:html={block(d.differently)} />
-    </section>
-  </article>
-
-  <!-- 10. Next case study -->
-  {nextId && nextTitle && (
-    <section class="container cs-sec" aria-label="Next case study">
-      <a class="cs-next" href={`/work/${nextId}`}>
-        <span class="eyebrow">Next case study</span>
-        <span class="cs-next-t">{nextTitle} <span aria-hidden="true">→</span></span>
-      </a>
-    </section>
-  )}
+    </div>
+  </div>
 </Base>
 
-<style>
-  .cs { font-size: 17px; line-height: 1.65; }
-  .cs-back { padding-top: 24px; }
-  .cs-hero { padding-top: 40px; padding-bottom: 56px; }
-  .cs-eyebrow { margin-bottom: 20px; font-size: 13px; }
-  .cs-h1 { max-width: 960px; font-family: var(--font-head); font-weight: 600; font-size: clamp(36px, 5vw, 68px); line-height: 1.06; letter-spacing: -0.03em; }
-  .cs-intro { margin-top: 28px; max-width: 680px; font-size: 19px; color: var(--text-2); }
-
-  .cs-facts-wrap { padding-bottom: 64px; }
-  .cs-facts { margin: 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
-  .cs-fact { flex: 1 1 220px; padding: 24px 24px 24px 0; }
-  .cs-fact:last-child { padding-right: 0; }
-  .cs-fact dt { margin-bottom: 6px; }
-  .cs-fact dd { margin: 0; font-weight: 500; }
-
-  .cs-sec { padding-bottom: 96px; }
-  .cs-sec--top { padding-top: 96px; }
-
-  .cs-shot { aspect-ratio: 16 / 8; border-radius: var(--r-panel); background: var(--tint); overflow: hidden; position: relative; }
-  .cs-shot--slot { border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; color: var(--ink); text-align: center; padding: 24px; }
-  .cs-shot-in { position: absolute; inset: clamp(20px, 4.5vw, 56px) clamp(20px, 6vw, 80px) 0; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 12px 40px rgba(23,24,26,.14); }
-  .cs-shot-img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  .cs-cap { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  .cs-cap--hero { max-width: 760px; }
-  .cs-cap-label { display: block; font-weight: 600; color: var(--ink); }
-
-  .cs-split { display: flex; flex-wrap: wrap; gap: 32px 80px; }
-  .cs-split-h { flex: 1 1 280px; }
-  .cs-split-b { flex: 2 1 560px; min-width: 0; color: var(--text-2); }
-
-  .cs-h2 { margin-bottom: 40px; }
-  .cs-h2--32 { margin-bottom: 32px; }
-  .cs-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-  .cs-dec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px; }
-  .cs-dec-n { flex: 0 0 auto; font-family: var(--font-head); font-weight: 600; font-size: 44px; line-height: 1; color: var(--accent); min-width: 2ch; }
-  .cs-dec-b { flex: 1 1 520px; min-width: 0; color: var(--text-2); }
-  .cs-dec-t { margin-bottom: 10px; font-family: var(--font-head); font-weight: 600; font-size: 24px; line-height: 1.25; color: var(--ink); }
-
-  .cs-process-intro { max-width: 760px; margin-bottom: 32px; color: var(--text-2); }
-  .cs-process { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 20px; }
-  .cs-fig-media { aspect-ratio: 4 / 3; border-radius: var(--r-media); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
-  .cs-fig-media--slot { border: 1px dashed var(--slot-line); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding: 16px; text-align: center; }
-  .cs-fig-img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-
-  .cs-results { background: var(--ink); color: var(--dark-text); }
-  .cs-results-in { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 40px 80px; }
-  .cs-results .cs-split-b { color: var(--dark-text-2); }
-  .cs-metrics { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; }
-  .cs-metric-v { font-family: var(--font-head); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--dark-text); }
-  .cs-metric-l { margin: 8px 0 0; font-size: 15px; color: var(--dark-muted-2); }
-  .cs-measuring-empty { color: var(--dark-text-2); }
-  .cs-tracking { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--dark-border); }
-  .cs-tracking ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; font-size: 15px; }
-  .cs-tracking strong { display: block; color: var(--dark-text); font-weight: 600; }
-  .cs-results-note { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--dark-border); }
-
-  .cs-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); border-top: 1px solid var(--divider); padding-top: 32px; min-height: 44px; }
-  .cs-next:hover { color: var(--accent); }
-  .cs-next-t { font-family: var(--font-head); font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
-
-  @media (max-width: 600px) {
-    .cs-dec { padding: 24px; }
-    .cs-next-t { font-size: 26px; }
-  }
-</style>
+<script>
+  import { initCaseStudy } from '../../lib/case-study';
+  initCaseStudy();
+</script>
