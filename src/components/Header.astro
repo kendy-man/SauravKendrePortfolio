@@ -1,0 +1,309 @@
+---
+// Site header: design-reference/Header.dc.html. HANDOFF.md section 6.1.
+import { getCollection } from 'astro:content';
+import { buildIndex, contact } from '../data/search';
+import { resume } from '../data/site';
+
+interface Props {
+  page?: 'home' | 'work' | 'case' | 'about';
+  flush?: boolean;
+  autoHide?: boolean;
+}
+const { page = 'home', flush = false, autoHide = false } = Astro.props;
+
+const away = page !== 'home';
+const onWork = page === 'work';
+const onCase = page === 'case';
+const onAbout = page === 'about';
+
+const homeHref = away ? '/' : '#top';
+const workHref = onWork ? '#index' : '/work';
+const aboutHref = onAbout ? '#top' : '/about';
+const cls = ['kh', flush && 'kh-flush', autoHide && 'kh-auto'].filter(Boolean).join(' ');
+
+const cases = await getCollection('caseStudies');
+const index = buildIndex(Object.fromEntries(cases.map((c) => [c.id, c.data.keywords])));
+const searchData = JSON.stringify({ page, index, contact, resume });
+
+const dl = 'M12 4v11M7 10l5 5 5-5M5 20h14';
+---
+<div aria-hidden="true" class="kh-spacer"></div>
+<header class={cls} data-auto-hide={autoHide ? 'true' : undefined}>
+  <div class="kh-in">
+    <a href={homeHref} class="kh-a kh-logo">Kendre.</a>
+
+    <div class="kh-field">
+      <label for="site-search" class="sr-only">Search this site</label>
+      <div class="kh-sf">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input
+          id="site-search"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="search-panel"
+          placeholder="Search work, metrics, sections, or “get help”"
+        />
+        <button type="button" class="kh-clr" aria-label="Clear search" hidden>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <button type="button" class="kh-x kh-nar" aria-label="Close search">Cancel</button>
+      </div>
+
+      <div id="search-panel" class="kh-panel" hidden>
+        <div class="kh-scroll" data-results></div>
+        <div class="kh-foot">
+          <span data-status role="status" aria-live="polite">Searches case studies, metrics, research, experience and sections</span>
+          <span class="kh-wide kh-keys">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
+            <span><kbd>Enter</kbd> open</span>
+            <span><kbd>Esc</kbd> close</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="kh-backdrop" aria-label="Close" tabindex="-1" hidden></button>
+
+    <nav aria-label="Main" class="kh-links kh-wide">
+      <a href={homeHref} class:list={['kh-a', !away && 'kh-cur']} aria-current={!away ? 'page' : undefined}>Home</a>
+      <a href={workHref} class:list={['kh-a', (onWork || onCase) && 'kh-cur']} aria-current={onWork ? 'page' : undefined}>Work</a>
+      <a href={aboutHref} class:list={['kh-a', onAbout && 'kh-cur']} aria-current={onAbout ? 'page' : undefined}>About</a>
+      <a href={resume.href} download={resume.filename} class="kh-cta" data-resume>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={dl}></path></svg>Résumé
+      </a>
+    </nav>
+
+    <div class="kh-icons kh-nar">
+      <button type="button" class="kh-ib" aria-label="Search this site" data-expand>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </button>
+      <a href={resume.href} download={resume.filename} class="kh-ib" aria-label="Download résumé" data-resume>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={dl}></path></svg>
+      </a>
+      <button type="button" class="kh-ib kh-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu>
+        <svg class="kh-i-open" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="kh-i-close" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <nav id="site-menu" aria-label="Main" class="kh-menu kh-nar" hidden>
+      <a href={homeHref} class="kh-mi" aria-current={!away ? 'page' : undefined}>Home</a>
+      <a href={workHref} class="kh-mi" aria-current={onWork ? 'page' : undefined}>Work</a>
+      <a href={aboutHref} class="kh-mi" aria-current={onAbout ? 'page' : undefined}>About</a>
+      <a href={resume.href} download={resume.filename} class="kh-mi-cta" data-resume>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={dl}></path></svg>Download résumé
+      </a>
+    </nav>
+
+    <div class="kh-pop" role="status" aria-live="polite" hidden>
+      <div class="kh-pop-top">
+        <span aria-hidden="true" class="kh-pop-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={dl}></path></svg>
+        </span>
+        <div class="kh-pop-body">
+          <p class="kh-pop-title">Résumé of Saurav Kendre is downloading</p>
+          <p class="kh-pop-sub">Not started? <a href={resume.href} download={resume.filename} data-resume-again>Download again</a></p>
+          <p class="kh-pop-file">{resume.filename}</p>
+        </div>
+        <button type="button" class="kh-pop-x" aria-label="Close" data-close-pop>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="kh-pop-connect">
+        <p>Connect with me</p>
+        <div>
+          <a class="kh-soc" href={contact.linkedin} target="_blank" rel="noopener">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>LinkedIn ↗
+          </a>
+          <a class="kh-soc" href={`mailto:${contact.email}`}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email
+          </a>
+          <button type="button" class="kh-soc" data-copy-email data-label="Copy email" data-done="Email copied">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span>Copy email</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<script type="application/json" id="search-data" set:html={searchData} />
+
+<style is:global>
+  .kh-spacer { height: 64px; }
+  .kh { position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: var(--ink); font-size: 16px; line-height: 1.6; }
+  .kh::before, .kh::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 40px);
+    pointer-events: none; z-index: -1;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0,0,0,.5) 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0,0,0,.5) 75%, transparent 100%);
+  }
+  .kh::before { -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); background: rgba(245,244,239,.72); }
+  .kh::after { background: rgba(23,24,26,.72); opacity: 0; transition: opacity .3s ease; }
+  .kh-flush::before, .kh-flush::after { height: 100%; -webkit-mask-image: none; mask-image: none; }
+  .kh-flush::before { background: rgba(245,244,239,.94); }
+  .kh-dark::before { background: rgba(23,24,26,.2); }
+  .kh-dark::after { opacity: 1; }
+  .kh-auto { transition: transform .3s ease; }
+  .kh-hid { transform: translateY(-110%); }
+  .kh-hid:focus-within { transform: none; }
+
+  .kh-in {
+    position: relative; max-width: var(--container); margin: 0 auto; height: 64px; padding: 0 32px;
+    display: flex; gap: 24px; align-items: center; justify-content: space-between;
+  }
+  .kh-a { color: var(--ink); text-decoration: none; transition: color .25s ease; }
+  .kh-a:hover { color: var(--accent); }
+  .kh-logo { flex: none; font-family: var(--font-head); font-weight: 700; font-size: 17px; }
+  .kh-cur { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; font-weight: 600; }
+  .kh-links { display: flex; gap: 22px; align-items: center; font-size: 14px; flex: none; }
+  .kh-links .kh-a { min-height: 44px; display: inline-flex; align-items: center; }
+  .kh-cta {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 14px;
+    border-radius: var(--r-pill); font-weight: 500; text-decoration: none;
+    color: var(--white); background: var(--ink); transition: color .25s ease, background-color .25s ease;
+  }
+  .kh-cta:hover { color: var(--white); background: var(--accent); }
+  .kh-icons { display: flex; gap: 8px; align-items: center; flex: none; }
+
+  .kh-field { position: relative; z-index: 46; flex: 1 1 200px; max-width: 440px; min-width: 0; }
+  .kh-sf {
+    display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 14px; border-radius: var(--r-pill);
+    border: 1px solid rgba(23,24,26,.14); background: rgba(255,255,255,.55); color: var(--muted);
+    transition: border-color .25s ease, box-shadow .15s ease, background-color .25s ease;
+  }
+  .kh-sf:focus-within { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 4px rgba(43,69,212,.14); }
+  .kh-sf input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; padding: 8px 0; outline: none; color: var(--ink); }
+  .kh-sf input::placeholder { color: var(--placeholder-text); }
+  .kh-clr { flex: none; width: 28px; height: 28px; border: 0; border-radius: var(--r-pill); cursor: pointer; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); color: var(--text-2); }
+  .kh-clr[hidden] { display: none; }
+  .kh-x { flex: none; height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; align-items: center; display: flex; }
+
+  .kh-ib {
+    width: 40px; height: 40px; padding: 0; border-radius: var(--r-pill); display: flex; text-decoration: none;
+    border: 1px solid rgba(23,24,26,.14); background: rgba(255,255,255,.55); color: var(--ink);
+    align-items: center; justify-content: center; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .kh-ib:hover { background: var(--white); color: var(--ink); }
+  .kh-ib:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(43,69,212,.14); }
+  .kh-menu-btn { position: relative; z-index: 47; }
+  .kh-menu-btn .kh-i-close, .kh-menu-btn[aria-expanded='true'] .kh-i-open { display: none; }
+  .kh-menu-btn[aria-expanded='true'] .kh-i-close { display: block; }
+
+  /* Dark variant, over [data-nav-dark] sections */
+  .kh-dark .kh-a { color: var(--dark-text); }
+  .kh-dark .kh-a:hover { color: var(--product-line); }
+  .kh-dark .kh-cta { color: var(--ink); background: var(--dark-text); }
+  .kh-dark .kh-cta:hover { color: var(--white); background: var(--accent); }
+  .kh-dark .kh-sf { border-color: rgba(245,244,239,.22); background: rgba(245,244,239,.08); color: var(--dark-muted-2); }
+  .kh-dark .kh-sf input { color: var(--dark-text); }
+  .kh-dark .kh-sf input::placeholder { color: var(--dark-muted); }
+  .kh-dark .kh-sf:focus-within { background: rgba(245,244,239,.14); border-color: var(--product-line); box-shadow: 0 0 0 4px rgba(140,154,232,.22); }
+  .kh-dark .kh-clr { background: rgba(245,244,239,.16); color: var(--dark-text); }
+  .kh-dark .kh-ib { border-color: rgba(245,244,239,.22); background: rgba(245,244,239,.08); color: var(--dark-text); }
+  .kh-dark .kh-ib:hover { background: rgba(245,244,239,.16); }
+  .kh-dark :focus-visible { outline-color: var(--dark-text); }
+
+  /* Search panel */
+  .kh-panel {
+    position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px)); background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow-pop);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .kh-panel[hidden] { display: none; }
+  .kh-scroll { max-height: min(560px, 70vh); overflow-y: auto; padding: 8px; }
+  .kh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid var(--surface-muted); background: var(--surface-foot); font-size: 13px; color: var(--muted); }
+  .kh-keys { display: flex; gap: 14px; }
+  .kh-keys kbd { font-family: inherit; padding: 1px 6px; border: 1px solid var(--divider); border-radius: 5px; background: var(--white); }
+  .kh-label { margin: 0; padding: 10px 12px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .kh-try { padding: 12px 12px 4px; }
+  .kh-try .kh-label { padding: 0 0 10px; }
+  .kh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kh-chip { border: 0; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .kh-chip:hover { background: var(--border); }
+  .kh-res { display: flex; gap: 14px; align-items: center; min-height: 56px; padding: 8px 12px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+  .kh-res:hover { color: var(--ink); }
+  .kh-res[aria-selected='true'] { background: var(--surface-soft); }
+  .kh-res:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .kh-res-ic { flex: none; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .kh-res-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .kh-res-t { font-weight: 600; font-size: 15px; line-height: 1.35; }
+  .kh-res-t mark { background: var(--accent-soft); color: var(--ink); border-radius: 3px; }
+  .kh-res-d { font-size: 13px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kh-res-k { flex: none; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .kh-none { padding: 28px 16px; text-align: center; }
+  .kh-none-t { margin: 0; font-family: var(--font-head); font-weight: 600; font-size: 20px; }
+  .kh-none p + p { margin: 8px auto 16px; max-width: 420px; font-size: 15px; color: var(--muted); }
+  .kh-help { margin: 4px 4px 8px; padding: 22px 24px; border-radius: 16px; background: var(--accent); color: var(--white); display: flex; flex-direction: column; gap: 14px; }
+  .kh-help-t { margin: 0; font-family: var(--font-head); font-weight: 600; font-size: 22px; line-height: 1.2; }
+  .kh-help-s { margin: 4px 0 0; font-size: 15px; color: var(--accent-soft); }
+  .kh-help-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); }
+  .kh-help-row > span:first-child { flex: 0 0 88px; font-size: 14px; color: var(--accent-soft); }
+  .kh-help-row > :nth-child(2) { flex: 1 1 160px; font-weight: 600; color: var(--white); overflow-wrap: anywhere; }
+  .kh-help-row a:hover { color: var(--accent-soft); }
+  .kh-help button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid rgba(255,255,255,.6); background: transparent; color: var(--white); font: inherit; font-size: 14px; cursor: pointer; }
+  .kh-help :focus-visible { outline-color: var(--white); }
+
+  .kh-backdrop { position: fixed; inset: 0; z-index: 45; border: 0; padding: 0; margin: 0; background: transparent; cursor: default; }
+  .kh-backdrop[hidden] { display: none; }
+  .kh-backdrop.is-search { background: rgba(23,24,26,.32); }
+  .kh-backdrop.is-menu { background: rgba(23,24,26,.12); }
+
+  /* Mobile menu */
+  .kh-menu {
+    position: absolute; top: calc(100% + 8px); right: 16px; z-index: 47; width: min(320px, calc(100vw - 32px));
+    padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+    box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 2px;
+  }
+  .kh-menu[hidden] { display: none; }
+  .kh-mi { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 500; }
+  .kh-mi:hover { background: var(--surface-soft); color: var(--ink); }
+  .kh-mi[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .kh-mi-cta { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: var(--r-pill); background: var(--ink); color: var(--white); text-decoration: none; font-size: 16px; font-weight: 500; }
+  .kh-mi-cta:hover { background: var(--accent); color: var(--white); }
+
+  /* Résumé toast */
+  .kh-pop {
+    position: absolute; top: calc(100% + 8px); right: 32px; z-index: 47; width: min(380px, calc(100vw - 32px));
+    padding: 20px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--r-card);
+    box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 16px; animation: khIn .18s ease-out;
+  }
+  .kh-pop[hidden] { display: none; }
+  @keyframes khIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .kh-pop-top { display: flex; gap: 14px; align-items: flex-start; }
+  .kh-pop-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-tint); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .kh-pop-body { flex: 1 1 auto; min-width: 0; }
+  .kh-pop-title { font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .kh-pop-sub { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .kh-pop-sub a { font-weight: 600; }
+  .kh-pop-file { margin-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .kh-pop-x { flex: none; width: 32px; height: 32px; margin: -4px -4px 0 0; border: 0; border-radius: var(--r-pill); background: var(--surface-soft); color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .kh-pop-connect { padding-top: 16px; border-top: 1px solid var(--surface-muted); }
+  .kh-pop-connect > p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .kh-pop-connect > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kh-soc { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--divider); background: var(--white); color: var(--ink); text-decoration: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .kh-soc:hover { border-color: var(--ink); color: var(--ink); }
+
+  @media (min-width: 1024px) { .kh-nar { display: none !important; } }
+  @media (max-width: 1023px) {
+    .kh-wide { display: none !important; }
+    .kh-field { display: none; }
+    .kh-sx .kh-field { display: block; flex: 1 1 auto; max-width: none; }
+    .kh-sx .kh-logo, .kh-sx .kh-icons { display: none; }
+  }
+  @media (max-width: 600px) { .kh-in { padding: 0 20px; } .kh-pop { right: 16px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .kh-auto, .kh::after, .kh-a, .kh-cta, .kh-sf, .kh-ib { transition: none; }
+    .kh-pop { animation: none; }
+  }
+</style>
+
+<script>
+  import { initHeader } from '../lib/header';
+  initHeader();
+</script>

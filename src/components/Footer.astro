@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="container site-footer">
+  <span>© {year} Saurav Kendre · Mumbai</span>
+  <span>{site.domain}</span>
+</footer>
+
+<style>
+  .site-footer {
+    padding-bottom: 48px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    font-size: 14px; color: var(--muted);
+  }
+</style>

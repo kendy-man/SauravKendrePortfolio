@@ -1,0 +1,33 @@
+---
+// HANDOFF.md section 6.2. Appears at the end of every page.
+import { person } from '../data/site';
+interface Props { copyEmail?: boolean }
+const { copyEmail = false } = Astro.props;
+---
+<section id="contact" class="container contact-wrap" aria-labelledby="contact-title">
+  <div class="contact">
+    <h2 id="contact-title" class="contact-title">Have a product that should be simpler than it is? Let's talk.</h2>
+    <div class="contact-actions">
+      <a class="btn btn--white" href={`mailto:${person.email}`}>Email ↗</a>
+      <a class="btn btn--white-outline" href={person.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+      {copyEmail && (
+        <button type="button" class="btn btn--white-outline" data-copy-email data-label="Copy email" data-done="Email copied"><span>Copy email</span></button>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-wrap { padding-bottom: 72px; }
+  .contact {
+    background: var(--accent); color: var(--white); border-radius: var(--r-panel);
+    padding: clamp(32px, 4.5vw, 56px);
+    display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between;
+  }
+  .contact-title {
+    flex: 1 1 520px;
+    font-family: var(--font-head); font-weight: 600; font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15; letter-spacing: -0.02em;
+  }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

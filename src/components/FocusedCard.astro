@@ -1,0 +1,32 @@
+---
+// Focused UX card: eyebrow, title, Problem, Impact, then a Read or Prototype link.
+interface Props {
+  eyebrow: string;
+  title: string;
+  href: string;
+  external?: boolean;
+}
+const { eyebrow, title, href, external = false } = Astro.props;
+---
+<article class="card fc">
+  <p class="eyebrow">{eyebrow}</p>
+  <h3 class="fc-title">{title}</h3>
+  <p class="fc-line"><strong>Problem.</strong> <slot name="problem" /></p>
+  <p class="fc-line"><strong>Impact.</strong> <slot name="impact" /></p>
+  {external ? (
+    <a class="fc-link" href={href} target="_blank" rel="noopener" aria-label={`${title}: open the prototype (new tab)`}>Prototype ↗</a>
+  ) : (
+    <a class="fc-link" href={href} aria-label={`${title}: read`}>Read →</a>
+  )}
+</article>
+
+<style>
+  .fc {
+    flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card-sm);
+    padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .fc-title { font-family: var(--font-head); font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .fc-line { font-size: 15px; color: var(--text-2); }
+  .fc-line strong { color: var(--ink); }
+  .fc-link { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+</style>

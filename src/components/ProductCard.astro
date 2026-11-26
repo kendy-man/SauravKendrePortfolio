@@ -1,0 +1,61 @@
+---
+// Product card (image on top) and featured card (horizontal). HANDOFF.md section 6.4.
+import MediaSlot from './MediaSlot.astro';
+
+interface Props {
+  href: string;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  chips?: string[];
+  media: { src?: string; alt?: string; label: string; tint: string; ink: string; line?: string };
+  featured?: boolean;
+  ariaLabel?: string;
+}
+const { href, eyebrow, title, desc, chips = [], media, featured = false, ariaLabel } = Astro.props;
+---
+{featured ? (
+  <a class="card pc pc--featured" href={href}>
+    <div class="pc-media">
+      <MediaSlot {...media} chips={chips} frame sizes="(min-width: 1240px) 420px, 90vw" />
+    </div>
+    <div class="pc-body pc-body--featured">
+      <p class="eyebrow">{eyebrow}</p>
+      <h3 class="pc-title pc-title--featured">{title}</h3>
+      <p class="pc-desc">{desc}</p>
+      <p class="pc-more">Read the case study →</p>
+    </div>
+  </a>
+) : (
+  <a class="card pc" href={href} aria-label={ariaLabel}>
+    <MediaSlot {...media} chips={chips} sizes="(min-width: 1240px) 600px, 95vw" />
+    <div class="pc-body">
+      <p class="eyebrow">{eyebrow}</p>
+      <div class="pc-row">
+        <h3 class="pc-title">{title}</h3>
+        <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
+      <p class="pc-desc">{desc}</p>
+    </div>
+  </a>
+)}
+
+<style>
+  .pc {
+    flex: 1 1 420px; text-decoration: none; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .pc:hover { color: var(--ink); }
+  .pc--featured { flex-direction: row; flex-wrap: wrap; margin-bottom: 24px; }
+  .pc-media { flex: 1 1 560px; display: flex; }
+  .pc-media > :global(*) { flex: 1 1 auto; }
+  .pc-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .pc-body--featured { flex: 1 1 380px; padding: 32px; gap: 12px; }
+  .pc-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .pc-title { font-family: var(--font-head); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+  .pc-title--featured { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+  .pc-desc { color: var(--text-2); }
+  .pc-more { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px; color: var(--accent); }
+  .pc:hover .pc-more { color: var(--accent-hover); }
+</style>
