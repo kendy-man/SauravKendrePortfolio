@@ -27,6 +27,8 @@ const shot = z.object({
   notes: z.array(note).default([]),
 });
 
+const fig = z.object({ src: z.string(), alt: z.string().default(''), caption: z.string().optional(), tag: z.string().optional() });
+
 const base = { full: z.boolean().optional(), title: z.string().optional() }; // full: only shown in Full mode; title: sub heading
 
 const block = z.discriminatedUnion('type', [
@@ -57,6 +59,36 @@ const block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('figureNotes'), ...base, shot }),
   z.object({ type: z.literal('chips'), ...base, items: z.array(z.string()) }),
   z.object({ type: z.literal('callout'), ...base, body: z.string() }),
+  // Blocks used by the cases migrated from the live site
+  z.object({ type: z.literal('text'), ...base, paras: z.array(z.string()) }),
+  z.object({ type: z.literal('label'), ...base, text: z.string() }),
+  z.object({ type: z.literal('figs'), ...base, cols: z.number().default(1), items: z.array(fig) }),
+  z.object({
+    type: z.literal('points'), ...base, cols: z.number().default(2),
+    items: z.array(z.object({ title: z.string(), body: z.array(z.string()).default([]), tag: z.string().optional(), foot: z.string().optional() })),
+  }),
+  z.object({ type: z.literal('video'), ...base, label: z.string(), href: z.string().url(), host: z.string().default(''), caption: z.string().optional() }),
+  z.object({
+    type: z.literal('steps'), ...base, intro: z.string().optional(), foot: z.string().optional(), tone: z.enum(['before', 'after']).optional(),
+    items: z.array(z.object({ title: z.string(), where: z.string().optional(), mood: z.string().optional() })),
+  }),
+  z.object({ type: z.literal('quotes'), ...base, items: z.array(z.object({ body: z.string(), by: z.string().default(''), note: z.string().optional() })) }),
+  z.object({ type: z.literal('stats'), ...base, chain: z.boolean().optional(), items: z.array(z.object({ value: z.string(), label: z.string() })) }),
+  z.object({
+    type: z.literal('people'), ...base,
+    items: z.array(z.object({
+      name: z.string(), role: z.string(), quote: z.string().optional(), body: z.string().optional(),
+      groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      foot: z.string().optional(), footLabel: z.string().optional(),
+    })),
+  }),
+  z.object({ type: z.literal('list'), ...base, items: z.array(z.string()) }),
+  z.object({ type: z.literal('facts'), ...base, items: z.array(z.object({ label: z.string(), value: z.string() })) }),
+  z.object({
+    type: z.literal('metrics'), ...base,
+    items: z.array(z.object({ title: z.string(), delta: z.string(), body: z.string(), before: z.string(), after: z.string() })),
+  }),
   z.object({
     type: z.literal('panel'), ...base,
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
@@ -83,9 +115,11 @@ const caseStudies = defineCollection({
     kicker: z.string(),
     title: z.string(),
     subtitle: z.string(),
-    readTime: z.object({ skim: z.string(), full: z.string() }),
+    readTime: z.object({ skim: z.string(), full: z.string() }).default({ skim: '', full: '' }),
     stats: z.array(z.object({ value: z.string(), unit: z.string().optional(), label: z.string() })).default([]),
     facts: z.array(z.object({ label: z.string(), value: z.string(), live: z.boolean().optional() })),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // prototype and Figma links under the intro
+    placeholder: z.boolean().optional(),   // a page waiting for Saurav's content
     cover: z.object({ src: z.string().optional(), alt: z.string().default(''), caption: z.string().optional(), label: z.string().default('Hero shot') }),
 
     // Chapters, in order. The rail and the mobile picker are built from these.
