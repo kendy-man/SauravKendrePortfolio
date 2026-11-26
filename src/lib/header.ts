@@ -3,7 +3,7 @@
 import type { SearchItem, SearchType } from '../data/search';
 
 interface Data {
-  page: 'home' | 'work' | 'case' | 'about';
+  page: 'home' | 'work' | 'case' | 'about' | 'other';
   index: SearchItem[];
   contact: { email: string; linkedin: string; linkedinLabel: string; basedIn: string };
   resume: { href: string; filename: string };
@@ -208,6 +208,11 @@ export function initHeader() {
 
   function go(it: Row) {
     if (it.resume) { triggerResume(); setOpen(false); return; }
+    if (data.page === 'work' && it.workId) {
+      setOpen(false);
+      window.dispatchEvent(new CustomEvent('work:find', { detail: it.workId }));
+      return;
+    }
     if (it.ext) { window.open(it.to, '_blank', 'noopener'); setOpen(false); return; }
     if (it.to.startsWith('#')) {
       setOpen(false);
@@ -240,7 +245,7 @@ export function initHeader() {
     if (row) {
       const it = flat[Number(row.dataset.idx)];
       if (it?.resume) { showPop(); setOpen(false); return; }  // the link's own download runs
-      if (it && it.to.startsWith('#')) { e.preventDefault(); go(it); return; }
+      if (it && (it.to.startsWith('#') || (data.page === 'work' && it.workId))) { e.preventDefault(); go(it); return; }
       setTimeout(() => setOpen(false), 0);
     }
   });

@@ -1,0 +1,336 @@
+---
+// Work index: design-reference/Work.dc.html. Every item is rendered once as a card and a list row;
+// the script filters, sorts, groups and switches views, and keeps the state in the URL.
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { work, categories, workHref, type Category } from '../data/work';
+
+const cats = (Object.keys(categories) as Category[]).map((id) => ({ id, ...categories[id] }));
+const desc: Record<Category, string> = {
+  product: 'New products, complex systems, large redesigns.',
+  focused: 'Short reads on single decisions that changed how something behaves.',
+  consumer: 'B2C products at Jio Platforms.',
+  research: 'Studies from IDC, IIT Bombay, plus design exercises and concepts outside my day job.',
+};
+const shortLabel: Record<Category, string> = { product: 'Product', focused: 'Focused UX', consumer: 'Consumer', research: 'Research & exploration' };
+const topics = ['AI', 'Dashboards', 'Workflows', 'Finance and tax', 'Information architecture', 'Interaction design', 'Design systems', 'Commerce', 'Usability', 'Field research'];
+const ctxLabel = { b2b: 'B2B SaaS', b2c: 'B2C', academic: 'Academic' } as const;
+const meta = (w: (typeof work)[number]) =>
+  w.context === 'academic' ? w.where : w.where ? `${ctxLabel[w.context]} · ${w.where}` : ctxLabel[w.context];
+const count = (c: Category) => work.filter((w) => w.category === c).length;
+const total = work.length;
+const arrow = 'M5 12h14M13 6l6 6-6 6';
+const ext = 'M8 16L16 8M9 8h7v7';
+---
+<Base page="work" flush title="All work" description="Every project by Saurav Kendre: product case studies, focused UX work, consumer apps, research and design exercises.">
+  <section id="top" class="container w-hero">
+    <p class="eyebrow">Work index · {total} pieces</p>
+    <h1 class="w-h1">Everything I've worked on, big and small.</h1>
+    <p class="w-lede">Full product case studies sit next to single decisions, consumer apps and research. Filter by what you care about, or switch to the list for a quick scan.</p>
+  </section>
+
+  <div id="index" class="fbar" data-work>
+    <div class="container fbar-in">
+      <div class="fbar-row">
+        <div class="w-tabs" role="group" aria-label="Category">
+          <button type="button" class="tab tab-on" aria-pressed="true" data-cat="all">All <span class="n" data-count="all">{total}</span></button>
+          {cats.map((c) => (
+            <button type="button" class="tab" aria-pressed="false" data-cat={c.id}><span class="sq" aria-hidden="true" style={`background:var(--${c.id}-dot)`}></span>{shortLabel[c.id]} <span class="n" data-count={c.id}>{count(c.id)}</span></button>
+          ))}
+        </div>
+
+        <div class="w-dd">
+          <button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu" data-dd>
+            <span class="sr-only">Category: </span>
+            <span class="sq" aria-hidden="true" data-dd-dot hidden></span>
+            <span class="lbl" data-dd-label>All</span>
+            <span class="n" data-dd-count>{total}</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <button type="button" class="dd-scrim" aria-label="Close category menu" data-dd-close hidden></button>
+          <div id="cat-menu" class="dd-menu" role="group" aria-label="Category" hidden>
+            <button type="button" class="ddi ddi-on" aria-pressed="true" data-cat="all"><span class="sq" aria-hidden="true" style="background:transparent"></span><span class="ddi-l">All</span><span class="n" data-count="all">{total}</span></button>
+            {cats.map((c) => (
+              <button type="button" class="ddi" aria-pressed="false" data-cat={c.id}><span class="sq" aria-hidden="true" style={`background:var(--${c.id}-dot)`}></span><span class="ddi-l">{shortLabel[c.id]}</span><span class="n" data-count={c.id}>{count(c.id)}</span></button>
+            ))}
+          </div>
+        </div>
+
+        <div class="fbar-tools">
+          <button type="button" class="fbtn fbtn-on" aria-label="Filters" aria-expanded="true" aria-controls="filter-row" data-filters>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+            <span class="ftext">Filters</span>
+            <span class="fbadge" data-fbadge hidden>0</span>
+          </button>
+          <div class="vgroup" role="group" aria-label="View">
+            <button type="button" class="vbtn vbtn-on" aria-pressed="true" aria-label="Thumbnail view" data-view="grid"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></button>
+            <button type="button" class="vbtn" aria-pressed="false" aria-label="List view" data-view="list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"></path></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="filter-row" class="frow" data-frow>
+        <div class="frow-topics">
+          <span id="topic-label" class="flabel">Topic</span>
+          <div class="scroll chipsrow" role="group" aria-labelledby="topic-label">
+            {topics.map((t) => <button type="button" class="fchip" aria-pressed="false" data-topic={t}>{t} <span class="n" data-tcount></span></button>)}
+          </div>
+        </div>
+        <div class="frow-sel">
+          <div class="selwrap">
+            <label for="ctx-select" class="flabel">Context</label>
+            <div class="selbox">
+              <select id="ctx-select" class="sel" data-ctx>
+                <option value="all">All</option>
+                <option value="b2b">B2B SaaS</option>
+                <option value="b2c">B2C</option>
+                <option value="academic">Academic</option>
+              </select>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </div>
+          </div>
+          <div class="selwrap">
+            <label for="sort-select" class="flabel">Sort</label>
+            <div class="selbox">
+              <select id="sort-select" class="sel" data-sort>
+                <option value="curated">Curated</option>
+                <option value="short">Quick reads first</option>
+                <option value="deep">Full case studies first</option>
+                <option value="az">A to Z</option>
+              </select>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container w-main" data-work-main>
+    <div class="w-status">
+      <p aria-live="polite" class="w-shown">Showing <strong data-shown>{total}</strong> of {total}</p>
+      <span class="w-pills" data-pills></span>
+      <button type="button" class="linkbtn" data-clear hidden>Clear all</button>
+    </div>
+
+    <div class="w-results" data-results data-mode="grid">
+      {[...cats.map((c) => ({ key: c.id, cat: c })), { key: 'flat', cat: undefined }].map(({ key, cat }) => (
+        <section class="wsec" data-sec={key} hidden={key === 'flat'} aria-labelledby={cat ? `sec-${key}` : undefined} aria-label={cat ? undefined : 'Results'}>
+          {cat && (
+            <div class="wsec-h">
+              <h2 id={`sec-${key}`}><span class="sq sq-12" aria-hidden="true" style={`background:var(--${key}-dot)`}></span>{cat.group} <span class="wsec-n" data-sec-count>{count(cat.id)}</span></h2>
+              <p>{desc[cat.id]}</p>
+            </div>
+          )}
+          <div class="lhead" aria-hidden="true"><span>No.</span><span></span><span>Project</span><span>Category</span><span>Context</span><span>Format</span><span></span></div>
+          <ul class="witems" data-list={key}>
+            {cat && work.map((w, i) => w.category === cat.id && (
+              <li class="wi" id={`w-${w.id}`} tabindex="-1" data-id={w.id} data-cat={w.category} data-ctx={w.context} data-fmt={w.format} data-title={w.title} data-order={i} data-topics={w.topics.join('|')}>
+                <a class="wcard" href={workHref(w)} target={w.external ? '_blank' : undefined} rel={w.external ? 'noopener' : undefined} aria-label={`${w.title}, ${w.external ? 'open prototype (opens in a new tab)' : 'read'}`}>
+                  <div class="wcard-media" style={`background:var(--${w.category}-tint)`}>
+                    <span class="wcard-fmt">{w.format}{w.external && ' ↗'}</span>
+                    {w.cover
+                      ? <div class="wcard-img"><Img src={w.cover} alt="" sizes="(min-width: 1240px) 360px, (min-width: 700px) 45vw, 90vw" widths={[480, 800, 1200]} /></div>
+                      : <div class="wcard-slot" style={`border-color:var(--${w.category}-line);color:var(--${w.category}-ink)`}>{w.shot}</div>}
+                  </div>
+                  <div class="wcard-body">
+                    <p class="wcard-meta"><span class="sq sq-8" aria-hidden="true" style={`background:var(--${w.category}-dot)`}></span>{meta(w)}</p>
+                    <div class="wcard-th">
+                      <h3>{w.title}</h3>
+                      <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={w.external ? ext : arrow}></path></svg></span>
+                    </div>
+                    <p class="wcard-desc">{w.desc}</p>
+                    {w.outcome && <p class="wcard-out">{w.outcome}</p>}
+                    <p class="wcard-topics">{w.topics.join(' · ')}</p>
+                  </div>
+                </a>
+                <a class="lrow" href={workHref(w)} target={w.external ? '_blank' : undefined} rel={w.external ? 'noopener' : undefined} aria-label={`${w.title}, ${w.external ? 'open prototype (opens in a new tab)' : 'read'}`}>
+                  <span class="lnum" data-num></span>
+                  <span class="lthumb" aria-hidden="true" style={`background:var(--${w.category}-tint)`}>
+                    {w.cover
+                      ? <Img src={w.cover} alt="" sizes="84px" widths={[480]} />
+                      : <span class="lthumb-slot" style={`border-color:var(--${w.category}-line)`}></span>}
+                  </span>
+                  <span class="ltext">
+                    <span class="ltitle">{w.title}</span>
+                    <span class="ldesc">{w.desc}</span>
+                    <span class="lsub">{shortLabel[w.category]} · {w.format}{w.external && ' ↗'}</span>
+                  </span>
+                  <span class="lcat"><span class="sq" aria-hidden="true" style={`background:var(--${w.category}-dot)`}></span>{shortLabel[w.category]}</span>
+                  <span class="lctx">{meta(w)}</span>
+                  <span class="lfmt">{w.format}{w.external && ' ↗'}</span>
+                  <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={w.external ? ext : arrow}></path></svg></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="w-empty" data-empty hidden>
+      <p class="w-empty-t">Nothing matches those filters</p>
+      <p class="w-empty-d">Try removing a topic or changing the context. If you're after something I haven't written up yet, ask me directly.</p>
+      <div class="w-empty-a">
+        <button type="button" class="btn btn--primary" data-clear>Clear all filters</button>
+        <a class="btn btn--secondary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .w-hero { padding-top: 56px; padding-bottom: 40px; }
+  .w-hero .eyebrow { margin: 0 0 18px; }
+  .w-h1 { max-width: 760px; font-family: var(--font-head); font-weight: 600; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.03em; }
+  .w-lede { margin-top: 20px; max-width: 600px; font-size: 17px; color: var(--text-2); }
+
+  .fbar { position: sticky; top: 64px; z-index: 40; isolation: isolate; border-bottom: 1px solid var(--border); }
+  .fbar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(245, 244, 239, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .fbar-in { padding-top: 10px; padding-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+  .fbar-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sq { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+  .sq-12 { width: 12px; height: 12px; }
+  .sq-8 { width: 8px; height: 8px; border-radius: 2px; }
+  .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+  .w-tabs { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
+  .tab { border: 0; background: transparent; color: var(--text-2); min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; transition: background .15s ease, color .15s ease; }
+  .tab:hover { background: var(--surface-muted); color: var(--ink); }
+  .tab-on, .tab-on:hover { background: var(--ink); color: var(--white); }
+  .tab-on .n { color: var(--dark-text-2); }
+
+  .w-dd { display: none; position: relative; flex: 0 1 auto; min-width: 0; }
+  .ddbtn { max-width: 100%; border: 1px solid rgba(23, 24, 26, .14); background: var(--surface); color: var(--ink); min-height: 40px; padding: 0 12px 0 14px; border-radius: var(--r-pill); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .ddbtn svg { flex: none; color: var(--muted); }
+  .ddbtn .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ddbtn [hidden] { display: none; }
+  .dd-scrim { position: fixed; inset: 0; z-index: 1; border: 0; padding: 0; margin: 0; background: transparent; cursor: default; }
+  .dd-scrim[hidden], .dd-menu[hidden] { display: none; }
+  .dd-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 2; width: min(300px, calc(100vw - 40px)); padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 2px; }
+  .ddi { width: 100%; border: 0; background: transparent; color: var(--ink); min-height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .ddi:hover { background: var(--surface-soft); }
+  .ddi-on, .ddi-on:hover { background: var(--surface-muted); font-weight: 600; }
+  .ddi-l { flex: 1 1 auto; }
+
+  .fbar-tools { flex: none; display: flex; gap: 8px; align-items: center; }
+  .fbtn { position: relative; border: 1px solid rgba(23, 24, 26, .14); background: transparent; color: var(--ink); min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .fbtn:hover { background: var(--surface-muted); }
+  .fbtn-on { background: var(--surface); }
+  .fbadge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--accent); color: var(--white); font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .fbadge[hidden] { display: none; }
+  .vgroup { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--surface-muted); }
+  .vbtn { border: 0; background: transparent; color: var(--muted); width: 36px; height: 34px; border-radius: var(--r-pill); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .vbtn:hover { color: var(--ink); }
+  .vbtn-on, .vbtn-on:hover { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(23, 24, 26, .12); }
+
+  .frow { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
+  .frow[hidden] { display: none; }
+  .frow-topics { flex: 0 1 auto; min-width: 0; max-width: 100%; display: flex; align-items: center; gap: 10px; }
+  .flabel { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chipsrow { min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; }
+  .scroll { scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .fchip { border: 1px solid var(--divider); background: var(--surface); color: var(--ink); min-height: 36px; padding: 0 12px; border-radius: var(--r-pill); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: border-color .15s ease, background .15s ease; }
+  .fchip:hover { border-color: var(--chip-hover); }
+  .fchip .n { font-size: 11px; }
+  .fchip[aria-pressed='true'] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-hover); }
+  .fchip[aria-pressed='true'] .n { color: var(--product-ink); }
+  .fchip:disabled { opacity: .45; cursor: default; border-color: var(--divider); }
+  .frow-sel { flex: none; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .selwrap { display: flex; align-items: center; gap: 8px; }
+  .selbox { position: relative; }
+  .selbox svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+  .sel { appearance: none; -webkit-appearance: none; border: 1px solid rgba(23, 24, 26, .14); background: var(--surface); color: var(--ink); min-height: 36px; padding: 0 34px 0 12px; border-radius: var(--r-pill); font: inherit; font-size: 13px; cursor: pointer; }
+
+  .w-main { padding-top: 20px; padding-bottom: 88px; }
+  .w-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 40px; margin-bottom: 20px; }
+  .w-shown { font-size: 14px; color: var(--muted); }
+  .w-shown strong { color: var(--ink); }
+  .w-pills { display: contents; }
+  .w-pills :global(.pill) { border: 0; background: var(--surface-muted); color: var(--ink); min-height: 32px; padding: 0 8px 0 12px; border-radius: var(--r-pill); font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .w-pills :global(.pill:hover) { background: var(--border); }
+  .linkbtn { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 32px; padding: 0 4px; }
+  .linkbtn:hover { color: var(--accent-hover); text-decoration: underline; }
+  .linkbtn[hidden] { display: none; }
+
+  .wsec { margin-bottom: 64px; }
+  .wsec[hidden] { display: none; }
+  .wsec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--divider); }
+  .wsec-h h2 { font-family: var(--font-head); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+  .wsec-n { font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .wsec-h p { font-size: 15px; color: var(--muted); }
+
+  .witems { list-style: none; margin: 0; padding: 0; }
+  .wi { scroll-margin-top: 140px; border-radius: 20px; }
+  .wi:focus { outline: none; }
+  .wi[hidden] { display: none; }
+  [data-mode='grid'] .witems { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+  [data-mode='grid'] .lrow, [data-mode='grid'] .lhead { display: none; }
+  [data-mode='list'] .wcard { display: none; }
+
+  .wcard { height: 100%; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+  .wcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); color: var(--ink); }
+  .wcard-media { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 48px 28px 22px; }
+  .wcard-fmt { position: absolute; top: 14px; left: 14px; font-size: 12px; line-height: 1.4; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .92); color: var(--ink); }
+  .wcard-slot { width: 100%; height: 100%; border-radius: 10px; background: rgba(255, 255, 255, .62); border: 1px dashed; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; font-family: var(--font-mono); font-size: 12px; }
+  .wcard-img { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: 0 10px 30px rgba(23, 24, 26, .10); }
+  .wcard-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .wcard-body { flex: 1 1 auto; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .wcard-meta { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .wcard-th { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .wcard-th h3 { font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+  .wcard-desc { font-size: 15px; color: var(--text-2); }
+  .wcard-out { margin-top: 2px; font-family: var(--font-head); font-weight: 600; font-size: 17px; color: var(--accent); }
+  .wcard-topics { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--muted); }
+
+  .go { flex: none; width: 34px; height: 34px; border-radius: var(--r-pill); display: flex; align-items: center; justify-content: center; border: 1px solid var(--divider); color: var(--muted); transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .wcard:hover .go, .wcard:focus-visible .go, .lrow:hover .go, .lrow:focus-visible .go { background: var(--accent); border-color: var(--accent); color: var(--white); transform: translateX(3px); }
+
+  .lhead, .lrow { display: grid; grid-template-columns: 36px 84px minmax(0, 1fr) 200px 150px 130px 36px; gap: 20px; align-items: center; }
+  .lhead { padding: 0 12px 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--divider); }
+  .lrow { padding: 14px 12px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); border-radius: 12px; transition: background .15s ease; }
+  .lrow:hover { background: var(--surface); color: var(--ink); }
+  .lrow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .lnum { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .lthumb { width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; }
+  .lthumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 4px; }
+  .lthumb-slot { width: 100%; height: 100%; border-radius: 4px; border: 1px dashed; background: rgba(255, 255, 255, .55); }
+  .ltext { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ltitle { font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .ldesc { font-size: 14px; line-height: 1.45; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lsub { display: none; font-size: 12px; color: var(--muted); }
+  .lcat { font-size: 14px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .lctx, .lfmt { font-size: 14px; color: var(--text-2); }
+
+  /* Highlight after picking an item in search */
+  .wi.flash .wcard, .wi.flash .lrow { box-shadow: 0 0 0 3px var(--accent), var(--shadow-hover); background: var(--surface); }
+
+  .w-empty { padding: 64px 24px; border: 1px dashed var(--divider); border-radius: 20px; text-align: center; }
+  .w-empty[hidden] { display: none; }
+  .w-empty-t { font-family: var(--font-head); font-weight: 600; font-size: 22px; }
+  .w-empty-d { margin: 8px auto 20px; max-width: 440px; font-size: 15px; color: var(--muted); }
+  .w-empty-a { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  @media (max-width: 1023px) {
+    .w-tabs { display: none; }
+    .w-dd { display: block; }
+    .ftext { display: none; }
+    .fbtn { width: 40px; padding: 0; }
+    .fbadge { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; }
+  }
+  @media (max-width: 900px) {
+    .lhead { display: none !important; }
+    .lrow { grid-template-columns: 72px minmax(0, 1fr) 36px; gap: 14px; }
+    .lnum, .lcat, .lctx, .lfmt { display: none; }
+    .lsub { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wcard, .go, .wcard:hover, .tab, .fchip, .lrow { transition: none; transform: none; }
+  }
+</style>
+
+<script>
+  import { initWork } from '../lib/work';
+  initWork();
+</script>

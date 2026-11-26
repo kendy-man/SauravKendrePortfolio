@@ -16,6 +16,7 @@ export interface SearchItem {
   home?: boolean;        // href is a homepage anchor (#id)
   ext?: boolean;         // opens in a new tab
   resume?: boolean;      // triggers the résumé download
+  workId?: string;       // on /work, picking this highlights the card instead of leaving the page
 }
 
 const typeOf = (w: WorkItem): SearchType => (w.category === 'product' ? 'case' : w.category);
@@ -29,6 +30,7 @@ export function buildIndex(caseKeywords: Record<string, string[]> = {}): SearchI
     kw: [w.keywords, ...(w.slug ? caseKeywords[w.slug] ?? [] : []), w.where, w.format].join(' '),
     href: w.external ? (w.url as string) : `/work/${w.slug}`,
     ext: w.external,
+    workId: w.id,
   }));
 
   return [
@@ -51,7 +53,6 @@ export function buildIndex(caseKeywords: Record<string, string[]> = {}): SearchI
     { id: 'p-home', type: 'page', title: 'Home', desc: 'The homepage', kw: 'home start top homepage', href: '/' },
     { id: 'p-work', type: 'page', title: 'All work', desc: 'Every project, filterable, as thumbnails or a list', kw: 'work index all projects explore list grid filter', href: '/work' },
     { id: 'p-about', type: 'page', title: 'About', desc: 'Career, how I work, and life off the clock', kw: 'about bio me story kendyman saurav career experience timeline photography cycling gabriel cat', href: '/about' },
-    { id: 'p-cs', type: 'page', title: 'Case study: Invoicing', desc: 'Full case study page', kw: 'invoicing case study page', href: '/work/invoicing-0-to-1' },
     { id: 'p-resume', type: 'page', title: 'Résumé', desc: `Download ${resume.filename}`, kw: 'resume cv pdf download', href: resume.href, resume: true },
   ];
 }
