@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study: Invoicing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2B45D4}a:hover{color:#1A2E9E}
+</style>
+</helmet>
+<div style="background: #F5F4EF; color: #17181A; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65">
+
+<dc-import name="Header" page="case" auto-hide="{{ true }}" hint-size="100%,64px"></dc-import>
+
+<nav aria-label="Back" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
+<a href="Work.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid #D9D7CE; background: #FFFFFF; color: #17181A; text-decoration: none; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+</nav>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #5B5D63">B2B SaaS · Finance · Case study</p>
+<h1 style="margin: 0; max-width: 960px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 68px); line-height: 1.06; letter-spacing: -0.03em">Shipping GST-ready invoicing by deciding what v1 would not do</h1>
+<p style="margin: 28px 0 0; max-width: 680px; font-size: 19px; color: #3E4046">Business customers needed invoices, credit and debit notes, tax handling, e-way bills and e-invoicing with IRN inside the SaaS platform they already used. I designed the product end to end and argued for a smaller first release.</p>
+</section>
+
+<section aria-label="Project facts" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 64px">
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #D9D7CE; border-bottom: 1px solid #D9D7CE">
+<div style="flex: 1 1 220px; padding: 24px 24px 24px 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5B5D63">Role</p>
+<p style="margin: 0; font-weight: 500">Lead Product Designer, sole designer</p>
+</div>
+<div style="flex: 1 1 220px; padding: 24px 24px 24px 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5B5D63">Team</p>
+<p style="margin: 0; font-weight: 500">[PM, ENGINEERS, FINANCE SME]</p>
+</div>
+<div style="flex: 1 1 220px; padding: 24px 24px 24px 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5B5D63">Timeline</p>
+<p style="margin: 0; font-weight: 500">[X MONTHS, YEAR]</p>
+</div>
+<div style="flex: 1 1 220px; padding: 24px 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5B5D63">Platform</p>
+<p style="margin: 0; font-weight: 500">Web, enterprise SaaS</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
+<div style="aspect-ratio: 16 / 8; border-radius: 24px; background: #EFE9DD; border: 1px dashed #B9A57E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #6B5A3A">Hero shot: invoice builder in context, on a laptop frame</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-wrap: wrap; gap: 32px 80px">
+<h2 style="flex: 1 1 280px; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">The challenge</h2>
+<div style="flex: 2 1 560px">
+<p style="margin: 0 0 18px; color: #3E4046">Indian invoicing is not one form. A single shipment can need a tax invoice, an e-way bill to move the goods, an IRN from the government portal, and later a credit or debit note when something changes. Each has its own rules, and finance teams were stitching them together across tools.</p>
+<p style="margin: 0; color: #3E4046">[ADD: who was hurting most, what it was costing them, and how you found out. One concrete moment from research works better than a summary.]</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
+<h2 style="margin: 0 0 40px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Key decisions</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<article style="background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px">
+<p style="flex: 0 0 auto; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #2B45D4">01</p>
+<div style="flex: 1 1 520px">
+<h3 style="margin: 0 0 10px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 24px">Ship a narrower v1</h3>
+<p style="margin: 0; color: #3E4046">Payment reconciliation and a dedicated invoicing dashboard were both on the table. I pushed to defer them so the core documents could launch first and teams could start billing from the platform sooner. [ADD: the trade-off you accepted and how you made the case.]</p>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px">
+<p style="flex: 0 0 auto; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #2B45D4">02</p>
+<div style="flex: 1 1 520px">
+<h3 style="margin: 0 0 10px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 24px">[DECISION TITLE]</h3>
+<p style="margin: 0; color: #3E4046">[ADD: for example, how credit and debit notes link back to the original invoice, or where e-way bill and IRN status shows up.]</p>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px">
+<p style="flex: 0 0 auto; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #2B45D4">03</p>
+<div style="flex: 1 1 520px">
+<h3 style="margin: 0 0 10px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 24px">[DECISION TITLE]</h3>
+<p style="margin: 0; color: #3E4046">[ADD: a decision you would defend in an interview, with the option you rejected.]</p>
+</div>
+</article>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
+<h2 style="margin: 0 0 32px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Process</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 360px; aspect-ratio: 4 / 3; border-radius: 16px; background: #FFFFFF; border: 1px dashed #C9C6BA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B5D63">Document lifecycle map</div>
+<div style="flex: 1 1 360px; aspect-ratio: 4 / 3; border-radius: 16px; background: #FFFFFF; border: 1px dashed #C9C6BA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B5D63">Wireframes, early vs final</div>
+<div style="flex: 1 1 360px; aspect-ratio: 4 / 3; border-radius: 16px; background: #FFFFFF; border: 1px dashed #C9C6BA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B5D63">Scope cut: v1 vs later</div>
+</div>
+</section>
+
+<section data-nav-dark="true" style="background: #17181A; color: #F5F4EF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<h2 style="flex: 1 1 280px; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Results</h2>
+<div style="flex: 2 1 560px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1">[METRIC]</p>
+<p style="margin: 8px 0 0; color: #B9BAB4; font-size: 15px">[what it measures]</p>
+</div>
+<div style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1">[METRIC]</p>
+<p style="margin: 8px 0 0; color: #B9BAB4; font-size: 15px">[what it measures]</p>
+</div>
+<div style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1">[METRIC]</p>
+<p style="margin: 8px 0 0; color: #B9BAB4; font-size: 15px">[what it measures]</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 32px 80px">
+<h2 style="flex: 1 1 280px; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">What I'd do differently</h2>
+<p style="flex: 2 1 560px; margin: 0; color: #3E4046">[ADD: one honest learning. What reconciliation looks like now that v1 is live, or what you would have tested earlier.]</p>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
+<a href="Work.dc.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #17181A; border-top: 1px solid #D9D7CE; padding-top: 32px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5B5D63">Next case study</span>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Control Tower dashboard →</span>
+</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

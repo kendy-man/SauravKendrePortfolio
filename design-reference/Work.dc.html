@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saurav Kendre, all work</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2B45D4}a:hover{color:#1A2E9E}
+.fbar{position:sticky;top:64px;z-index:40;isolation:isolate;border-bottom:1px solid #E4E2D9}
+.fbar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,244,239,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sq{flex:none;width:10px;height:10px;border-radius:3px}
+.w-tabs{display:flex;gap:4px;flex:0 1 auto;min-width:0}
+.w-dd{display:none;position:relative;flex:0 1 auto;min-width:0}
+.tab{border:0;background:transparent;color:#3E4046;min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;transition:background .15s ease,color .15s ease}
+.tab:hover{background:#ECEBE5;color:#17181A}
+.tab .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5B5D63}
+.tab-on,.tab-on:hover{background:#17181A;color:#FFFFFF}
+.tab-on .n{color:#C9CAC4}
+.ddbtn{max-width:100%;border:1px solid rgba(23,24,26,.14);background:#FFFFFF;color:#17181A;min-height:40px;padding:0 12px 0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ddbtn:focus-visible{outline:none;border-color:#2B45D4;box-shadow:0 0 0 4px rgba(43,69,212,.14)}
+.ddbtn .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddbtn .n,.ddi .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5B5D63}
+.ddi{width:100%;border:0;background:transparent;color:#17181A;min-height:44px;padding:0 12px;border-radius:12px;font:inherit;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left}
+.ddi:hover{background:#F1F0EA}
+.ddi-on,.ddi-on:hover{background:#ECEBE5;font-weight:600}
+.chip{border:1px solid #D9D7CE;background:#FFFFFF;color:#17181A;min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s ease,background .15s ease}
+.chip:hover{border-color:#8C8E94}
+.chip .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:#5B5D63}
+.chip-on,.chip-on:hover{background:#E9ECFB;border-color:#2B45D4;color:#1A2E9E}
+.chip-on .n{color:#3A4BB0}
+.chip:disabled{opacity:.45;cursor:default;border-color:#D9D7CE}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.sel{appearance:none;-webkit-appearance:none;border:1px solid rgba(23,24,26,.14);background:#FFFFFF;color:#17181A;min-height:36px;padding:0 34px 0 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.sel:focus-visible{outline:none;border-color:#2B45D4;box-shadow:0 0 0 4px rgba(43,69,212,.14)}
+.fbtn{position:relative;border:1px solid rgba(23,24,26,.14);background:transparent;color:#17181A;min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.fbtn:hover{background:#ECEBE5}
+.fbtn-on{background:#FFFFFF}
+.fbadge{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#2B45D4;color:#FFFFFF;font-size:12px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.vbtn{border:0;background:transparent;color:#5B5D63;width:36px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vbtn:hover{color:#17181A}
+.vbtn-on,.vbtn-on:hover{background:#FFFFFF;color:#17181A;box-shadow:0 1px 3px rgba(23,24,26,.12)}
+.pill{border:0;background:#ECEBE5;color:#17181A;min-height:32px;padding:0 8px 0 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{background:#E4E2D9}
+.linkbtn{border:0;background:transparent;color:#2B45D4;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:32px;padding:0 4px}
+.linkbtn:hover{color:#1A2E9E;text-decoration:underline}
+.card{scroll-margin-top:140px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(23,24,26,.08)}
+.flash,.flash:hover{box-shadow:0 0 0 3px #2B45D4,0 12px 32px rgba(23,24,26,.08)}
+.go{border:1px solid #D9D7CE;color:#5B5D63;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.card:hover .go,.card:focus-visible .go,.lrow:hover .go,.lrow:focus-visible .go{background:#2B45D4;border-color:#2B45D4;color:#FFFFFF;transform:translateX(3px)}
+.lhead,.lrow{display:grid;grid-template-columns:36px 84px minmax(0,1fr) 200px 150px 130px 36px;gap:20px;align-items:center}
+.lrow{scroll-margin-top:140px;padding:14px 12px;border-bottom:1px solid #E4E2D9;text-decoration:none;color:#17181A;border-radius:12px;transition:background .15s ease}
+.lrow:hover{background:#FFFFFF;color:#17181A}
+.lrow.flash{background:#FFFFFF}
+.lrow:focus-visible{outline:2px solid #2B45D4;outline-offset:-2px}
+.lsub{display:none}
+.ghost:hover{background:#17181A;color:#FFFFFF}
+@media (max-width:1023px){
+.w-tabs{display:none}
+.w-dd{display:block}
+.ftext{display:none}
+.fbtn{width:40px;padding:0}
+.fbadge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;font-size:11px}
+}
+@media (max-width:900px){
+.lhead{display:none}
+.lrow{grid-template-columns:72px minmax(0,1fr) 36px;gap:14px}
+.lnum,.lcat,.lctx,.lfmt{display:none}
+.lsub{display:block}
+}
+@media (max-width:600px){.wpad{padding-left:20px !important;padding-right:20px !important}}
+@media (prefers-reduced-motion: reduce){.card,.go,.card:hover,.tab,.chip,.lrow{transition:none;transform:none}}
+</style>
+</helmet>
+<div style="background: #F5F4EF; color: #17181A; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<dc-import name="Header" page="work" flush="{{ true }}" on-find="{{findItem}}" hint-size="100%,64px"></dc-import>
+
+<section id="top" class="wpad" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px">
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5B5D63">Work index · {{total}} pieces</p>
+<h1 style="margin: 0; max-width: 760px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.03em">Everything I've worked on, big and small.</h1>
+<p style="margin: 20px 0 0; max-width: 600px; font-size: 17px; color: #3E4046">Full product case studies sit next to single decisions, consumer apps and research. Filter by what you care about, or switch to the list for a quick scan.</p>
+</section>
+
+<div id="index" class="fbar">
+<div class="wpad" style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+
+<div style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px">
+<div class="w-tabs" role="group" aria-label="Category">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}"><sc-if value="{{t.hasDot}}"><span class="sq" aria-hidden="true" style="background: {{t.dot}}"></span></sc-if>{{t.label}} <span class="n">{{t.count}}</span></button>
+</sc-for>
+</div>
+
+<div class="w-dd">
+<button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="{{ddStr}}" aria-controls="cat-menu" onClick="{{toggleDd}}">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Category: </span>
+<sc-if value="{{curHasDot}}" hint-placeholder-val="{{ false }}"><span class="sq" aria-hidden="true" style="background: {{curDot}}"></span></sc-if>
+<span class="lbl">{{curLabel}}</span>
+<span class="n">{{curCount}}</span>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5D63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ddOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close category menu" onClick="{{closeDd}}" style="position: fixed; inset: 0; z-index: 1; border: 0; padding: 0; margin: 0; background: transparent; cursor: default"></button>
+<div id="cat-menu" role="group" aria-label="Category" style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 2; width: min(300px, calc(100vw - 40px)); box-sizing: border-box; padding: 6px; background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 16px; box-shadow: 0 24px 64px rgba(23,24,26,.18); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" class="{{t.ddCls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pickDd}}">
+<span class="sq" aria-hidden="true" style="background: {{t.dotOrNone}}"></span>
+<span style="flex: 1 1 auto">{{t.label}}</span>
+<span class="n">{{t.count}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: none; display: flex; gap: 8px; align-items: center">
+<button type="button" class="{{fbtnCls}}" aria-label="Filters" aria-expanded="{{filtersOpenStr}}" aria-controls="filter-row" onClick="{{toggleFilters}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+<span class="ftext">Filters</span>
+<sc-if value="{{hasFilterCount}}" hint-placeholder-val="{{ false }}"><span class="fbadge">{{filterCount}}</span></sc-if>
+</button>
+<div role="group" aria-label="View" style="display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #ECEBE5">
+<button type="button" class="{{gridCls}}" aria-pressed="{{gridPressed}}" aria-label="Thumbnail view" onClick="{{setGrid}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></button>
+<button type="button" class="{{listCls}}" aria-pressed="{{listPressed}}" aria-label="List view" onClick="{{setList}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"></path></svg></button>
+</div>
+</div>
+</div>
+
+<sc-if value="{{filtersOpen}}" hint-placeholder-val="{{ true }}">
+<div id="filter-row" style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #E4E2D9">
+<div style="flex: 0 1 auto; min-width: 0; max-width: 100%; display: flex; align-items: center; gap: 10px">
+<span id="topic-label" style="flex: none; font-size: 13px; font-weight: 600; color: #5B5D63">Topic</span>
+<div class="scroll" role="group" aria-labelledby="topic-label" style="min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 2px 0">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
+<button type="button" class="{{c.cls}}" aria-pressed="{{c.pressed}}" disabled="{{c.disabled}}" onClick="{{c.toggle}}">{{c.label}} <span class="n">{{c.count}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px">
+<label for="ctx-select" style="font-size: 13px; font-weight: 600; color: #5B5D63">Context</label>
+<div style="position: relative">
+<select id="ctx-select" class="sel" value="{{ctx}}" onChange="{{onCtx}}">
+<option value="all">All</option>
+<option value="b2b">B2B SaaS</option>
+<option value="b2c">B2C</option>
+<option value="academic">Academic</option>
+</select>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5D63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<label for="sort-select" style="font-size: 13px; font-weight: 600; color: #5B5D63">Sort</label>
+<div style="position: relative">
+<select id="sort-select" class="sel" value="{{sort}}" onChange="{{onSort}}">
+<option value="curated">Curated</option>
+<option value="short">Quick reads first</option>
+<option value="deep">Full case studies first</option>
+<option value="az">A to Z</option>
+</select>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5D63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<main class="wpad" style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 88px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 40px; margin-bottom: 20px">
+<p aria-live="polite" style="margin: 0; font-size: 14px; color: #5B5D63">Showing <strong style="color: #17181A">{{shown}}</strong> of {{total}}</p>
+<sc-for list="{{pills}}" as="p" hint-placeholder-count="0">
+<button type="button" class="pill" onClick="{{p.remove}}" aria-label="Remove filter: {{p.label}}">{{p.label}} <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-for>
+<sc-if value="{{anyActive}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="linkbtn" onClick="{{clearAll}}">Clear all</button>
+</sc-if>
+</div>
+
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="2">
+<section style="margin-bottom: 64px">
+<sc-if value="{{s.hasHead}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid #D9D7CE">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px"><span class="sq" aria-hidden="true" style="width: 12px; height: 12px; background: {{s.dot}}"></span>{{s.label}} <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5B5D63">{{s.count}}</span></h2>
+<p style="margin: 0; font-size: 15px; color: #5B5D63">{{s.desc}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px">
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="3">
+<a id="{{it.domId}}" class="{{it.cardCls}}" href="{{it.href}}" aria-label="{{it.aria}}" style="text-decoration: none; color: #17181A; background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 10; background: {{it.tint}}; display: flex; align-items: center; justify-content: center; padding: 48px 28px 22px; box-sizing: border-box">
+<div style="position: absolute; top: 14px; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 12px; line-height: 1.4; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.92); color: #17181A">{{it.fmt}}</span>
+</div>
+<div style="width: 100%; height: 100%; border-radius: 10px; background: rgba(255,255,255,.62); border: 1px dashed {{it.line}}; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; box-sizing: border-box; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{it.ink}}">{{it.shot}}</div>
+</div>
+<div style="flex: 1 1 auto; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5B5D63"><span class="sq" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{it.dot}}"></span>{{it.meta}}</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em">{{it.title}}</h3>
+<span class="go" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{it.ext}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"></path></svg></sc-if>
+<sc-if value="{{it.int}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #3E4046">{{it.desc}}</p>
+<sc-if value="{{it.hasOutcome}}"><p style="margin: 2px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; color: #2B45D4">{{it.outcome}}</p></sc-if>
+<p style="margin: auto 0 0; padding-top: 6px; font-size: 13px; color: #5B5D63">{{it.topicsText}}</p>
+</div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div class="lhead" aria-hidden="true" style="padding: 0 12px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5B5D63; border-bottom: 1px solid #D9D7CE">
+<span>No.</span><span></span><span>Project</span><span>Category</span><span>Context</span><span>Format</span><span></span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="4">
+<li>
+<a id="{{it.domId}}" class="{{it.rowCls}}" href="{{it.href}}" aria-label="{{it.aria}}">
+<span class="lnum" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5D63">{{it.num}}</span>
+<span aria-hidden="true" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; background: {{it.tint}}; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box"><span style="width: 100%; height: 100%; border-radius: 4px; border: 1px dashed {{it.line}}; background: rgba(255,255,255,.55)"></span></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3">{{it.title}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #5B5D63; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.desc}}</span>
+<span class="lsub" style="font-size: 12px; color: #5B5D63">{{it.catShort}} · {{it.fmt}}</span>
+</span>
+<span class="lcat" style="font-size: 14px; color: #3E4046; display: flex; align-items: center; gap: 8px"><span class="sq" aria-hidden="true" style="background: {{it.dot}}"></span>{{it.catShort}}</span>
+<span class="lctx" style="font-size: 14px; color: #3E4046">{{it.meta}}</span>
+<span class="lfmt" style="font-size: 14px; color: #3E4046">{{it.fmt}}</span>
+<span class="go" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{it.ext}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"></path></svg></sc-if>
+<sc-if value="{{it.int}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-for>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 64px 24px; border: 1px dashed #D9D7CE; border-radius: 20px; text-align: center">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px">Nothing matches those filters</p>
+<p style="margin: 8px auto 20px; max-width: 440px; font-size: 15px; color: #5B5D63">Try removing a topic or changing the context. If you're after something I haven't written up yet, ask me directly.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<button type="button" onClick="{{clearAll}}" style="min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #2B45D4; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Clear all filters</button>
+<a class="ghost" href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #17181A; color: #17181A; text-decoration: none; font-weight: 500; font-size: 15px">Get in touch</a>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<section id="contact" class="wpad" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px">
+<div style="background: #2B45D4; color: #FFFFFF; border-radius: 24px; padding: clamp(32px, 4.5vw, 56px); display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.02em">Have a product that should be simpler than it is? Let's talk.</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:[YOUR EMAIL]" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #FFFFFF; color: #17181A; text-decoration: none; font-weight: 600; font-size: 15px">Email ↗</a>
+<a href="https://linkedin.com/in/sauravkendre" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">LinkedIn ↗</a>
+</div>
+</div>
+</section>
+
+<footer class="wpad" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5B5D63">
+<span>© 2026 Saurav Kendre · Mumbai</span>
+<span>kendyux.online</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"defaultView":{"editor":"enum","options":["grid","list"],"default":"grid"},"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+let wide = true;
+try { wide = window.innerWidth >= 1024; } catch (err) {}
+this.state = { cat: 'all', topics: [], ctx: 'all', sort: 'curated', view: null, filtersOpen: wide, dd: false, flash: null };
+this.onCtx = (e) => { this.setState({ ctx: e.target.value }); };
+this.onSort = (e) => { this.setState({ sort: e.target.value }); };
+this.setGrid = () => { this.setState({ view: 'grid' }); };
+this.setList = () => { this.setState({ view: 'list' }); };
+this.toggleFilters = () => { this.setState({ filtersOpen: !this.state.filtersOpen, dd: false }); };
+this.toggleDd = () => { this.setState({ dd: !this.state.dd }); };
+this.closeDd = () => { this.setState({ dd: false }); };
+this.clearAll = () => { this.setState({ cat: 'all', topics: [], ctx: 'all' }); };
+this.showResearch = () => {
+this.setState({ cat: 'research', topics: [], ctx: 'all', sort: 'curated' });
+setTimeout(() => { const el = document.getElementById('index'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+};
+this.findItem = (id) => {
+this.setState({ cat: 'all', topics: [], ctx: 'all', sort: 'curated', flash: id });
+setTimeout(() => {
+const el = document.getElementById('w-' + id);
+if (el) {
+el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+try { el.focus({ preventScroll: true }); } catch (err) {}
+}
+}, 80);
+clearTimeout(this._ft);
+this._ft = setTimeout(() => this.setState({ flash: null }), 2200);
+};
+}
+componentWillUnmount() {
+clearTimeout(this._ft);
+}
+cats() {
+return [
+{ id: 'product', label: 'Product case studies', short: 'Product', desc: 'New products, complex systems, large redesigns.', tint: '#E9ECFB', ink: '#3A4BB0', line: '#8C9AE8', dot: '#2B45D4' },
+{ id: 'focused', label: 'Focused UX work', short: 'Focused UX', desc: 'Short reads on single decisions that changed how something behaves.', tint: '#EFE9DD', ink: '#6B5A3A', line: '#B9A57E', dot: '#A8884E' },
+{ id: 'consumer', label: 'Consumer work', short: 'Consumer', desc: 'B2C products at Jio Platforms.', tint: '#F6E4E4', ink: '#7A3E44', line: '#D29AA0', dot: '#C0606A' },
+{ id: 'research', label: 'Research & exploration', short: 'Research & exploration', desc: 'Studies from IDC, IIT Bombay, plus design exercises and concepts outside my day job.', tint: '#E2ECE6', ink: '#355C47', line: '#8DB39C', dot: '#4E8A66' }
+];
+}
+topicList() {
+return ['AI', 'Dashboards', 'Workflows', 'Finance and tax', 'Information architecture', 'Interaction design', 'Design systems', 'Commerce', 'Usability', 'Field research'];
+}
+ctxLabels() {
+return { b2b: 'B2B SaaS', b2c: 'B2C', academic: 'Academic' };
+}
+depth() {
+return { 'Case study': 4, 'Study': 3, 'Design exercise': 3, 'Overview': 2, 'Short read': 1, 'Prototype': 1, 'Concept': 1 };
+}
+items() {
+const CS = 'CaseStudy.dc.html';
+return [
+{ id: 'ai', cat: 'product', title: 'AI Insights', ctx: 'b2b', where: 'LogiNext', fmt: 'Case study', topics: ['AI', 'Workflows'], desc: 'Designing how AI-generated insights surface inside the daily workflow, at the moment a team needs to act.', shot: 'Screenshot: AI Insights panel', href: CS },
+{ id: 'inv', cat: 'product', title: 'Invoicing, scoped to ship', ctx: 'b2b', where: 'LogiNext', fmt: 'Case study', topics: ['Finance and tax', 'Workflows'], desc: 'Five document types with their own tax rules in one product, and the call on what to leave out so billing could ship first.', shot: 'Screenshot: invoice builder', href: CS },
+{ id: 'ct', cat: 'product', title: 'Control Tower dashboard', ctx: 'b2b', where: 'LogiNext', fmt: 'Case study', topics: ['Dashboards'], desc: 'A screen teams keep open all day, built around exceptions so problems surface before anyone goes looking.', shot: 'Screenshot: Control Tower', href: CS },
+{ id: 'help', cat: 'product', title: 'Help Centre redesign', ctx: 'b2b', where: '', fmt: 'Case study', topics: ['Information architecture'], desc: 'Helping people find answers on their own before they raise a ticket.', shot: 'Screenshot: Help Centre', href: CS },
+{ id: 'cost', cat: 'focused', title: 'Intuitive Cost Updating', ctx: 'b2b', where: '', fmt: 'Short read', topics: ['Workflows'], desc: 'A routine cost change took too many steps and invited mistakes.', shot: 'Screenshot: cost update flow', href: CS },
+{ id: 'ship', cat: 'focused', title: 'Estimated shipping cost', ctx: 'b2b', where: '', fmt: 'Prototype', topics: ['Interaction design'], desc: 'Showing what a shipment will cost before the user commits to it.', shot: 'Screenshot: shipping estimate', href: 'https://hook-mix-63968580.figma.site', ext: true },
+{ id: 'bar', cat: 'focused', title: 'Barcode template', ctx: 'b2b', where: '', fmt: 'Prototype', topics: ['Workflows', 'Interaction design'], desc: 'Setting up barcode label templates.', shot: 'Screenshot: barcode template', href: 'https://halt-media-22495103.figma.site', ext: true },
+{ id: 'col', cat: 'focused', title: 'Colour picker widget', ctx: 'b2b', where: '', fmt: 'Prototype', topics: ['Design systems', 'Interaction design'], desc: 'A design system component for choosing colour.', shot: 'Screenshot: colour picker', href: 'https://sleet-melon-43527172.figma.site', ext: true },
+{ id: 'tira', cat: 'consumer', title: 'Tira Beauty', ctx: 'b2c', where: 'Jio Platforms', fmt: 'Overview', topics: ['Commerce'], desc: 'Beauty commerce app at Jio Platforms.', shot: 'Screenshot: Tira Beauty app', href: CS },
+{ id: 'jio', cat: 'consumer', title: 'JioStream Studio', ctx: 'b2c', where: 'Jio Platforms', fmt: 'Overview', topics: [], desc: 'Consumer product at Jio Platforms.', shot: 'Screenshot: JioStream Studio', href: CS },
+{ id: 'prime', cat: 'research', title: 'Cancelling Prime Video, measured', ctx: 'academic', where: 'IDC, IIT Bombay', fmt: 'Study', topics: ['Usability'], desc: 'Task analysis, SHERPA error prediction and Tobii eye-tracking on a cancellation flow, then a redesign tested against it.', outcome: 'SUS 38.5 → 92.0', shot: 'Photo: eye-tracking session', href: CS },
+{ id: 'sabzi', cat: 'research', title: 'Buying sabzi: the vendor vs the app', ctx: 'academic', where: 'IDC, IIT Bombay', fmt: 'Study', topics: ['Field research', 'Commerce'], desc: 'Why people still buy vegetables from the local vendor when quick commerce is ten minutes away.', shot: 'Photo: vendor interview', href: CS },
+{ id: 'garage', cat: 'research', title: 'Inside two-wheeler repair garages', ctx: 'academic', where: 'IDC, IIT Bombay', fmt: 'Study', topics: ['Field research'], desc: 'Field visits mapping how mechanics diagnose, quote and track work.', shot: 'Photo: garage field visit', href: CS },
+{ id: 'dark', cat: 'research', title: 'Dark patterns in cancellation flows', ctx: 'academic', where: 'IDC, IIT Bombay', fmt: 'Study', topics: ['Usability'], desc: 'A qualitative look at how Indian OTT and SaaS products make cancelling harder than signing up.', shot: 'Image: flow audit', href: CS },
+{ id: 'loremiq', cat: 'research', title: 'LoremIQ revenue workspace', ctx: 'b2b', where: 'Independent', fmt: 'Design exercise', topics: ['Dashboards'], desc: 'Rep pipeline, deal preview and team forecast, with the reasoning behind each decision.', shot: 'Screenshot: pipeline view', href: CS },
+{ id: 'claims', cat: 'research', title: 'Claims adjudication console', ctx: 'b2b', where: 'Independent', fmt: 'Design exercise', topics: ['AI', 'Workflows', 'Information architecture'], desc: 'An AI-native console for health insurance claims, built on a spreadsheet grammar, with a full IA and state inventory.', shot: 'Screenshot: adjudication console', href: CS },
+{ id: 'cadence', cat: 'research', title: 'Cadence', ctx: 'b2c', where: 'Independent', fmt: 'Concept', topics: ['Interaction design'], desc: 'A running app concept that replaces fragile streaks with momentum.', shot: 'Screenshot: Cadence prototype', href: CS }
+];
+}
+renderVals() {
+const st = this.state;
+const C = this.cats();
+const CM = {};
+C.forEach((c) => { CM[c.id] = c; });
+const CTX = this.ctxLabels();
+const D = this.depth();
+const all = this.items().map((it, i) => Object.assign({ order: i }, it));
+const pCtx = (it) => st.ctx === 'all' || it.ctx === st.ctx;
+const pTop = (it) => !st.topics.length || st.topics.some((t) => it.topics.indexOf(t) > -1);
+const pCat = (it) => st.cat === 'all' || it.cat === st.cat;
+const base = all.filter((it) => pCtx(it) && pTop(it));
+
+const tabs = [{ id: 'all', label: 'All', count: base.length, dot: '' }].concat(C.map((c) => ({ id: c.id, label: c.short, count: base.filter((it) => it.cat === c.id).length, dot: c.dot })))
+.map((t) => {
+const on = st.cat === t.id;
+return {
+label: t.label, count: t.count, dot: t.dot, hasDot: !!t.dot, dotOrNone: t.dot || 'transparent',
+cls: on ? 'tab tab-on' : 'tab',
+ddCls: on ? 'ddi ddi-on' : 'ddi',
+pressed: on ? 'true' : 'false',
+pick: () => this.setState({ cat: t.id }),
+pickDd: () => this.setState({ cat: t.id, dd: false })
+};
+});
+const cur = tabs.filter((t) => t.pressed === 'true')[0] || tabs[0];
+
+const forChips = all.filter((it) => pCtx(it) && pCat(it));
+const chips = this.topicList().map((t) => {
+const on = st.topics.indexOf(t) > -1;
+const n = forChips.filter((it) => it.topics.indexOf(t) > -1).length;
+return {
+label: t, count: n, cls: on ? 'chip chip-on' : 'chip', pressed: on ? 'true' : 'false', disabled: !on && n === 0,
+toggle: () => {
+const now = this.state.topics;
+this.setState({ topics: now.indexOf(t) > -1 ? now.filter((x) => x !== t) : now.concat([t]) });
+}
+};
+});
+
+const res = all.filter((it) => pCtx(it) && pTop(it) && pCat(it));
+if (st.sort === 'az') res.sort((a, b) => a.title.localeCompare(b.title));
+else if (st.sort === 'short') res.sort((a, b) => (D[a.fmt] - D[b.fmt]) || (a.order - b.order));
+else if (st.sort === 'deep') res.sort((a, b) => (D[b.fmt] - D[a.fmt]) || (a.order - b.order));
+else res.sort((a, b) => a.order - b.order);
+
+let n = 0;
+const deco = (it) => {
+n++;
+const c = CM[it.cat];
+let meta = CTX[it.ctx];
+if (it.ctx === 'academic') meta = it.where;
+else if (it.where) meta = meta + ' · ' + it.where;
+const ext = !!it.ext;
+const fl = st.flash === it.id;
+return {
+domId: 'w-' + it.id,
+num: (n < 10 ? '0' : '') + n,
+title: it.title, desc: it.desc, fmt: ext ? it.fmt + ' ↗' : it.fmt, href: it.href,
+ext: ext, int: !ext,
+aria: it.title + ', ' + (ext ? 'open prototype' : 'read'),
+meta: meta,
+shot: it.shot, tint: c.tint, ink: c.ink, line: c.line, dot: c.dot, catShort: c.short,
+topicsText: it.topics.join(' · '),
+outcome: it.outcome || '', hasOutcome: !!it.outcome,
+cardCls: fl ? 'card flash' : 'card',
+rowCls: fl ? 'lrow flash' : 'lrow'
+};
+};
+
+const grouped = st.cat === 'all' && st.sort === 'curated';
+let sections;
+if (grouped) {
+sections = C.map((c) => {
+const its = res.filter((it) => it.cat === c.id);
+return { hasHead: true, label: c.label, desc: c.desc, dot: c.dot, count: its.length, items: its.map(deco) };
+}).filter((s) => s.items.length);
+} else {
+sections = res.length ? [{ hasHead: false, label: '', desc: '', dot: '', count: res.length, items: res.map(deco) }] : [];
+}
+
+const pills = [];
+st.topics.forEach((t) => pills.push({ label: t, remove: () => this.setState({ topics: this.state.topics.filter((x) => x !== t) }) }));
+if (st.ctx !== 'all') pills.push({ label: CTX[st.ctx], remove: () => this.setState({ ctx: 'all' }) });
+const anyActive = pills.length > 0 || st.cat !== 'all';
+const filterCount = st.topics.length + (st.ctx !== 'all' ? 1 : 0);
+
+const view = st.view || this.props.defaultView || 'grid';
+return {
+total: all.length, shown: res.length,
+tabs: tabs, chips: chips, sections: sections, pills: pills,
+curLabel: cur.label, curCount: cur.count, curDot: cur.dot, curHasDot: cur.hasDot,
+ddOpen: !!st.dd, ddStr: st.dd ? 'true' : 'false',
+anyActive: anyActive, empty: res.length === 0,
+filterCount: filterCount, hasFilterCount: filterCount > 0,
+filtersOpen: !!st.filtersOpen, filtersOpenStr: st.filtersOpen ? 'true' : 'false',
+fbtnCls: st.filtersOpen ? 'fbtn fbtn-on' : 'fbtn',
+isGrid: view === 'grid', isList: view === 'list',
+gridCls: view === 'grid' ? 'vbtn vbtn-on' : 'vbtn', listCls: view === 'list' ? 'vbtn vbtn-on' : 'vbtn',
+gridPressed: view === 'grid' ? 'true' : 'false', listPressed: view === 'list' ? 'true' : 'false',
+ctx: st.ctx, sort: st.sort,
+onCtx: this.onCtx, onSort: this.onSort,
+setGrid: this.setGrid, setList: this.setList, toggleFilters: this.toggleFilters,
+toggleDd: this.toggleDd, closeDd: this.closeDd,
+clearAll: this.clearAll, showResearch: this.showResearch, findItem: this.findItem
+};
+}
+}
+</script>
+</body>
+</html>
