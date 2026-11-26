@@ -52,7 +52,7 @@ export function initWork() {
     sort: ['curated', 'short', 'deep', 'az'].includes(q.get('sort') || '') ? (q.get('sort') as string) : 'curated',
     view: q.get('view') === 'list' ? 'list' : 'grid',
   };
-  let filtersOpen = window.innerWidth >= 1024;
+  let filtersOpen = false; // closed by default; the Filters button opens it
 
   function writeUrl() {
     const p = new URLSearchParams();
