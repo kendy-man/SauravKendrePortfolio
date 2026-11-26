@@ -1,0 +1,298 @@
+---
+// About: design-reference/About.dc.html. Copy from the design, which is written from CONTENT.person,
+// career, study, day, weekend, skills, certs, lives and blocks on the live site.
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import AboutHeaded from '../components/AboutHeaded.astro';
+import { person, resume } from '../data/site';
+
+const facts = [
+  { label: 'Experience', value: person.years, note: 'Designing digital products' },
+  { label: 'Range', value: 'B2B + B2C', note: 'Enterprise SaaS, consumer mobile, D2C' },
+  { label: 'Teams', value: '4 companies', note: 'Agency, startup, Jio Platforms, LogiNext' },
+  { label: 'Studying', value: 'IDC, IITB', note: 'ePGD Interaction Design, until 2027' },
+];
+const principles = [
+  { title: 'Cut to the real goal', body: 'Find the exact thing the user is trying to get done, and the shortest way there. Everything else can wait for v2.', seen: 'Invoicing, scoped to ship', href: '/work/invoicing-0-to-1' },
+  { title: 'Cognitive load over trends', body: 'I care more about how much a screen asks of someone than about the latest pattern. Exceptions first, noise last.', seen: 'Control Tower', href: '/work/control-tower' },
+  { title: 'Build it rough, then decide', body: 'If I can picture it, I prototype it, often with AI, before anyone talks it out of existence. Real things settle arguments.', seen: 'sandboxes and live prototypes' },
+];
+const career = [
+  { years: '2025 to now', current: true, company: 'LogiNext', role: 'Lead Product Designer', did: 'Sole designer, end to end: research, IA, interaction, UI, UAT and the edge cases nobody else wants. Control Tower, Invoicing, Cost Updating, Help Centre.', skill: 'Built the design system from scratch. Brought AI into the everyday workflow.' },
+  { years: '2022 to 2025', company: 'Jio Platforms', role: 'Deputy UX/UI Design Manager', did: 'JioEvents, JioStream Studio, Tira Beauty, JioPC and Pret A Manger.', skill: 'Led designers, ran critique, kept design systems coherent.' },
+  { years: '2021 to 2022', company: 'Impact App', role: 'UX/UI and Visual Designer', did: 'Flows, wireframes, prototypes and the full visual layer for a health-tech app.', skill: 'Learned to simplify for people with no technical background.' },
+  { years: '2019 to 2021', company: 'Horizon Branding', role: 'Creative Designer', did: 'Concurrent client projects, from brief to final delivery.', skill: 'Identity, typography, colour, iconography and layout systems.' },
+];
+const atWork = [
+  { h: 'Control Tower', d: 'A live operations dashboard, built to be scanned and acted on under time pressure.', href: '/work/control-tower' },
+  { h: 'Invoicing', d: 'Tax, invoices, e-invoicing and e-way bills, from zero.', href: '/work/invoicing-0-to-1' },
+  { h: 'Intuitive Cost Updating', d: 'A one-off price fix no longer rewrites the whole rate chart.', href: '/work/intuitive-cost-updating' },
+  { h: 'Help Centre', d: 'One knowledge base, organised by who is looking.', href: '/work/help-centre-redesign' },
+  { h: 'The design system', d: 'Built from scratch, accessibility in the components.' },
+];
+const atIdc = [
+  { h: 'Cancelling Prime Video, measured', d: 'HTA, SHERPA and Tobii eye tracking. SUS from 38.5 to 92.0.', href: '/work/amazon-prime-cancellation' },
+  { h: 'Inside two-wheeler repair garages', d: 'Fieldwork on how mechanics diagnose, for DEO607.', href: '/work/garage-fieldwork' },
+  { h: 'Buying sabzi: the vendor vs the app', d: 'An independent contextual inquiry, from recruiting to interpretation.', href: '/work/sabzi-study' },
+  { h: 'Design of Interactive Products', d: 'The current course.' },
+];
+const skills = ['Interaction design', 'Design systems', 'Human factors', 'Research', 'Usability testing', 'Eye tracking', 'Accessibility', 'Prototyping with AI', 'Mentorship'];
+const certs = [
+  { h: 'Digital Product Management', d: 'UVA Darden, 2023' },
+  { h: 'Upraised Product Management', d: 'Upraised, 2023' },
+  { h: 'Using AI for Market Research', d: 'Coursera, 2023' },
+  { h: 'Certified Blockchain Professional', d: 'Jio Platforms, 2023' },
+];
+const text = [
+  { h: 'Vibecoder', d: 'I help friends build their ideas: product, design, AI architecture, strategy. Many hats, more fun than expected.' },
+  { h: 'Debater', d: 'History, human behaviour, fashion, art. Bring me a question without a clean answer.' },
+  { h: 'YouTuber, on and off', d: "Thinking out loud about things that don't fit in a caption.", href: person.youtube, link: 'Visit channel' },
+  { h: 'On the screen', d: 'Game of Thrones rewatches, Black Mirror as the gold standard for "what if", and a soft spot for the wizarding world.' },
+];
+---
+<Base page="about" copyEmail title="About" description="Saurav Kendre leads product design at LogiNext and studies interaction design at IDC, IIT Bombay. Career, how he works, and life off the clock.">
+  <section id="top" class="container ab-hero">
+    <div class="ab-hero-row">
+      <div class="ab-hero-main">
+        <p class="eyebrow">About · {person.name}</p>
+        <h1 class="ab-h1">A product designer who doesn't sit still well.</h1>
+        <p class="ab-intro">I lead product design at LogiNext, as the only designer on a B2B SaaS suite. Before that I built consumer products at Jio Platforms. On weekends I study interaction design at IDC, IIT Bombay. Most people call me Kendyman.</p>
+        <div class="ab-cta">
+          <a class="btn btn--primary" href="#contact">Get in touch</a>
+          <a class="btn btn--secondary" href={resume.href} download={resume.filename} data-resume>Download résumé</a>
+        </div>
+        <nav class="jump" aria-label="On this page">
+          <a href="#how">How I work</a>
+          <a href="#career">Career</a>
+          <a href="#now">Right now</a>
+          <a href="#off">Off the clock</a>
+          <a href="#next">Where I'm headed</a>
+        </nav>
+      </div>
+      <figure class="ab-portrait">
+        <Img src="img/site/about-me-photo.webp" alt="Saurav Kendre, in black and white, glasses on, looking off to the side." eager sizes="(min-width: 1024px) 420px, 92vw" widths={[480, 800, 1200]} />
+        <figcaption><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Mumbai, India</figcaption>
+      </figure>
+    </div>
+
+    <dl class="ab-facts">
+      {facts.map((f) => (
+        <div class="card ab-fact"><dt class="lbl">{f.label}</dt><dd><span class="ab-fact-v">{f.value}</span><span class="ab-fact-n">{f.note}</span></dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="how" class="container ab-sec" aria-labelledby="how-h">
+    <div class="ab-how-head">
+      <div>
+        <p class="lbl">How I work</p>
+        <h2 id="how-h" class="ab-h2">The hard part is rarely the screen.</h2>
+      </div>
+      <p class="ab-lede">Consumer work taught me to care about the first five seconds. B2B taught me the work is in the flow around the screen, and in deciding what not to build yet.</p>
+    </div>
+    <div class="ab-how">
+      {principles.map((p, i) => (
+        <div class="card ab-pr">
+          <span class="lbl lbl-accent">{String(i + 1).padStart(2, '0')}</span>
+          <p class="t3">{p.title}</p>
+          <p class="body">{p.body}</p>
+          <p class="ab-seen">Seen in: {p.href ? <a href={p.href}>{p.seen}</a> : p.seen}</p>
+        </div>
+      ))}
+      <div class="ab-rule">
+        <span class="lbl lbl-dark">My one rule</span>
+        <p>Good collaboration and being kind. Everything else is technique.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="container ab-sec" aria-labelledby="career-h">
+    <p class="lbl">Career</p>
+    <h2 id="career-h" class="ab-h2">From brand identity to enterprise SaaS, one layer deeper each time.</h2>
+    <ol class="ab-career">
+      {career.map((c) => (
+        <li class="ab-row">
+          <div>
+            <p class:list={['lbl', c.current && 'lbl-accent']}>{c.years}</p>
+            {c.current && <span class="ab-current"><span aria-hidden="true"></span>Current</span>}
+          </div>
+          <div><p class="t3 t3-20">{c.company}</p><p class="ab-role">{c.role}</p></div>
+          <div><p class="body">{c.did}</p><p class="ab-skill">{c.skill}</p></div>
+        </li>
+      ))}
+      <li class="ab-row ab-row--last">
+        <div><p class="lbl">Weekends, until 2027</p></div>
+        <div><p class="t3 t3-20">IDC, IIT Bombay</p><p class="ab-role">ePGD, Interaction Design</p></div>
+        <div><p class="body">Human factors and qualitative research: eye tracking, task analysis, fieldwork.</p><p class="ab-skill">Also holds the <a href="https://www.cep.iitb.ac.in/course/certificate/verify/cbc5" target="_blank" rel="noopener">HFID certificate ↗<span class="sr-only"> (opens in a new tab)</span></a> from IIT Bombay.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="now" class="container ab-sec" aria-labelledby="now-h">
+    <p class="lbl">Right now</p>
+    <h2 id="now-h" class="ab-h2">Weekdays in production, weekends in the field.</h2>
+    <div class="ab-now">
+      <div class="card ab-now-c">
+        <p class="lbl lbl-accent">At LogiNext</p>
+        <ul class="ab-now-l">
+          {atWork.map((x) => <li><p class="ab-now-h">{x.href ? <a href={x.href}>{x.h}</a> : x.h}</p><p class="body body-14">{x.d}</p></li>)}
+        </ul>
+        <a class="ab-more" href="/work">See the work →</a>
+      </div>
+      <div class="card ab-now-c ab-now-c--soft">
+        <p class="lbl lbl-ink">At IDC, IIT Bombay</p>
+        <ul class="ab-now-l">
+          {atIdc.map((x) => <li><p class="ab-now-h">{x.href ? <a href={x.href}>{x.h}</a> : x.h}</p><p class="body body-14">{x.d}</p></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="ab-skills">
+      <div class="ab-skills-c">
+        <p class="lbl ab-mb">Skills</p>
+        <ul class="ab-chips">{skills.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="ab-certs-c">
+        <p class="lbl ab-mb">Certificates</p>
+        <ul class="ab-certs">{certs.map((c) => <li><span>{c.h}</span><span>{c.d}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container ab-sec" aria-label="Said about me">
+    <figure class="ab-quote">
+      <blockquote><p>“Saurav's passion for design is truly commendable, evident not only in his professional work but also in his keen eye for aesthetics.”</p></blockquote>
+      <figcaption><strong>Parth Anjaria</strong>, Product Manager at TripXOXO. We worked together at Impact.</figcaption>
+    </figure>
+  </section>
+
+  <section id="off" class="container ab-sec" aria-labelledby="off-h">
+    <p class="lbl">Off the clock</p>
+    <h2 id="off-h" class="ab-h2">There's usually a camera, a bike or a cat in the picture.</h2>
+    <div class="ab-off">
+      <div class="ab-off-row">
+        <figure class="card ab-ph ab-ph--wide">
+          <div class="ab-ph-img ab-ph-img--fill"><Img src="img/site/photography-sample.webp" alt="A photograph by Saurav: an orange cosmos flower in golden light." sizes="(min-width: 1240px) 780px, 92vw" /></div>
+          <figcaption><p class="t3">Photographer</p><p class="body">Most weekends end behind a lens. Same discipline as design: pay close attention.</p></figcaption>
+        </figure>
+        <figure class="card ab-ph">
+          <div class="ab-ph-img" style="aspect-ratio:4/5"><Img src="img/site/gabriel-1.webp" alt="Gabriel, a white cat with a grey patch, looking unimpressed." sizes="(min-width: 1240px) 400px, 92vw" /></div>
+          <figcaption><p class="t3">Gabriel runs the house</p><p class="body">Approves of nothing, supervises everything, sleeps through every deadline.</p></figcaption>
+        </figure>
+      </div>
+      <div class="ab-off-row">
+        <figure class="card ab-ph">
+          <div class="ab-ph-img" style="aspect-ratio:1/1"><Img src="img/site/cycling-photo.webp" alt="Saurav's bike, parked on a sandy trail at golden hour." sizes="(min-width: 1240px) 400px, 92vw" /></div>
+          <figcaption><p class="t3">Cyclist</p><p class="body">Good ideas arrive around km eight.</p></figcaption>
+        </figure>
+        <div class="ab-texts">
+          {text.map((t) => (
+            <div class="card ab-text">
+              <p class="t3">{t.h}</p>
+              <p class="body">{t.d}</p>
+              {t.href && <a class="ab-more ab-more--end" href={t.href} target="_blank" rel="noopener">{t.link} ↗<span class="sr-only"> (opens in a new tab)</span></a>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AboutHeaded />
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 88px; }
+  .lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lbl-accent { color: var(--accent); }
+  .lbl-ink { color: var(--text-2); }
+  .lbl-dark { color: var(--dark-muted); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card-sm); }
+  .card:hover { transform: none; box-shadow: none; }
+  .t3 { font-family: var(--font-head); font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--ink); }
+  .t3-20 { font-size: 20px; }
+  .body { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .body-14 { font-size: 14px; }
+
+  .ab-hero { padding-top: 56px; padding-bottom: 64px; }
+  .ab-hero-row { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: stretch; }
+  .ab-hero-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .ab-hero-main .eyebrow { margin: 0; }
+  .ab-h1 { margin-top: 16px; max-width: 720px; font-family: var(--font-head); font-weight: 600; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.03em; }
+  .ab-intro { margin-top: 22px; max-width: 600px; font-size: 18px; line-height: 1.55; color: var(--text-2); }
+  .ab-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .jump { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--divider); color: var(--ink); text-decoration: none; font-size: 14px; transition: background .2s ease, border-color .2s ease; }
+  .jump a:hover { background: var(--surface); border-color: var(--ink); }
+  .ab-portrait { flex: 1 1 340px; max-width: 460px; margin: 0; position: relative; border-radius: var(--r-panel); overflow: hidden; background: var(--accent-tint); min-height: 420px; display: flex; align-items: flex-end; justify-content: center; }
+  .ab-portrait :global(img) { display: block; width: 92%; height: auto; }
+  .ab-portrait figcaption { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .92); font-size: 13px; color: var(--ink); }
+
+  .ab-facts { margin: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .ab-fact { padding: 20px 22px; }
+  .ab-fact dd { margin: 8px 0 0; }
+  .ab-fact-v { font-family: var(--font-head); font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -0.02em; }
+  .ab-fact-n { display: block; margin-top: 6px; font-size: 14px; color: var(--text-2); }
+
+  .ab-sec { padding-bottom: var(--section); }
+  .ab-h2 { margin-top: 10px; font-family: var(--font-head); font-weight: 600; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+  .ab-how-head { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; }
+  .ab-lede { max-width: 460px; font-size: 17px; line-height: 1.55; color: var(--text-2); }
+  .ab-how { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .ab-pr { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .ab-seen { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--muted); }
+  .ab-seen a { color: var(--accent); }
+  .ab-rule { padding: 24px; border-radius: var(--r-card-sm); background: var(--ink); color: var(--dark-text); display: flex; flex-direction: column; gap: 10px; }
+  .ab-rule p { font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--white); }
+
+  .ab-career { margin: 32px 0 0; padding: 0; list-style: none; }
+  .ab-row { display: grid; grid-template-columns: 140px minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 8px 32px; padding: 22px 0; border-top: 1px solid var(--divider); }
+  .ab-row--last { border-bottom: 1px solid var(--divider); }
+  @media (max-width: 760px) { .ab-row { grid-template-columns: minmax(0, 1fr); } }
+  .ab-current { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent-hover); background: var(--accent-tint); padding: 3px 10px; border-radius: var(--r-pill); }
+  .ab-current span { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+  .ab-role { margin-top: 2px; font-size: 15px; color: var(--text-2); }
+  .ab-skill { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+  .ab-now { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .ab-now-c { flex: 1 1 420px; padding: 26px; }
+  .ab-now-c--soft { background: var(--surface-warm); }
+  .ab-now-l { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .ab-now-l li { padding: 12px 0; border-top: 1px solid var(--rule-soft); }
+  .ab-now-c--soft .ab-now-l li { border-top-color: var(--divider-warm); }
+  .ab-now-l li:last-child { padding-bottom: 0; }
+  .ab-now-h { font-weight: 600; }
+  .ab-now-h a { color: var(--ink); text-decoration-color: var(--divider); text-underline-offset: 3px; }
+  .ab-now-h a:hover { color: var(--accent); }
+  .ab-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-weight: 600; font-size: 15px; }
+  .ab-more--end { margin-top: auto; }
+  .ab-skills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 24px 48px; }
+  .ab-skills-c { flex: 2 1 480px; }
+  .ab-certs-c { flex: 1 1 320px; }
+  .ab-mb { margin-bottom: 12px; }
+  .ab-chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ab-chips li { display: inline-flex; align-items: center; font-size: 14px; line-height: 1.4; padding: 7px 14px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+  .ab-certs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .ab-certs li { display: flex; justify-content: space-between; gap: 12px; }
+  .ab-certs li span:first-child { font-weight: 500; }
+  .ab-certs li span:last-child { color: var(--muted); text-align: right; }
+
+  .ab-quote { margin: 0; padding: clamp(28px, 4vw, 48px); border-radius: var(--r-panel); background: var(--accent-tint); }
+  .ab-quote blockquote { margin: 0; }
+  .ab-quote blockquote p { max-width: 880px; font-family: var(--font-head); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+  .ab-quote figcaption { margin-top: 20px; font-size: 15px; color: var(--text-2); }
+  .ab-quote strong { color: var(--ink); }
+
+  .ab-off { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .ab-off-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .ab-ph { flex: 1 1 280px; min-width: 0; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .ab-ph--wide { flex: 2 1 520px; }
+  .ab-ph-img { overflow: hidden; }
+  .ab-ph-img--fill { flex: 1 1 auto; min-height: 320px; position: relative; }
+  .ab-ph-img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ab-ph-img--fill :global(img) { position: absolute; inset: 0; }
+  .ab-ph figcaption { padding: 18px 22px; }
+  .ab-texts { flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .ab-text { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+
+  @media (prefers-reduced-motion: reduce) { .jump a { transition: none; } }
+</style>

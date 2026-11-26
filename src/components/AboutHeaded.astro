@@ -1,0 +1,31 @@
+---
+// About → "Where I'm headed" (design-reference/About.dc.html). Its own component so it is easy to drop:
+// remove <AboutHeaded /> and its jump link in src/pages/about.astro.
+---
+<section id="next" class="container headed" aria-labelledby="next-h">
+  <div class="headed-row">
+    <div class="headed-dark">
+      <p class="lbl">Where I'm headed</p>
+      <h2 id="next-h">In ten years, I want to be building my own idea.</h2>
+      <p class="headed-p">Something that's mine end to end and creates real value. The lead role, the diploma, the side projects and the photography are all groundwork for it. I'm collecting range. It's the one thing I've consistently bet on.</p>
+    </div>
+    <div class="headed-card">
+      <p class="lbl lbl-muted">What I'm working on in myself</p>
+      <p class="headed-big">Focus.</p>
+      <p class="headed-body">I can build the thing. I'm still learning to pick the thing, and stand behind it long enough for it to matter.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .headed { padding-bottom: var(--section); scroll-margin-top: 88px; }
+  .headed-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dark-muted); }
+  .lbl-muted { color: var(--muted); }
+  .headed-dark { flex: 2 1 520px; padding: clamp(26px, 3.5vw, 40px); border-radius: var(--r-panel); background: var(--ink); color: var(--dark-text); }
+  .headed-dark h2 { margin-top: 12px; font-family: var(--font-head); font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
+  .headed-p { margin-top: 14px; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--dark-text-2); }
+  .headed-card { flex: 1 1 300px; padding: clamp(26px, 3.5vw, 40px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card-sm); display: flex; flex-direction: column; gap: 10px; }
+  .headed-big { font-family: var(--font-head); font-weight: 600; font-size: 24px; line-height: 1.2; }
+  .headed-body { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+</style>
