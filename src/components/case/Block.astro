@@ -204,7 +204,7 @@ const label = (s: string) => s; // labels are plain text
   )}
 
   {b.type === 'points' && (
-    <div class="grid" style={`--min:${b.cols >= 4 ? 190 : b.cols === 3 ? 220 : 280}px`}>
+    <div class="grid" style={`--min:${b.cols >= 4 ? 190 : b.cols === 3 ? 220 : 340}px`}>
       {b.items.map((p: any) => (
         <div class="card pad-22 stack-8">
           {p.tag && <p class="lbl t-accent">{p.tag}</p>}
