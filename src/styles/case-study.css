@@ -258,3 +258,4 @@
 .cs-end-actions .btn { padding: 0 20px; }
 
 @media (prefers-reduced-motion: reduce) { .toc a { transition: none; } }
+.panel-metrics:last-child { padding-bottom: 0; border-bottom: 0; }
