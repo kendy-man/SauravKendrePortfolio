@@ -5,6 +5,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Shot from '../../components/case/Shot.astro';
 import Block from '../../components/case/Block.astro';
+import Trailer from '../../components/case/Trailer.astro';
 import { inline } from '../../lib/rich';
 import { work, nextSlug } from '../../data/work';
 import '../../styles/case-study.css';
@@ -80,14 +81,18 @@ const nextTitle = next ? (work.find((w) => w.slug === next)?.title ?? all.find((
         ))}
       </dl>
 
-      <figure class="cs-cover">
-        <div class="cs-cover-panel">
-          {d.cover.src
-            ? <Shot shot={{ src: d.cover.src, alt: d.cover.alt, pins: [], notes: [] }} />
-            : <div class="cs-cover-slot">{d.cover.label}</div>}
-        </div>
-        {d.cover.caption && <figcaption set:html={inline(d.cover.caption)} />}
-      </figure>
+      {d.trailer
+        ? <div class="cs-cover"><Trailer slug={entry.id} title={d.title} chapters={d.trailer.chapters} cover={d.cover} /></div>
+        : (
+          <figure class="cs-cover">
+            <div class="cs-cover-panel">
+              {d.cover.src
+                ? <Shot shot={{ src: d.cover.src, alt: d.cover.alt, pins: [], notes: [] }} />
+                : <div class="cs-cover-slot">{d.cover.label}</div>}
+            </div>
+            {d.cover.caption && <figcaption set:html={inline(d.cover.caption)} />}
+          </figure>
+        )}
     </header>
 
     <div class="cs-wrap">

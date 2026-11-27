@@ -45,6 +45,24 @@ cover:
   src: img/site/4iQ7aefMaKUpzY1Gked5kway30.webp
   alt: Pret a Manger, final design
 links: []
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: Pret A Manger was coming to India with Jio. Its UK app shows the menu and takes payment.
+  - label: Problem
+    head: the problem
+    say: In India, people already pay by UPI. A menu and a payment screen are not a reason to open an app.
+  - label: My part
+    head: my part
+    say: I was one of three designers, working with Pret India, Jio Retail and the product team.
+  - label: What I did
+    head: what I did
+    say: We benchmarked five apps, from Domino's and Starbucks to Zomato and Swiggy. Then we proposed and designed in-app ordering, with clear customisation.
+  - label: Result
+    head: the result
+    say: Stakeholders agreed to take the app beyond menu viewing. The ordering screens are final, and the loyalty flow is in progress.
 chapters:
 - id: glance
   nav: At a glance

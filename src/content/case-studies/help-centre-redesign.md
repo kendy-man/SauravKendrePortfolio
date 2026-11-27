@@ -50,6 +50,24 @@ links:
   href: https://embed.figma.com/design/Br3yz1JTaMTluKtC5flivY/Design-Compilation?node-id=40000023-23867
 - label: Open the final Figma file
   href: https://embed.figma.com/design/uCTCRURMthmODcPXDjKAv8/HelpCentre?node-id=0-1
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: LogiNext has one Help Centre for all its products, used by dispatchers, shippers, drivers and employees.
+  - label: Problem
+    head: the problem
+    say: It was one flat pile of articles. A thirty-second lookup took three minutes, so most people gave up and pinged support.
+  - label: My part
+    head: my part
+    say: I was the sole designer, end to end, working with the CEO, the VP of Product, two PMs and tech writing.
+  - label: What I did
+    head: what I did
+    say: I rebuilt the landing page around who is asking, without touching the article database, and ran the stakeholder review live on a working wireframe.
+  - label: Result
+    head: the result
+    say: Sign-off took three to four hours instead of about a week. It shipped with audience-first navigation. It is early, so I am not claiming impact numbers yet.
 chapters:
 - id: glance
   nav: At a glance

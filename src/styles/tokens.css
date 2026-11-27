@@ -16,6 +16,7 @@
   --surface-warm: #EEEDE6;      /* About: the IDC card */
   --divider-warm: #DCDAD1;      /* rules inside --surface-warm */
   --chip-hover: #8C8E94;        /* Work: topic chip hover border */
+  --trailer-paper: #ECEDE9;     /* case trailer: notebook paper (the canvas draws its own) */
   --accent: #2B45D4;
   --accent-hover: #1A2E9E;
   --accent-tint: #E9ECFB;

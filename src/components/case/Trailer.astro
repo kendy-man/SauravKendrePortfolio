@@ -1,0 +1,103 @@
+---
+// The case study trailer, in place of the hero image. Pages are drawn by src/lib/trailer/player.ts.
+// Without JavaScript the cover image shows instead.
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/700.css';
+import Img from '../Img.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  chapters: { label: string; head: string; say: string }[];
+  cover?: { src?: string; alt: string };
+}
+const { slug, title, chapters, cover } = Astro.props;
+const plain = title.replace(/[*_=]/g, '');
+---
+<div class="tr" data-trailer data-slug={slug} data-title={plain} role="region" aria-label={`Trailer: ${plain}`}>
+  <div class="tr-stage">
+    <canvas role="img" aria-label="Hand-drawn notebook pages that illustrate the trailer. The captions below say the same thing."></canvas>
+    {cover?.src && <div class="tr-poster"><Img src={cover.src} alt={cover.alt} eager sizes="(min-width: 1240px) 1100px, 92vw" /></div>}
+  </div>
+
+  <div class="tr-under">
+    <p class="tr-cap" data-tr-cap><span data-tr-cap-text>{chapters[0]?.say}</span></p>
+    <div class="tr-end" data-tr-end hidden>
+      <button type="button" class="btn btn--white" data-tr-replay>Watch again</button>
+      <a class="btn btn--secondary-dark" href="#glance">Read the case study ↓</a>
+    </div>
+  </div>
+
+  <div class="tr-bar">
+    <button type="button" class="tr-ic" data-tr-play data-state="play" aria-label="Play trailer">
+      <svg class="i-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg>
+      <svg class="i-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+      <svg class="i-replay" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4v4.5h4.5"></path></svg>
+    </button>
+    <ol class="tr-segs" aria-label="Chapters">
+      {chapters.map((c, i) => (
+        <li style={`flex:${Math.max(4.5, c.say.split(/\s+/).length / 2.7 + .8).toFixed(2)}`}>
+          <button type="button" class="tr-seg" data-tr-seg aria-label={`Chapter ${i + 1}: ${c.label}`}><i><b></b></i><span>{c.label}</span></button>
+        </li>
+      ))}
+    </ol>
+    <span class="tr-time" data-tr-time aria-hidden="true">0:00</span>
+    <button type="button" class="tr-ic tr-cc" data-tr-cc aria-pressed="true" aria-label="Captions">CC</button>
+    <button type="button" class="tr-ic" data-tr-voice data-state="off" aria-pressed="false" aria-label="Turn sound on">
+      <svg class="i-off" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M22 9l-6 6M16 9l6 6"></path></svg>
+      <svg class="i-on" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+    </button>
+  </div>
+
+  <script type="application/json" data-tr-data set:html={JSON.stringify(chapters)} />
+</div>
+
+<style>
+  /* Sized so the page, captions and controls fit on one laptop screen */
+  .tr { max-width: min(100%, calc((100svh - 250px) * 16 / 9 + 44px)); margin-inline: auto; background: var(--ink); color: var(--dark-text); border-radius: var(--r-panel); padding: clamp(12px, 2vw, 22px); box-shadow: 0 24px 60px rgba(23, 24, 26, .18); }
+  .tr-stage { position: relative; }
+  .tr canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--trailer-paper); }
+  .tr-poster { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .tr-poster :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .tr[data-ready] .tr-poster { display: none; }
+
+  .tr-under { display: grid; align-items: center; justify-items: center; min-height: clamp(78px, 9vw, 104px); padding: 14px 8px 6px; text-align: center; }
+  .tr-under > * { grid-area: 1 / 1; }
+  .tr-cap { max-width: 62ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; color: var(--white); text-wrap: balance; }
+  .tr-cap[hidden], .tr-end[hidden] { display: none; }
+  .tr-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tr:not([data-ready]) .tr-under, .tr:not([data-ready]) .tr-bar { display: none; }
+
+  .tr-bar { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
+  .tr-ic { flex: none; min-width: 44px; height: 44px; padding: 0 10px; border-radius: var(--r-pill); border: 1px solid var(--dark-border); background: transparent; color: var(--dark-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font: inherit; font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .tr-ic:hover:not(:disabled) { background: var(--dark-surface); border-color: var(--dark-muted); }
+  .tr-ic:disabled { opacity: .45; cursor: default; }
+  .tr-ic:focus-visible, .tr-seg:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  .tr-ic svg { display: none; }
+  .tr-ic[data-state='play'] .i-play, .tr-ic[data-state='pause'] .i-pause, .tr-ic[data-state='replay'] .i-replay,
+  .tr-ic[data-state='off'] .i-off, .tr-ic[data-state='on'] .i-on { display: block; }
+  .tr-cc[aria-pressed='true'], .tr-ic[data-state='on'] { background: var(--white); border-color: var(--white); color: var(--ink); }
+  .tr-cc[aria-pressed='true']:hover, .tr-ic[data-state='on']:hover { background: var(--dark-text-2); }
+
+  .tr-segs { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; gap: 6px; }
+  .tr-segs li { min-width: 0; display: flex; }
+  .tr-seg { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; border-radius: 4px; }
+  .tr-seg i { display: block; height: 3px; border-radius: 3px; background: var(--dark-border); overflow: hidden; }
+  .tr-seg b { display: block; height: 100%; background: var(--dark-muted-2); transform-origin: 0 50%; transform: scaleX(0); }
+  .tr-seg.cur b { background: var(--white); }
+  .tr-seg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dark-muted); transition: color .2s ease; }
+  .tr-seg.cur span, .tr-seg:hover span { color: var(--white); }
+  .tr-time { flex: none; min-width: 84px; text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--dark-muted-2); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 700px) {
+    .tr-seg span { display: none; }
+    .tr-time { display: none; }
+    .tr-bar { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tr-ic, .tr-seg span { transition: none; } }
+</style>
+
+<script>
+  import { initTrailers } from '../../lib/trailer/player';
+  initTrailers();
+</script>

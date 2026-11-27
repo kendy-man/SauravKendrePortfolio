@@ -30,6 +30,24 @@ cover:
   alt: "The tax simulator: a test invoice on the left, the outcome and a step-by-step trace on the right."
   caption: "The tax simulator, the screen behind the most important decision in this project."
 
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: A client asked LogiNext to build invoicing inside the dispatch tool, with tax, e-invoicing and e-way bills.
+  - label: Problem
+    head: the problem
+    say: Nobody on the team knew finance, me included. And backend needed designs in ten days.
+  - label: My part
+    head: my part
+    say: I was the only designer, working with four PMs, four developers and the VP of Product.
+  - label: What I did
+    head: what I did
+    say: I learned the domain in two days, cut the scope to what users needed, and designed six modules as one chain, from tax to e-way bill.
+  - label: Result
+    head: the result
+    say: Wireframes were done in ten days, so backend could start early. Six modules shipped, and it is live.
 chapters:
   - id: glance
     nav: At a glance

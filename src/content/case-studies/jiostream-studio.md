@@ -44,6 +44,24 @@ cover:
   src: img/site/ZDGP3CH6GHPrzFDKwNPDC4YBmY.webp
   alt: JioStream Studio, final design
 links: []
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: JioStream Studio is Jio's no-code console for shoppable video. Brands use it to put interactive videos into their app or site.
+  - label: Problem
+    head: the problem
+    say: Building a playlist meant picking videos by name and tag, with no preview, no way to reorder, and no way to see it without integrating code.
+  - label: My part
+    head: my part
+    say: I was the product designer, for three weeks, with the VP of Jio Commerce and two tech leads.
+  - label: What I did
+    head: what I did
+    say: I checked the hypothesis with client admins, then designed a drag-and-drop playlist builder and a live preview in three layouts.
+  - label: Result
+    head: the result
+    say: Admins can now build and preview a playlist without writing or testing any code.
 chapters:
 - id: glance
   nav: At a glance

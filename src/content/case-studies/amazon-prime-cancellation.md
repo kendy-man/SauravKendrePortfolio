@@ -51,6 +51,24 @@ cover:
   src: img/site/prime-hero-cover.webp
   alt: 'Unsubscribing from Amazon Prime: hero cover'
 links: []
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: This was a human factors study at IDC, IIT Bombay, on how you cancel Amazon Prime on a phone in India.
+  - label: Problem
+    head: the problem
+    say: Joining takes three taps. Leaving takes eleven, sends you to a browser without warning, and guilt-trips you on the way out.
+  - label: My part
+    head: my part
+    say: We were three people with five days. I co-led the heuristic audit, ran the error prediction, and built the redesign prototype.
+  - label: What I did
+    head: what I did
+    say: We pulled the flow apart with four methods, including eye-tracking. Then we rebuilt the path, not the look.
+  - label: Result
+    head: the result
+    say: Every participant cancelled faster. Time halved, taps went from eleven to five, and usability went from grade F to grade A, with five participants.
 chapters:
 - id: glance
   nav: At a glance

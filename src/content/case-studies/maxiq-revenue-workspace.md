@@ -49,6 +49,24 @@ cover:
 links:
 - label: Open the clickable prototype
   href: /prototypes/loremiq-revenue-workspace.html
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: This was a take-home for MaxIQ. The brief asked for a revenue workspace for a sales team, in three screens.
+  - label: Problem
+    head: the problem
+    say: A rep needs to know which deals to touch today. Her manager needs the team's gap. Each has about ten seconds.
+  - label: My part
+    head: my part
+    say: I worked alone, for four days, with the sample data from the brief.
+  - label: What I did
+    head: what I did
+    say: I read the numbers before opening Figma. I kept four of seven KPIs, put the riskiest deal first, and used colour only where someone needs to act.
+  - label: Result
+    head: the result
+    say: I delivered twenty-four boards and a clickable prototype, with every state on laptop and tablet. It is a take-home, so there are no usage numbers.
 chapters:
 - id: glance
   nav: At a glance

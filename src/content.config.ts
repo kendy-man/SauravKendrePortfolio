@@ -120,6 +120,9 @@ const caseStudies = defineCollection({
     facts: z.array(z.object({ label: z.string(), value: z.string(), live: z.boolean().optional() })),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // prototype and Figma links under the intro
     placeholder: z.boolean().optional(),   // a page waiting for Saurav's content
+    // Trailer from the live site: drawn notebook pages (src/lib/trailer/sketch.js) with these captions.
+    // When present it replaces the cover image in the hero.
+    trailer: z.object({ chapters: z.array(z.object({ label: z.string(), head: z.string(), say: z.string() })) }).optional(),
     cover: z.object({ src: z.string().optional(), alt: z.string().default(''), caption: z.string().optional(), label: z.string().default('Hero shot') }),
 
     // Chapters, in order. The rail and the mobile picker are built from these.

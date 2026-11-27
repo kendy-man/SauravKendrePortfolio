@@ -53,6 +53,24 @@ cover:
 links:
 - label: Try the interactive prototype
   href: /prototypes/cost-estimates.html
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: At LogiNext, rate charts set the price of every shipment. The estimates that came out of them were read-only.
+  - label: Problem
+    head: the problem
+    say: So every correction became a Slack thread, and dispatchers started editing the rate charts themselves to push one change through.
+  - label: My part
+    head: my part
+    say: I was the sole designer, over two sprints, with the VP of Product, two PMs and engineering.
+  - label: What I did
+    head: what I did
+    say: I interviewed dispatchers and shipper ops managers, then designed one popup. You edit only the safe fields, see the math on every row, and every change is logged.
+  - label: Result
+    head: the result
+    say: Tested on twelve accounts, then shipped to everyone. Revising an estimate went from forty-two minutes to eleven, and rate-chart edits went to zero.
 chapters:
 - id: glance
   nav: At a glance

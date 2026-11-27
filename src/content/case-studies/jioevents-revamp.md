@@ -52,6 +52,24 @@ cover:
   src: img/site/jioevents/7.webp
   alt: JioEvents Revamp case study cover
 links: []
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: JioEvents is Jio's virtual events platform, built on JioMeet. More than thirteen hundred organisers use it every month.
+  - label: Problem
+    head: the problem
+    say: It began as a webinar mode bolted onto a meeting tool, and organisers were leaving after their first event.
+  - label: My part
+    head: my part
+    say: I led the design, with four designers, for twelve weeks, from research to evaluation.
+  - label: What I did
+    head: what I did
+    say: We ran research and a competitor sweep across a hundred and twenty-five parameters, then rebuilt the information architecture and every journey, for organisers and attendees.
+  - label: Result
+    head: the result
+    say: Six months after launch, organiser retention more than doubled, events grew by almost half, and a first event went live in under a day.
 chapters:
 - id: glance
   nav: At a glance

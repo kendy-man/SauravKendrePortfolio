@@ -45,6 +45,24 @@ cover:
   src: img/site/4qo0f0Uc16tOpx4CVpET4OmhRBs.webp
   alt: Pret Loyalty Research, final design
 links: []
+# Trailer, from the live site: one notebook page per chapter, drawn while the caption shows.
+trailer:
+  chapters:
+  - label: Setting
+    head: the setting
+    say: Pret A Manger partnered with Jio to enter India, and needed a loyalty programme that fits this market.
+  - label: Problem
+    head: the problem
+    say: The programme was shaped for the UK. In India, paying by UPI is already effortless, so a loyalty programme needs a clear reason to join.
+  - label: My part
+    head: my part
+    say: I was the UX researcher, on a two-week sprint, with retail strategists and the Jio loyalty team.
+  - label: What I did
+    head: what I did
+    say: I compared seven food brands, studied five loyalty programmes in depth, and mapped where people get stuck at each stage.
+  - label: Result
+    head: the recommendation
+    say: The recommendation was to keep it simple. One rupee earns one point, and the first purchase gets an instant reward.
 chapters:
 - id: glance
   nav: At a glance
