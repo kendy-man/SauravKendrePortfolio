@@ -84,6 +84,9 @@ const block = z.discriminatedUnion('type', [
     })),
   }),
   z.object({ type: z.literal('list'), ...base, items: z.array(z.string()) }),
+  // Interactive blocks
+  z.object({ type: z.literal('carousel'), ...base, note: z.string().optional(), label: z.string().optional(), ratio: z.string().optional(), items: z.array(fig) }),
+  z.object({ type: z.literal('nexusBrand'), ...base }),   // live brand colour switch, Nexus case studies only
   z.object({ type: z.literal('facts'), ...base, items: z.array(z.object({ label: z.string(), value: z.string() })) }),
   z.object({
     type: z.literal('metrics'), ...base,
@@ -124,6 +127,14 @@ const caseStudies = defineCollection({
     // When present it replaces the cover image in the hero.
     trailer: z.object({ chapters: z.array(z.object({ label: z.string(), head: z.string(), say: z.string() })) }).optional(),
     cover: z.object({ src: z.string().optional(), alt: z.string().default(''), caption: z.string().optional(), label: z.string().default('Hero shot') }),
+    // An interactive hero in place of the cover image (the cover still feeds cards and fallbacks).
+    hero: z.discriminatedUnion('type', [
+      z.object({ type: z.literal('nexusXray'), caption: z.string().optional() }),
+      z.object({
+        type: z.literal('relay'), label: z.string(), loop: z.string(),
+        stations: z.array(z.object({ who: z.enum(['ai', 'me', 'both']), tag: z.string(), title: z.string(), body: z.string() })),
+      }),
+    ]).optional(),
 
     // Chapters, in order. The rail and the mobile picker are built from these.
     chapters: z.array(z.object({

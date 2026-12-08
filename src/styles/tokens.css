@@ -46,6 +46,12 @@
   --focused-tint: #EFE9DD;  --focused-ink: #6B5A3A;  --focused-line: #B9A57E;  --focused-dot: #A8884E;
   --consumer-tint: #F6E4E4; --consumer-ink: #7A3E44; --consumer-line: #D29AA0; --consumer-dot: #C0606A;
   --research-tint: #E2ECE6; --research-ink: #355C47; --research-line: #8DB39C; --research-dot: #4E8A66;
+  /* Nexus case studies: X-ray outlines on the live Order list (from the supplied page),
+     and the Me stations of the AI relay */
+  --xray-org: #6FC44B;  --xray-org-label: #14210D;  --xray-org-text: #B9F39F;
+  --xray-mol: #FF7AD9;  --xray-mol-label: #3A0F30;  --xray-mol-text: #FFC1EE;
+  --xray-atom: #FFD24A; --xray-atom-label: #3A2C05; --xray-atom-text: #FFE48C;
+  --nexus-frame: #F5F5F5;       /* behind live Nexus components while they load */
   /* Second consumer slot colour, used by the JioStream Studio card on the homepage design */
   --stream-tint: #E3E8F3;   --stream-ink: #36476B;
 

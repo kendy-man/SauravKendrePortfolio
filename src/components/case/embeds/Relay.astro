@@ -1,0 +1,52 @@
+---
+// Hero of the Nexus AI workflow case: the relay drawn as one route, stations coloured by who
+// owns them (AI or me), with a token travelling it. From the supplied page's hero.
+// Replaces the cover image.
+import { inline } from '../../../lib/rich';
+import '../../../styles/case-embeds.css';
+
+interface Station { who: 'ai' | 'me' | 'both'; tag: string; title: string; body: string }
+interface Props { label: string; stations: Station[]; loop: string }
+const { label, stations, loop } = Astro.props;
+---
+<figure class="cs-cover rly" data-relay>
+  <div class="rly-panel">
+    <div class="rly-route">
+      <svg class="rly-svg" aria-hidden="true"></svg>
+      <ol class="rly-st" aria-label={label}>
+        {stations.map((s) => (
+          <li class:list={['rly-stn', `rly-stn--${s.who}`]}>
+            <span class:list={['rly-tag', s.who === 'me' ? 'rly-tag--me' : 'rly-tag--ai']}>{s.tag}</span>
+            <b>{s.title}</b>
+            <p set:html={inline(s.body)} />
+          </li>
+        ))}
+      </ol>
+      <p class="rly-loop"><span set:html={inline(loop)} /><i aria-hidden="true"></i><span class="rly-tag rly-tag--me">loop</span></p>
+    </div>
+  </div>
+</figure>
+
+<script>
+  // Draws the dashed route through the stations and sends a token along it, when they sit in one row.
+  document.querySelectorAll<HTMLElement>('[data-relay]').forEach((box) => {
+    const route = box.querySelector<HTMLElement>('.rly-route')!;
+    const svg = box.querySelector<SVGSVGElement>('.rly-svg')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const draw = () => {
+      const stns = [...route.querySelectorAll<HTMLElement>('.rly-stn')];
+      const b = route.getBoundingClientRect();
+      const pts = stns.map((s) => { const r = s.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top - 13]; });
+      const sameRow = pts.length > 1 && pts.every((p) => Math.abs(p[1] - pts[0][1]) < 4);
+      if (!sameRow) { svg.innerHTML = ''; return; }
+      const d = 'M' + pts.map((p) => p.join(' ')).join(' L');
+      const dots = pts.map((p) => `<circle class="rly-pin" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join('');
+      const token = reduce.matches
+        ? ''
+        : `<circle class="rly-token" r="6"><animateMotion dur="7s" repeatCount="indefinite" path="${d}"/></circle>`;
+      svg.innerHTML = `<path class="rly-path" d="${d}"/>${dots}${token}`;
+    };
+    new ResizeObserver(draw).observe(route);
+    reduce.addEventListener('change', draw);
+  });
+</script>

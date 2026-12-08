@@ -1,0 +1,48 @@
+---
+// "Bind meaning, not colour": primitive → semantic → component, with a brand colour switch
+// that recolours every live Nexus component on the page, the hero's Order list included.
+import '../../../styles/case-embeds.css';
+
+const semantic = [
+  ['action-primary-bg', 'Primary Button'],
+  ['surface-brand', 'App bar, modal header'],
+  ['text-link', 'Order No. links'],
+  ['border-focus', 'Focus ring'],
+  ['icon-default', 'Default icons'],
+];
+// Demo values from the supplied page. LogiNext purple is the real primitive.
+const picks = [['#6F0881', 'LogiNext purple'], ['#00695C', 'Teal'], ['#1F4FD1', 'Cobalt'], ['#B3261E', 'Crimson']];
+---
+<div class="nxb" data-nexus-brand>
+  <div class="nxb-arch">
+    <div class="nxb-col">
+      <p class="lbl">Primitive</p>
+      <div class="nxb-prim"><code>purple-500</code><b data-hex>#6F0881</b></div>
+    </div>
+    <div class="nxb-col nxb-mid">
+      <p class="lbl">Semantic (5 of the 12 that alias it)</p>
+      {semantic.map(([t]) => <div class="nxb-sem"><i></i><code>{t}</code></div>)}
+    </div>
+    <div class="nxb-col nxb-end">
+      <p class="lbl">Component</p>
+      {semantic.map(([, c]) => <div class="nxb-sem">{c}</div>)}
+    </div>
+  </div>
+
+  <div class="nxb-picks" role="group" aria-label="Try another brand colour">
+    <span class="nxb-k">Try another brand colour</span>
+    {picks.map(([c, name], i) => (
+      <button type="button" class="nxb-chip" data-c={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`}><i aria-hidden="true"></i>{name}</button>
+    ))}
+  </div>
+
+  <div class="nx-frame nx-frame--flat">
+    <div class="nx-stage nx"><p class="nx-wait">Loading components…</p></div>
+  </div>
+  <p class="nxb-note">The other purple steps (hover, selected, subtle) are derived from your pick here for the demo. In Nexus they're separate primitives.</p>
+</div>
+
+<script>
+  import { initBrand } from '../../../lib/nexus/brand';
+  document.querySelectorAll<HTMLElement>('[data-nexus-brand]').forEach((b) => initBrand(b));
+</script>

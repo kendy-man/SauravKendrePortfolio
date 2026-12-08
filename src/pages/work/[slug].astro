@@ -6,6 +6,8 @@ import Base from '../../layouts/Base.astro';
 import Shot from '../../components/case/Shot.astro';
 import Block from '../../components/case/Block.astro';
 import Trailer from '../../components/case/Trailer.astro';
+import NexusXray from '../../components/case/embeds/NexusXray.astro';
+import Relay from '../../components/case/embeds/Relay.astro';
 import { inline } from '../../lib/rich';
 import { work, nextSlug } from '../../data/work';
 import '../../styles/case-study.css';
@@ -81,7 +83,9 @@ const nextTitle = next ? (work.find((w) => w.slug === next)?.title ?? all.find((
         ))}
       </dl>
 
-      {d.trailer
+      {d.hero?.type === 'nexusXray' ? <NexusXray cover={d.cover} caption={d.hero.caption ?? d.cover.caption} />
+        : d.hero?.type === 'relay' ? <Relay label={d.hero.label} stations={d.hero.stations} loop={d.hero.loop} />
+        : d.trailer
         ? <div class="cs-cover"><Trailer slug={entry.id} title={d.title} chapters={d.trailer.chapters} cover={d.cover} /></div>
         : (
           <figure class="cs-cover">

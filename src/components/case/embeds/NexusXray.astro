@@ -1,0 +1,38 @@
+---
+// Hero of the Nexus design system case: the Order list rendered live from the Nexus library,
+// with an X-ray of its organisms, molecules and atoms. Replaces the cover image.
+// The cover screenshot shows in the same frame until the library loads (about 2 MB).
+import Img from '../../Img.astro';
+import { inline } from '../../../lib/rich';
+import '../../../styles/case-embeds.css';
+
+interface Props { cover: { src?: string; alt: string }; caption?: string }
+const { cover, caption } = Astro.props;
+const views = [['screen', 'Screen'], ['o', 'X-ray: organisms'], ['m', 'Molecules'], ['a', 'Atoms']];
+---
+<figure class="cs-cover nxr" data-nexus-xray>
+  <div class="cs-cover-panel">
+    <div class="nxr-ctl">
+      <div class="seg nxr-seg" role="group" aria-label="Show the screen or its X-ray">
+        {views.map(([v, label], i) => (
+          <button type="button" data-view={v} aria-pressed={i === 0 ? 'true' : 'false'} class:list={[i === 0 && 'on']} disabled>
+            {v === 'o' ? <><span class="nxr-long">X-ray: organisms</span><span class="nxr-short" aria-hidden="true">Organisms</span></> : label}
+          </button>
+        ))}
+      </div>
+      <p class="nxr-read" data-readout aria-live="polite"></p>
+    </div>
+    <div class="nx-frame">
+      <div class="nx-stage nx nx-stage--hero">
+        {cover.src && <Img src={cover.src} alt={cover.alt} class="nx-fallback" eager sizes="(min-width: 1240px) 1150px, 92vw" />}
+        <p class="nx-wait">Loading the Nexus component library (about 2 MB)…</p>
+      </div>
+    </div>
+  </div>
+  {caption && <figcaption set:html={inline(caption)} />}
+</figure>
+
+<script>
+  import { initXray } from '../../../lib/nexus/xray';
+  document.querySelectorAll<HTMLElement>('[data-nexus-xray]').forEach((b) => initXray(b));
+</script>

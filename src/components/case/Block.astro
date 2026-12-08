@@ -2,6 +2,8 @@
 // Renders one content block inside a case study chapter. Styles live in CaseStudy.css.
 import Img from '../Img.astro';
 import Shot from './Shot.astro';
+import Carousel from './embeds/Carousel.astro';
+import NexusBrand from './embeds/NexusBrand.astro';
 import { inline } from '../../lib/rich';
 
 interface Props { block: any; index: number }
@@ -279,6 +281,10 @@ const label = (s: string) => s; // labels are plain text
       ))}
     </div>
   )}
+
+  {b.type === 'carousel' && <Carousel items={b.items} note={b.note} label={b.label ?? b.title} ratio={b.ratio} />}
+
+  {b.type === 'nexusBrand' && <NexusBrand />}
 
   {b.type === 'list' && (
     <ul class="blist">{b.items.map((x: string) => <li set:html={inline(x)} />)}</ul>

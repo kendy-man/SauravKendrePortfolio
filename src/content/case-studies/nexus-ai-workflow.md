@@ -32,24 +32,20 @@ cover:
   src: img/nexus/saptiers.webp
   alt: "Service Area Profile tiers screen, built from Nexus components"
   caption: "Service Area Profile, the first PRD built on Nexus. The agent built from library components; I made the calls."
+# The hero is the relay from the supplied page, in place of the cover image.
+hero:
+  type: relay
+  label: "The relay, from sources to screens"
+  loop: "Every correction and approved component goes back into Nexus"
+  stations:
+    - { who: ai, tag: "AI", title: "Read the product", body: "Figma file, production CSS, Storybook and the live QA app, read by machine, not by memory." }
+    - { who: ai, tag: "AI", title: "Extract, closed world", body: "Only what's observably there. Every line cites a node. Gaps and conflicts are flagged, never filled." }
+    - { who: me, tag: "Me", title: "Decide on record", body: "The run stops for me. My answers become numbered decisions the agent has to obey." }
+    - { who: both, tag: "AI + me", title: "Nexus", body: "Tokens, 314 components, a README contract each, layouts and templates. Written for a reader with no memory." }
+    - { who: ai, tag: "AI", title: "Build from the library", body: "Screens in Figma or on a canvas, from library components only. Missing pieces become slots." }
+    - { who: me, tag: "Me", title: "Review and approve", body: "I correct, approve proposals, and turn every repeated correction into a rule." }
 
 chapters:
-  - id: relay
-    nav: The relay
-    kicker: The workflow
-    title: "AI reads, extracts and builds. I decide, review and approve."
-    lede: "Every station has one owner. Every correction and approved component goes back into Nexus, so the loop closes."
-    blocks:
-      - type: stages
-        label: "The relay, from sources to screens"
-        items:
-          - { title: "Read the product", body: "**AI.** Figma file, production CSS, Storybook and the live QA app, read by machine, not by memory." }
-          - { title: "Extract, closed world", body: "**AI.** Only what's observably there. Every line cites a node. Gaps and conflicts are flagged, never filled." }
-          - { title: "Decide on record", body: "**Me.** The run stops for me. My answers become numbered decisions the agent has to obey.", highlight: true }
-          - { title: "Nexus", body: "**AI + me.** Tokens, 314 components, a README contract each, layouts and templates. Written for a reader with no memory." }
-          - { title: "Build from the library", body: "**AI.** Screens in Figma or on a canvas, from library components only. Missing pieces become slots." }
-          - { title: "Review and approve", body: "**Me.** I correct, approve proposals, and turn every repeated correction into a rule.", highlight: true }
-
   - id: failure
     nav: How AI fails
     kicker: Starting point

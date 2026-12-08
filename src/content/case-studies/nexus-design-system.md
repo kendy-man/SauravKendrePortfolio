@@ -29,10 +29,14 @@ facts:
   - { label: "Year", value: "2026" }
 links:
   - { label: "Interactive version", href: "/interactive/nexus-design-system.html" }
+# The hero renders Order › All Orders live from the Nexus library, with the X-ray.
+# The cover screenshot is the same screen: it shows until the library loads.
 cover:
-  src: img/nexus/liveops.webp
-  alt: "The Live template: the live map with order and fleet panes, composed from Nexus components"
-  caption: "The Live template, composed only from Nexus components, with QA sample data. The interactive version renders the Order list live, with an X-ray of every component on it."
+  src: img/nexus/listview.webp
+  alt: "Order › All Orders, built from the Nexus library: page header and a full-width table"
+hero:
+  type: nexusXray
+  caption: "This isn't a screenshot. Order › All Orders is rendered live from the Nexus React library, with the same tokens and Roboto files as the Figma library. Turn on the X-ray to see what it's made of. Rows are QA sample data."
 
 chapters:
   - id: problem
@@ -126,24 +130,9 @@ chapters:
     nav: Tokens
     kicker: Tokens
     title: "Bind meaning, not colour"
-    lede: "Three layers, one direction. 135 primitives exist only so 142 semantic tokens have something to point at. Components bind the semantic layer and nothing else."
-    skimNote: "In Full: how one purple reaches five kinds of component."
+    lede: "Three layers, one direction. 135 primitives exist only so 142 semantic tokens have something to point at. Components bind the semantic layer and nothing else. Try it: change the one primitive below and every live component on this page follows, including the screen at the top."
     blocks:
-      - type: text
-        full: true
-        paras: ["The primitive `purple-500` (#6F0881) is aliased by 12 semantic tokens. Five of them, and the components that bind them:"]
-      - type: table
-        full: true
-        cols: [Semantic token, Component]
-        rows:
-          - ["`action-primary-bg`", "Primary Button"]
-          - ["`surface-brand`", "App bar, modal header"]
-          - ["`text-link`", "Order No. links"]
-          - ["`border-focus`", "Focus ring"]
-          - ["`icon-default`", "Default icons"]
-      - type: callout
-        full: true
-        body: "In the interactive version, you can change the one primitive and every live component on the page follows, including the Order list at the top."
+      - type: nexusBrand
 
   - id: domain
     nav: Logistics colours
@@ -219,18 +208,14 @@ chapters:
     kicker: Templates
     title: "Twenty templates, every area of the product"
     lede: "Each template is composed only from Nexus components, drawn at the Figma template width of 1464. A new screen starts from one of these, so a designer or a developer begins with the right frame, gutters and card rhythm instead of a blank page."
-    skimNote: "In Full: nine of the twenty templates, rendered from the library with QA sample data."
     blocks:
-      - type: figs
-        cols: 3
+      - type: carousel
+        note: "Rendered from the library with QA sample data"
+        label: "Templates gallery"
         items:
           - { src: img/nexus/listview.webp, alt: "List View template", caption: "**List View.** Order › All Orders: page header and a full-width table" }
           - { src: img/nexus/liveops.webp, alt: "Live template", caption: "**Live.** The live map with order and fleet panes, no page header" }
           - { src: img/nexus/tripplanning.webp, alt: "Trip Planning template", caption: "**Trip Planning.** Planning table beside the map, wizard footer pinned" }
-      - type: figs
-        full: true
-        cols: 3
-        items:
           - { src: img/nexus/detailview.webp, alt: "Detail View template", caption: "**Detail View.** Order history: milestone timeline, tabs and map" }
           - { src: img/nexus/formpage.webp, alt: "Order Form template", caption: "**Order Form.** Every section in one card, split by section headers" }
           - { src: img/nexus/settingspermissions.webp, alt: "Settings › Permissions template", caption: "**Settings › Permissions.** Access profile editor, crawled from the live product" }
