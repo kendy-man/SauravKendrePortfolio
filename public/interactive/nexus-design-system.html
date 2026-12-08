@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus DWA Case Study</title>
+<link rel="stylesheet" href="nexus/tokens.css">
+<link rel="stylesheet" href="nexus/bundle.css">
+<style>
+/* VOICE work, a designer showing proof: confident, specific, no filler
+   IDEA the design system's own spec file: every claim sits next to the live component that proves it
+   PICTURE the real Order list rendered live from Nexus, with an X-ray that outlines every component on it
+   COLOUR Nexus itself: deep plum #2d1033 bands, white ground, brand purple #6F0881, pickup green #6FC44B as the one accent
+   TYPE Roboto (the system face) heavy for titles, Roboto Mono only for token names
+   LAYOUT title across the top, live screen full width beneath; below, bands that alternate text with live proof */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a15);--ink:light-dark(#1b1020,#f3ebf6);--mute:light-dark(#5b4f60,#b9aabf);--line:light-dark(#e6dcea,#33263a);--tint:light-dark(#f8f2fb,#1b1120);--deep:#2d1033;--brand:light-dark(#6f0881,#d49ae2);--acc:#6fc44b;--red:#e13628}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Roboto","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:22ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+p{margin:0}
+.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-top:18px}
+code,.tok{font:500 13.5px/1.4 "Roboto Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.frame{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px -20px rgba(45,16,51,.45);position:relative}
+.stage{position:relative;overflow:hidden;color-scheme:light}
+.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.wait{display:grid;place-items:center;color:#8a7b90;font-size:15px;min-height:inherit;padding:30px;text-align:center}
+.btn{font:500 15px/1 "Roboto",sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14210d}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td,table.stack td:first-child,table.stack td:last-child{display:block;border:0;padding:3px 0 3px 7.5em;width:auto;white-space:normal}table.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font-size:13px;font-weight:400;color:var(--mute)}table.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .who{font-size:15px;color:#d9c3e0;margin-bottom:22px}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:900}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hgrid .lede{margin-top:0}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero .lede{color:#e7d6ec}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 14px;color:#fff}
+.ctl .sp{flex:1}
+.ctl .read{font-size:15px;color:#e7d6ec}
+.ctl .read b{color:var(--acc);font-size:20px}
+#hero-stage{min-height:300px;border-radius:10px}
+.xr{position:absolute;left:0;top:0;width:1464px;height:900px;pointer-events:none;z-index:9999}
+.xr i{position:absolute;border:1.5px solid #6fc44b;background:rgba(111,196,75,.08);border-radius:2px}
+.xr i.m{border-color:#ff7ad9;background:rgba(255,122,217,.07)}
+.xr i.a{border-color:#ffd24a;background:rgba(255,210,74,.08);border-width:1px}
+.xr b{position:absolute;font:600 12px/1 "Roboto Mono",monospace;background:#14210d;color:#b9f39f;padding:4px 6px;border-radius:3px;white-space:nowrap;transform:translateY(-100%)}
+.xr b.m{background:#3a0f30;color:#ffc1ee}.xr b.a{background:#3a2c05;color:#ffe48c}
+.cap{font-size:14px;color:#cdb6d4;margin-top:12px;max-width:80ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.figs div{font-size:15px;color:#d9c3e0;line-height:1.35}
+.figs b{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.figs div:first-child b{color:var(--acc)}
+</style>
+<header class="band hero">
+  <div class="in">
+    <p class="who">Saurav K · Product designer, LogiNext · Dispatcher WebApp (DWA) · 2026</p>
+    <div class="hgrid"><h1>Nexus: one design system behind every Dispatcher WebApp screen</h1>
+    <p class="lede">Dispatchers spend their whole shift in DWA. I rebuilt its design system from the product they actually use: production copied exactly, every change made on record, and 314 components that are now the only way a DWA screen gets built.</p></div>
+    <div class="ctl" role="group" aria-label="Hero view">
+      <button class="btn" id="v-screen" aria-pressed="true">Screen</button>
+      <button class="btn" id="v-org" aria-pressed="false">X-ray: organisms</button>
+      <button class="btn" id="v-mol" aria-pressed="false">Molecules</button>
+      <button class="btn" id="v-atom" aria-pressed="false">Atoms</button>
+      <span class="sp"></span>
+      <span class="read" id="readout" aria-live="polite"></span>
+    </div>
+    <div class="frame"><div class="stage nx" id="hero-stage" data-w="1464"><div class="wait">Loading the Nexus component library (about 2 MB)…</div></div></div>
+    <p class="cap">This isn't a screenshot. Order › All Orders is rendered live from the Nexus React library, with the same tokens and Roboto files as the Figma library. Turn on the X-ray to see what it's made of. Rows are QA sample data.</p>
+    <div class="figs">
+      <div><b>314</b>components, atoms to organisms</div>
+      <div><b>277</b>colour tokens, 142 of them semantic</div>
+      <div><b>23</b>text styles, no hand-set sizes</div>
+      <div><b>20</b>page templates covering every DWA area</div>
+      <div><b>2,281</b>icons in 17 categories</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:36px}
+.two p+p{margin-top:14px}
+.ftab{width:100%;border-collapse:collapse;font-size:15.5px}
+.ftab th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.ftab td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ftab td:first-child{font-weight:700;width:30%}
+.sev{display:flex;height:40px;border-radius:6px;overflow:hidden;margin-top:28px;font:700 14px/40px "Roboto",sans-serif;color:#fff}
+.sev span{text-align:center;white-space:nowrap;overflow:hidden}
+.sevk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem">
+  <div class="in">
+    <h2>The screens looked consistent. Nothing in them was ours.</h2>
+    <div class="two">
+      <div>
+        <p>DWA is LogiNext's dispatcher console: orders, trip planning, the live map, settings. When invoicing was built on top of it under a two-month client deadline, I handed off every flow in about ten days on Ant Design. The speed worked. Then I audited the file, instance by instance, through the Figma Plugin API.</p>
+        <p>What I found wasn't an invoicing problem. DWA had no single source of truth. The real values lived in production CSS, an internal Storybook and a Figma library, and they didn't always agree. So I didn't patch invoicing. I rebuilt the system underneath it.</p>
+        <div class="sev" role="img" aria-label="51 audit flags: 8 blocker, 15 high, 19 medium, 9 low">
+          <span style="flex:8;background:#b3261e">8</span><span style="flex:15;background:#e13628">15</span><span style="flex:19;background:#dd911f">19</span><span style="flex:9;background:#8a7b90">9</span>
+        </div>
+        <div class="sevk"><span>51 flags in the conflict register</span><span>Blocker · High · Medium · Low</span></div>
+      </div>
+      <div class="scroll">
+        <table class="ftab stack">
+          <thead><tr><th>Finding</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Two primary colours</td><td>Ant blue <code>#1890FF</code> on live screens next to LogiNext purple <code>#6F0881</code></td></tr>
+            <tr><td>Wrong library version</td><td>The blue seed and a 2px radius on 203 nodes are Ant Design 4 defaults, but the build targets antd 5. Found from evidence, not from labels.</td></tr>
+            <tr><td>No local system</td><td>0 components, 0 variables, 0 styles. 698 instances pointed at 100 remote components.</td></tr>
+            <tr><td>Hand-built fields</td><td>Form fields assembled by hand, competing with the library's own inputs</td></tr>
+            <tr><td>Token gaps</td><td>Colour, type, sizing and shadow existed. Spacing, radius and motion didn't.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tint{background:var(--tint)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.pr div{background:var(--bg);padding:28px clamp(20px,3vw,36px)}
+.pr p{margin-top:10px;color:var(--mute)}
+.pr .ex{margin-top:16px;font-size:15px;color:var(--ink);padding-left:14px;border-left:3px solid var(--acc)}
+@media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="principles">
+  <div class="in">
+    <h2>Four rules settled every argument</h2>
+    <p class="lede">I'm mostly a solo designer, so I can't settle things in meetings. I wrote these down first and used them for every call, from a hex value to whether a component should exist.</p>
+    <div class="pr">
+      <div><h3>Production is the spec</h3><p>Copy what ships before improving it. Developers trust a system that matches the CSS they already wrote.</p><p class="ex">Table text stays <code>#333</code>, not the system black.</p></div>
+      <div><h3>Bind meaning, not colour</h3><p>Components reference <code>action-primary-bg</code>, never <code>purple-500</code>. A rebrand becomes a mapping change, not a hunt.</p><p class="ex">12 semantic tokens point at one purple.</p></div>
+      <div><h3>Decide once, on record</h3><p>Every departure from production gets an ID, an owner and a date, so it isn't argued again on the next screen.</p><p class="ex">HD-01: Nexus purple is the colour authority. The Ant blue is residue.</p></div>
+      <div><h3>Every component documents itself</h3><p>Each one ships a README with its contract, production metrics, tokens, accessibility notes and the drift still open.</p><p class="ex">Table: "production divider ≈ #E0E0E0 vs <code>divider</code> #E5E5E5".</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mt{width:100%;border-collapse:collapse;margin-top:36px;font-size:15.5px}
+.mt th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.mt td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mt td:nth-child(1){font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sw i{width:22px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.12);flex:none}
+.pill{display:inline-block;font:700 12px/1 "Roboto",sans-serif;padding:5px 8px;border-radius:999px;background:#fdecea;color:#a31d14;white-space:nowrap}
+</style>
+<section class="band" id="mirror">
+  <div class="in">
+    <h2>Mirror first. Normalise only on record.</h2>
+    <p class="lede">Most systems start from an ideal and spend years fighting the product. I did the reverse: reproduce production exactly, including its flaws, then change things one recorded decision at a time. Even a contrast failure is kept as shipped, but its token now carries the warning and a usage rule.</p>
+    <div class="scroll">
+      <table class="mt stack">
+        <thead><tr><th>Where</th><th>Production</th><th>In Nexus</th><th>Why it stays</th></tr></thead>
+        <tbody>
+          <tr><td>Table text</td><td><span class="sw"><i style="background:#333"></i><code>#333</code></span></td><td><code>text-table</code> → <code>grey-750</code></td><td>Dispatchers read the grid all day. Matching production means no visible shift when screens migrate.</td></tr>
+          <tr><td>SLA neutral badge</td><td><span class="sw"><i style="background:#a5a5a5"></i><code>#A5A5A5</code></span></td><td><code>grey-390</code></td><td>Two units off <code>grey-400</code>. Kept exact by decision instead of quietly snapped.</td></tr>
+          <tr><td>Warning text</td><td><span class="sw"><i style="background:#b97812"></i><span class="pill">3.54:1</span></span></td><td><code>status-warning-fg</code></td><td>Below 4.5:1. Kept as shipped, with a rule: always pair it with an icon or a word.</td></tr>
+          <tr><td>Toolbar meta</td><td><span class="sw"><i style="background:#828395"></i><span class="pill">3.73:1</span></span></td><td><code>text-table-meta</code></td><td>Scoped to pagination and counts only, never body copy.</td></tr>
+          <tr><td>Off-scale sizes</td><td><code>15px</code></td><td><code>size-14</code></td><td>Snaps to the nearest lower step. One rule, no case-by-case rounding.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.src{background:var(--deep);color:#fff}
+.src .lede{color:#e7d6ec}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:14px;margin-top:40px;align-items:stretch}
+.flow .s{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:22px;position:relative}
+.flow .s b{display:block;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.flow .s h3{margin:12px 0 6px}
+.flow .s p{font-size:15px;color:#dcc8e2}
+.flow .n{background:#fff;color:#1b1020;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.flow .n b{font-size:46px;font-weight:900;color:#6f0881;letter-spacing:-.03em;line-height:1}
+.flow .n p{font-size:15px;color:#5b4f60;margin-top:8px}
+.flow .s:nth-child(-n+3)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:2px;background:var(--acc)}
+.drift{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+.drift ul{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.2)}
+.drift li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15.5px;color:#efe3f3}
+.drift li code{color:var(--acc)}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flow .s::after{display:none}.drift{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band src" id="sources">
+  <div class="in">
+    <h2>Three sources of truth, merged into one record</h2>
+    <p class="lede">Each source caught what the others missed. The Figma file had structure, production had the real values, and the live product had components nobody had ever drawn.</p>
+    <div class="flow">
+      <div class="s"><b>269</b><h3>From the Figma library</h3><p>Every library component that exists in production, organised Atoms → Molecules → Organisms, plus Icon.</p></div>
+      <div class="s"><b>45</b><h3>Crawled from the live product</h3><p>Three crawls of the QA environment: header panels and Control Tower, then forms, detail pages, reports and payments, then a coverage-driven sweep.</p></div>
+      <div class="s"><b>100%</b><h3>Values from production CSS</h3><p>Colours, radii, shadows and type read from the shipped stylesheet. Weights map 100 → Regular, 500–600 → Medium, 700–800 → Bold.</p></div>
+      <div class="n"><b>314</b><p>components in one Nexus library, each with a README written from the component's Figma description</p></div>
+    </div>
+    <div class="drift">
+      <div><h3>Drift I log instead of hiding</h3><p class="note" style="color:#cdb6d4;margin-top:10px">When sources disagree, the component's README says so under "Open in the file". Nothing is smoothed over silently.</p></div>
+      <ul>
+        <li>Table divider: production ≈ <code>#E0E0E0</code>, Nexus <code>divider</code> is <code>#E5E5E5</code></li>
+        <li>Table card: production applies its shadow twice, so it renders heavier</li>
+        <li>Toolbar view actions: 25px circles in production, Nexus reuses a 24px square Tertiary S</li>
+        <li>Legacy form fields: 40px with a <code>#979797</code> border, against Input Field's 42px. New work uses Input Field.</li>
+        <li><code>order-attempted</code> aliased to <code>grey-500</code> until the production value is confirmed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.3fr);gap:0;margin-top:40px;align-items:center}
+.arch .col{display:flex;flex-direction:column;gap:8px}
+.arch .lab{font-size:13px;color:var(--mute);margin-bottom:4px}
+.prim{border-radius:10px;padding:22px;color:#fff;background:var(--b,#6f0881);transition:background .4s}
+.prim code{color:#fff;font-size:15px}
+.prim b{display:block;font-size:26px;font-weight:900;margin-top:6px}
+.sem{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);position:relative}
+.sem::before{content:"";position:absolute;left:-28px;top:50%;width:28px;height:1.5px;background:var(--b,#6f0881)}
+.sem i{width:14px;height:14px;border-radius:3px;background:var(--b,#6f0881);flex:none;transition:background .4s}
+.arch .mid{padding-left:28px}
+.arch .end{padding-left:28px}
+.arch .end .sem::before{background:var(--line)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 16px;align-items:center}
+.picks .k{font-size:15px;color:var(--mute);margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+#strip-stage{min-height:200px}
+@media(max-width:820px){.arch{grid-template-columns:minmax(0,1fr)}.arch .mid,.arch .end{padding-left:0;margin-top:18px}.sem::before{display:none}}
+</style>
+<section class="band tint" id="tokens">
+  <div class="in">
+    <h2>Bind meaning, not colour</h2>
+    <p class="lede">Three layers, one direction. 135 primitives exist only so 142 semantic tokens have something to point at. Components bind the semantic layer and nothing else. Try it: change the one primitive below and every live component on this page follows, including the screen at the top.</p>
+    <div class="arch" id="arch">
+      <div class="col"><span class="lab">Primitive</span><div class="prim"><code>purple-500</code><b id="hex">#6F0881</b></div></div>
+      <div class="col mid"><span class="lab">Semantic (5 of the 12 that alias it)</span>
+        <div class="sem"><i></i><code>action-primary-bg</code></div>
+        <div class="sem"><i></i><code>surface-brand</code></div>
+        <div class="sem"><i></i><code>text-link</code></div>
+        <div class="sem"><i></i><code>border-focus</code></div>
+        <div class="sem"><i></i><code>icon-default</code></div>
+      </div>
+      <div class="col end"><span class="lab">Component</span>
+        <div class="sem">Primary Button</div><div class="sem">App bar, modal header</div><div class="sem">Order No. links</div><div class="sem">Focus ring</div><div class="sem">Default icons</div>
+      </div>
+    </div>
+    <div class="picks" role="group" aria-label="Try another brand colour">
+      <span class="k">Try another brand colour</span>
+      <button class="btn chip" data-c="#6F0881" aria-pressed="true" style="--c:#6F0881"><i></i>LogiNext purple</button>
+      <button class="btn chip" data-c="#00695C" aria-pressed="false" style="--c:#00695C"><i></i>Teal</button>
+      <button class="btn chip" data-c="#1F4FD1" aria-pressed="false" style="--c:#1F4FD1"><i></i>Cobalt</button>
+      <button class="btn chip" data-c="#B3261E" aria-pressed="false" style="--c:#B3261E"><i></i>Crimson</button>
+    </div>
+    <div class="frame" style="background:#f5f5f5"><div class="stage nx" id="strip-stage"><div class="wait">Loading components…</div></div></div>
+    <p class="note" style="margin-top:12px">The other purple steps (hover, selected, subtle) are derived from your pick here for the demo. In Nexus they're separate primitives.</p>
+  </div>
+</section>
+
+<style>
+.dom{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
+.life{list-style:none;margin:0;padding:0}
+.life li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.life li i{width:14px;height:14px;border-radius:50%}
+.life li code{color:var(--mute);font-size:12.5px}
+#dom-stage{min-height:260px}
+@media(max-width:860px){.dom{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="domain">
+  <div class="in">
+    <h2>Logistics gets its own colour vocabulary</h2>
+    <p class="lede">A generic kit gives you success, warning and error. A dispatcher needs unassigned, assigned, in transit, picked up, delivered, cancelled and attempted, plus order-type badges and SLA states. They drive map pins, legends, timelines and live cards, so they're first-class tokens, each with its own contrast note.</p>
+    <div class="dom">
+      <div>
+        <ul class="life">
+          <li><i style="background:#e13628"></i>Unassigned<code>order-unassigned-fg</code></li>
+          <li><i style="background:#e87066"></i>Assigned<code>order-assigned-fg</code></li>
+          <li><i style="background:#dd911f"></i>In transit<code>order-in-transit-fg</code></li>
+          <li><i style="background:#359600"></i>Picked up<code>order-picked-up-fg</code></li>
+          <li><i style="background:#5698d3"></i>Delivered<code>order-delivered-fg</code></li>
+          <li><i style="background:#737373"></i>Cancelled<code>order-cancelled-fg</code></li>
+        </ul>
+        <p class="note" style="margin-top:16px">In transit is 2.58:1 on white, so its token says: markers and dots only, never small text. Status colour never carries meaning alone.</p>
+      </div>
+      <div class="frame" style="background:#f5f5f5"><div class="stage nx" id="dom-stage"><div class="wait">Loading components…</div></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.type{margin-top:36px;border-top:2px solid var(--ink)}
+.type .r{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.2fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.type .r span{color:var(--mute);font-size:14px}
+.type .r code{color:var(--brand)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.why p{color:var(--mute);margin-top:8px;font-size:16px}
+@media(max-width:720px){.type .r{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="type">
+  <div class="in">
+    <h2>Density is a type decision</h2>
+    <p class="lede">DWA is table-first, so the scale is tuned for dense grids, not marketing pages. 23 styles; anything off-scale binds the nearest lower step.</p>
+    <div class="type">
+      <div class="r"><div style="font:700 24px/32px Roboto">Orders</div><code>heading-xl</code><span>24/32 Bold · page titles</span></div>
+      <div class="r"><div style="font:700 20px/28px Roboto">Delivery Details</div><code>heading-lg</code><span>20/28 Bold · section and modal titles</span></div>
+      <div class="r"><div style="font:400 14px/20px Roboto">Default body, form values</div><code>body-md</code><span>14/20 · the default</span></div>
+      <div class="r"><div style="font:400 13px/18px Roboto">Compact tables, secondary text</div><code>body-sm</code><span>13/18 · compact grids</span></div>
+      <div class="r"><div style="font:400 12px/16px Roboto">Dense tables, tooltips, form labels</div><code>body-xs</code><span>12/16 · dense grids</span></div>
+      <div class="r"><div style="font:400 14px/20px 'Roboto Mono',monospace">ORD-7Q3X · 12.9716°N, 77.5946°E</div><code>code-md</code><span>14/20 Mono · IDs and coordinates</span></div>
+    </div>
+    <div class="why">
+      <div><h3>Two dense steps</h3><p>12/16 and 13/18 give dense and compact tables without dropping below a readable size.</p></div>
+      <div><h3>Mono for IDs</h3><p>Fixed-width digits line up, so similar order IDs and coordinates are easier to tell apart.</p></div>
+      <div><h3>Roboto everywhere</h3><p>Production uses Gotham Rounded, which isn't available in Figma. Roboto stands in across every file and tool.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,3vw,44px);margin-top:36px;align-items:start}
+.anno{list-style:none;margin:0;padding:0;counter-reset:a}
+.anno li{position:relative;padding:0 0 18px 42px;font-size:15.5px;color:var(--mute)}
+.anno li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
+.anno li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font:700 14px/28px Roboto;text-align:center}
+.anno li.on::before{background:var(--acc);color:#14210d}
+#table-stage{min-height:420px}
+.hint{display:inline-block;margin-bottom:12px;font-size:15px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--acc) 30%,transparent);padding:6px 12px;border-radius:6px}
+@media(max-width:960px){.tw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="table">
+  <div class="in">
+    <h2>The rules live inside the component</h2>
+    <p class="lede">The Table is the most-used organism in DWA, so its conventions matter most. Order lists run past 20 columns and carry more than six actions. An Actions column would scroll out of view with everything else, so actions belong to the selection, in the toolbar, and every column goes to data.</p>
+    <div class="tw">
+      <div>
+        <span class="hint" id="hint">Tick a few rows and watch the toolbar</span>
+        <div class="frame" style="background:#f5f5f5"><div class="stage nx" id="table-stage"><div class="wait">Loading the Table…</div></div></div>
+      </div>
+      <ol class="anno" id="anno">
+        <li id="a1"><b>Actions follow the selection</b>With nothing selected, the bulk-action group sits at 40% and is disabled. Select a row and it wakes up, with "N Selected" before the pager.</li>
+        <li><b>Filters sit in the column</b>Search and select filters live under each header, not in a separate panel.</li>
+        <li><b>Empty cells stay blank</b>No dash, no N/A. Detail pages say "Not Available" instead.</li>
+        <li id="a4"><b>Selection is a tint</b>A selected row takes <code>surface-brand-subtle</code>. The selection column stays sticky while the grid scrolls sideways.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.ctab{width:100%;border-collapse:collapse;font-size:15.5px}
+.ctab th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+.ctab td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab td:first-child{font-weight:700;white-space:nowrap}
+.ctab td:last-child{color:var(--mute)}
+#copy-stage{min-height:300px}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="copy">
+  <div class="in">
+    <h2>Copy is specified like a component</h2>
+    <p class="lede">Plain operational English for logistics staff: name the object and the action, no marketing tone, no exclamation marks. The confirmation rule is a UX decision, not a style one: ask first, then state the consequence, so the irreversible part is never buried.</p>
+    <div class="ct">
+      <div class="scroll">
+        <table class="ctab stack">
+          <thead><tr><th>Pattern</th><th>Rule</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Validation</td><td>One sentence, full stop</td><td>Order Type is mandatory.</td></tr>
+            <tr><td>Confirmation</td><td>Ask, then state the consequence</td><td>You can't undo this action.</td></tr>
+            <tr><td>Success toast</td><td>Past tense, no full stop</td><td>Order created successfully</td></tr>
+            <tr><td>Empty state</td><td>Name the state, offer a way out</td><td>No Data Available · Clear Filters</td></tr>
+            <tr><td>Units</td><td>In parentheses after the label</td><td>Weight (Kg), Service Time (mins)</td></tr>
+            <tr><td>Required</td><td>A spaced asterisk</td><td>Customer ID *</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:14px">The empty state always offers Clear Filters or Change Date Range, because the most common cause of an empty list is the user's own filters.</p>
+      </div>
+      <div class="frame" style="background:#f5f5f5"><div class="stage nx" id="copy-stage"><div class="wait">Loading components…</div></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:32px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,880px);margin:0;scroll-snap-align:start}
+.gal .shot{aspect-ratio:1464/900;background:#f5f5f5 top/100% auto no-repeat;border-radius:8px;box-shadow:0 12px 36px -18px rgba(45,16,51,.5);border:1px solid var(--line)}
+.gal figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
+.gal figcaption b{color:var(--ink);font-size:16.5px;display:block}
+.gnav{display:flex;gap:10px;align-items:center;margin-top:26px}
+.gnav .sp{flex:1}
+</style>
+<section class="band" id="templates">
+  <div class="in">
+    <h2>Twenty templates, every area of the product</h2>
+    <p class="lede">Each template is composed only from Nexus components, drawn at the Figma template width of 1464. A new screen starts from one of these, so a designer or a developer begins with the right frame, gutters and card rhythm instead of a blank page.</p>
+    <div class="gnav"><span class="note">Rendered from the library with QA sample data</span><span class="sp"></span><button class="btn" id="gp" aria-label="Previous template">Previous</button><button class="btn" id="gn" aria-label="Next template">Next</button></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Templates gallery"></div>
+  </div>
+</section>
+
+<style>
+.gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.hd{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:22px}
+.hd code{color:var(--acc);font-size:15px;font-weight:700}
+.hd h3{margin:10px 0 8px}
+.hd p{font-size:15.5px;color:#dcc8e2}
+.lad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:56px}
+.steps{list-style:none;margin:16px 0 0;padding:0;border-left:2px solid var(--acc)}
+.steps li{padding:0 0 18px 22px;position:relative;color:#efe3f3;font-size:16px}
+.steps li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--deep);border:2px solid var(--acc)}
+.steps li b{color:#fff}
+@media(max-width:860px){.gov,.lad{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band src" id="governance">
+  <div class="in">
+    <h2>How I keep it from drifting again</h2>
+    <p class="lede">A system rots the moment people work around it. So the rules for changing Nexus are as specified as the components.</p>
+    <div class="gov">
+      <div class="hd"><code>HD-01</code><h3>Colour authority</h3><p>Nexus tokens are authoritative for colour. The Ant blue came from an incomplete repaint, so it's removed, not tokenised.</p></div>
+      <div class="hd"><code>HD-02</code><h3>Build target and radius</h3><p>Invoicing builds on antd 5 with radius 0. That's neither an antd default nor in Nexus, so the record is the only authority.</p></div>
+      <div class="hd"><code>HD-03</code><h3>Detachments</h3><p>Every detached instance was accidental, not a local variant. Re-attach to the library rather than preserve the drift.</p></div>
+    </div>
+    <div class="lad">
+      <div>
+        <h3 style="font-size:24px">A new component has to earn its place</h3>
+        <ol class="steps">
+          <li><b>Screens use library components only.</b> No local one-offs on a delivery page.</li>
+          <li><b>A gap becomes a slot.</b> The screen gets a dashed placeholder, so the flow can still be reviewed.</li>
+          <li><b>The proposal lives on its own page,</b> built in the system's language, with the evidence for why nothing existing fits.</li>
+          <li><b>Approved, it replaces the slot</b> and enters the library. Recent examples: the What's New card and the Video card.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="font-size:24px">Pilots before rollout</h3>
+        <ol class="steps">
+          <li><b>Service Area Profile.</b> The first real PRD on Nexus, with a hard rule: no edits to existing pages and no new library variants. Anything new stayed local to the pilot page.</li>
+          <li><b>Shipper Payments and Carrier Branch Visibility.</b> Two more pilots on real PRDs.</li>
+          <li><b>Promoted, not copied.</b> Seven pilot screens became library templates. The first pilot's frames are marked "do not build from".</li>
+          <li><b>Things I removed:</b> the Tag. Production has no bounded status pill, so lists use plain text and Badge.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tr{width:100%;border-collapse:collapse;margin-top:36px;font-size:15.5px}
+.tr th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.tr td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tr td:first-child{font-weight:700;width:26%}
+.tr td:nth-child(3){color:var(--mute)}
+</style>
+<section class="band" id="tradeoffs">
+  <div class="in">
+    <h2>What I chose, and what it costs</h2>
+    <p class="lede">Every one of these was a conscious call. I'd make most of them again, and the first two are where the normalise phase starts.</p>
+    <div class="scroll">
+      <table class="tr stack">
+        <thead><tr><th>Choice</th><th>What it gained</th><th>What it costs</th></tr></thead>
+        <tbody>
+          <tr><td>Mirror known issues</td><td>Parity with production on day one. Developers trust it because it matches what they shipped.</td><td>Debt carried until normalising: 12 colour pairs sit below 4.5:1. Each token says so.</td></tr>
+          <tr><td>Spacing as recorded literals</td><td>Exact production gaps, with no invented grid to fight</td><td>No spacing tokens yet, so spacing can't be themed or changed globally</td></tr>
+          <tr><td>Roboto for Gotham Rounded</td><td>One available face across Figma and every tool</td><td>Design files aren't pixel-identical to production</td></tr>
+          <tr><td>Removed the Tag</td><td>The system only contains what the product actually has</td><td>Designers lose a familiar pill and have to use Badge or plain text</td></tr>
+          <tr><td>Light theme only</td><td>Effort went where dispatchers actually work</td><td>Dark mode later means a full second semantic mapping</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{background:var(--deep);color:#fff}
+.nx3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:36px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.nx3 div{background:var(--deep);padding:24px}
+.nx3 p{color:#dcc8e2;font-size:15.5px;margin-top:8px}
+.foot{margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:#d9c3e0;font-size:15px}
+.foot b{color:#fff}
+@media(max-width:900px){.nx3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nx3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band next" id="next">
+  <div class="in">
+    <h2>Next: the normalise layer</h2>
+    <p class="lede" style="color:#e7d6ec">The mirror is done. Now each fix happens as a recorded decision, on top of a system everyone already trusts. The same playbook already runs on mobile: the Dispatcher Mobile App system mirrors as-shipped values first, then normalises.</p>
+    <div class="nx3">
+      <div><h3>Spacing, radius, motion</h3><p>Turn the README literals into the token collections the audit found missing.</p></div>
+      <div><h3>Contrast</h3><p>Fix the 12 flagged pairs, starting with warning text and in-transit markers.</p></div>
+      <div><h3>Open drift</h3><p>Close the logged gaps: divider, double shadow, view-action shape.</p></div>
+      <div><h3>Dark theme</h3><p>A second semantic mapping. Components shouldn't need to change.</p></div>
+    </div>
+    <div class="foot"><span><b>Saurav K</b> · Product designer, LogiNext · Mumbai</span><span>Case study 1 of 3. Next: Nexus as an AI workflow, then the PRD-to-design plugin.</span></div>
+  </div>
+</section>
+
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<script src="nexus/react.production.min.js"></script>
+<script src="nexus/react-dom.production.min.js"></script>
+<script src="nexus/bundle.js"></script>
+<script>
+{
+const N = window.Nexus, h = window.React && React.createElement;
+
+/* gallery (static images, works even if the library fails) */
+const T = [['listview','List View','Order › All Orders: page header and a full-width table'],['liveops','Live','The live map with order and fleet panes, no page header'],['tripplanning','Trip Planning','Planning table beside the map, wizard footer pinned'],['detailview','Detail View','Order history: milestone timeline, tabs and map'],['formpage','Order Form','Every section in one card, split by section headers'],['settingspermissions','Settings › Permissions','Access profile editor, crawled from the live product'],['settingsconfighub','Settings › Configuration hub','Crawled from QA, now a template'],['saptiers','Service Area Profile','Promoted from the SAP pilot'],['walletbalance','Wallet Balance','Promoted from the Shipper Payments pilot']];
+const gal = document.getElementById('gal');
+gal.innerHTML = T.map(t => `<figure><div class="shot" role="img" aria-label="${t[1]} template" style="background-image:url(img/${t[0]}.webp)"></div><figcaption><b>${t[1]}</b>${t[2]}</figcaption></figure>`).join('');
+const step = d => { const f = gal.querySelector('figure'); if (f) gal.scrollBy({left: d * (f.getBoundingClientRect().width + 18), behavior: 'smooth'}); };
+document.getElementById('gp').onclick = () => step(-1);
+document.getElementById('gn').onclick = () => step(1);
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+
+if (!N || !window.ReactDOM) {
+  document.querySelectorAll('.wait').forEach(w => w.textContent = 'The component library could not load here.');
+} else {
+
+/* fit a natural-size render into its stage */
+const fits = [];
+function mount(id, el, natW) {
+  const st = document.getElementById(id);
+  st.innerHTML = '<div class="scaler"><div class="root"></div></div>';
+  const sc = st.firstChild, root = sc.firstChild;
+  if (natW) sc.style.width = natW + 'px';
+  ReactDOM.createRoot(root).render(el);
+  const fit = () => {
+    sc.style.transform = 'none';
+    const w = natW || sc.scrollWidth, hh = sc.scrollHeight;
+    const s = Math.min(1, st.clientWidth / w);
+    sc.style.transform = `scale(${s})`;
+    st.style.height = Math.ceil(hh * s) + 'px';
+    st.dataset.s = s;
+  };
+  fits.push(fit);
+  const ro = new ResizeObserver(fit); ro.observe(st);
+  setTimeout(fit, 80); setTimeout(fit, 600);
+  return {st, sc, root};
+}
+document.fonts && document.fonts.ready.then(() => fits.forEach(f => f()));
+
+/* HERO: Order › All Orders, as in the List View template */
+function nav(active) {
+  const L = [['Live'], ['Control Tower'], ['Fleet', 'Chevron'], ['Order', 'Chevron'], ['Customer', 'Chevron'], ['Routes', 'Icon Chevron'], ['Reports & Analytics', 'Chevron'], ['Payments', 'Chevron']];
+  return {items: L.map(x => ({label: x[0], trailing: x[1] || 'None', state: x[0] === active ? 'Active' : 'Default'}))};
+}
+const cols = [
+  {key: 'order', title: 'Order No.', type: 'Link', href: () => '#'}, {key: 'type', title: 'Order Type', filter: 'Select'},
+  {key: 'status', title: 'Order Status', filter: 'Select'}, {key: 'date', title: 'Order Date'}, {key: 'loc', title: 'Delivery Location Type'},
+  {key: 'origin', title: 'Origin'}, {key: 'dest', title: 'Destination'}, {key: 'territory', title: 'Territory Name', filter: 'Select'},
+  {key: 'trip', title: 'Trip No.', type: 'Link', href: () => '#'}];
+const raw = [
+  ['26102026000001','Deliver','Not Dispatched','10/25/2026 03:44 AM','','PandaGo_Carrier','9 Sentul Crescent, #03-05','Geofence Not Mapped',''],
+  ['25Oct_11','Deliver','Not Dispatched','10/25/2026 07:00 AM','','PandaGo_Carrier','9 Sentul Crescent, #03-05','Geofence Not Mapped',''],
+  ['25Oct_10','Deliver','Not Dispatched','10/25/2026 09:04 AM','','PandaGo_Carrier','9 Sentul Crescent, #03-05','',''],
+  ['25Oct_09','Deliver','Not Dispatched','10/25/2026 08:31 AM','','PandaGo_Carrier','9 Sentul Crescent, #03-05','',''],
+  ['FM_2417387758','Deliver','Delivered','10/24/2026 11:56 PM','','Bandra','supreme business park','assd','TRIP-210859'],
+  ['DeliveryOTP_841537301','Deliver','Delivered','04/02/2026 08:00 AM','Home','Borivali','supreme business park','Geofence Not Mapped','TRIP-210857'],
+  ['PickupOTP_7697458905','Pickup','Not Dispatched','04/02/2026 04:00 PM','Home','supreme business park','Bandra','assd',''],
+  ['FM_7467058274','Deliver','Delivered','10/25/2026 07:22 AM','','Bandra','supreme business park','assd','TRIP-210856'],
+  ['FM_8863514617','Deliver','Delivered','10/24/2026 11:15 PM','','Bandra','supreme business park','assd','TRIP-210854'],
+  ['FM_9556005714','Deliver','Delivered','10/24/2026 11:08 PM','','Bandra','supreme business park','assd','TRIP-210853'],
+  ['FM_1180294471','Deliver','Attempted Delivery','10/24/2026 10:02 PM','','Bandra','supreme business park','assd','TRIP-210849'],
+  ['FM_3302957117','Deliver','Delivered','10/24/2026 09:30 PM','','Bandra','supreme business park','assd','TRIP-210848'],
+  ['FM_6738155424','Deliver','Delivered','10/24/2026 08:44 PM','Office','Bandra','supreme business park','assd','TRIP-210846'],
+  ['ORD00006584','Deliver','Delivered','10/24/2026 06:10 PM','','Mumbai','Mumbai, INDIA, 400080','','TRIP-210840'],
+  ['PD-9842942576','Pickup','Attempted Delivery','10/24/2026 05:42 PM','','15 Nicolas Ghanmah','Bandra','','TRIP-210838'],
+  ['PD_2310_1732_0','Pickup','Attempted Delivery','10/23/2026 05:32 PM','','GrabExpress_Singapore','9 Sentul Crescent, #03-05','','TRIP-210831']];
+const rows = raw.map(r => ({id: r[0], __label: r[0], order: r[0], type: r[1], status: r[2], date: r[3], loc: r[4], origin: r[5], dest: r[6], territory: r[7], trip: r[8]}));
+const orderActions = [{label: 'Assign Now', trailing: 'Caret'}, {label: 'Suggest Trips', icon: 'route-line'}, {label: 'Bulk Update', icon: 'edit-box-line'}, {label: 'Update', trailing: 'Caret'}, {label: 'Mark as', trailing: 'Caret'}, {label: 'Notify', trailing: 'Caret'}, {label: 'More', trailing: 'Caret'}];
+const hero = mount('hero-stage',
+  h('div', {style: {width: 1464, height: 900, position: 'relative', overflow: 'hidden'}},
+    h(N.AppShell, {layout: 'Header Only', headerProps: nav('Order')},
+      h(N.PageHeader, {crumbs: [{label: 'Order', href: '#'}, {label: 'All Orders', dropdown: true}], actions: h(N.PageHeaderActionsOrders, null)}),
+      h('div', {style: {padding: '0 15px 15px'}},
+        h(N.Table, {label: 'All Orders', selectType: 'Select', columns: cols, rows: rows, toolbar: {counter: '1 - 50 of 1000+', selection: 'None', actions: orderActions}})))), 1464);
+
+/* X-ray */
+const LV = {
+  o: ['AppShell', 'HeaderNavigation', 'PageHeader', 'PageHeaderActionsOrders', 'Table'],
+  m: ['HeaderNavItem', 'HeaderAction', 'TableToolbar', 'Pagination', 'TableRow', 'TableCell'],
+  a: ['Button', 'Checkbox', 'CountBadge', 'BreadcrumbItem', 'BreadcrumbSeparator', 'ToolbarButton', 'Select', 'TableHeaderCellSelectAll', 'TableHeaderCell', 'TextFilter', 'CellContentCheckbox', 'CellContentLink', 'CellContentText', 'AiLauncher']};
+const ALIAS = {btn: 'Button', check: 'Checkbox'};
+const pascal = c => ALIAS[c] || c.split('-').filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1)).join('');
+function inventory() {
+  const found = {o: [], m: [], a: []};
+  hero.root.querySelectorAll('[class*="nx-"]').forEach(el => {
+    for (const c of el.classList) {
+      const m = /^nx-([a-z0-9-]+)$/.exec(c);
+      if (!m || m[1].includes('--')) continue;
+      const n = pascal(m[1]);
+      for (const k of 'oma') if (LV[k].includes(n)) found[k].push([n, el]);
+    }
+  });
+  return found;
+}
+let mode = 'screen';
+function xray() {
+  hero.sc.querySelectorAll('.xr').forEach(x => x.remove());
+  const f = inventory();
+  const uniq = k => new Set(f[k].map(x => x[0])).size;
+  const total = uniq('o') + uniq('m') + uniq('a');
+  const ro = document.getElementById('readout');
+  if (mode === 'screen') { ro.innerHTML = `<b>${total}</b> library components on this screen · <b>0</b> one-offs`; return; }
+  const k = mode, s = parseFloat(hero.st.dataset.s || 1), base = hero.sc.getBoundingClientRect();
+  const lay = document.createElement('div'); lay.className = 'xr';
+  const seen = new Set(); let html = '';
+  for (const [n, el] of f[k]) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const x = (r.left - base.left) / s, y = (r.top - base.top) / s, w = r.width / s, hh = r.height / s;
+    const cls = k === 'o' ? '' : k;
+    html += `<i class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"></i>`;
+    if (!seen.has(n)) { seen.add(n); html += `<b class="${cls}" style="left:${x}px;top:${y + (y < 18 ? 18 : 0)}px">${n}</b>`; }
+  }
+  lay.innerHTML = html; hero.sc.appendChild(lay);
+  const name = {o: 'organisms', m: 'molecules', a: 'atoms'}[k];
+  ro.innerHTML = `<b>${uniq(k)}</b> ${name} outlined · <b>${f[k].length}</b> instances`;
+}
+const vb = {screen: 'v-screen', o: 'v-org', m: 'v-mol', a: 'v-atom'};
+for (const [m, id] of Object.entries(vb)) document.getElementById(id).onclick = () => {
+  mode = m; for (const [mm, ii] of Object.entries(vb)) document.getElementById(ii).setAttribute('aria-pressed', mm === m); xray();
+};
+new ResizeObserver(() => xray()).observe(hero.st);
+setTimeout(xray, 700);
+
+/* token strip */
+mount('strip-stage',
+  h('div', {style: {padding: 24, display: 'flex', flexWrap: 'wrap', gap: 28, alignItems: 'flex-start', background: 'var(--surface-page)', width: 1120}},
+    h('div', {style: {display: 'flex', flexDirection: 'column', gap: 14}},
+      h('div', {style: {display: 'flex', gap: 12, alignItems: 'center'}},
+        h(N.Button, {variant: 'primary', size: 'M', iconLeft: 'add-fill', label: 'Add Delivery'}),
+        h(N.Button, {variant: 'secondary', size: 'M', label: 'Cancel'}),
+        h(N.Button, {variant: 'tertiary', size: 'M', label: 'Edit'}),
+        h(N.Button, {variant: 'link', size: 'M', label: 'View order'})),
+      h(N.InputField, {label: 'Customer ID *', value: 'CUST-10482', state: 'Focus', readOnly: true}),
+      h('div', {style: {display: 'flex', gap: 10, alignItems: 'center'}}, h(N.OrderTypeBadge, {type: 'Delivery'}), h(N.Toast, {type: 'Info', message: 'Trip plan saved as draft'}))),
+    h(N.Modal, {overlay: false, title: 'Deletion Confirmation', footer: {primaryLabel: 'Delete', primaryIcon: 'delete-bin-line'}})), 1120);
+
+/* domain */
+const lf = [['Time Window:', '10/23/2026 11:53 AM (IST) - 11:53 PM (IST)'], ['Status:', 'Unassigned'], ['Branch Description:', 'Mumbai_Automation Branch'], ['Shipper Estimated Cost:', 'Not Available']].map(f => ({label: f[0], value: f[1]}));
+const done = [['Order Created', '10/13/2026 10:35 PM IST'], ['Order Dispatched', '10/13/2026 10:36 PM IST'], ['Pick up Check in', '10/13/2026 10:38 PM IST'], ['Picked up', '10/13/2026 10:40 PM IST'], ['Delivery Check in', '10/13/2026 10:41 PM IST'], ['Delivered', '10/13/2026 10:44 PM IST']];
+mount('dom-stage',
+  h('div', {style: {padding: 22, background: 'var(--surface-page)', width: 760, display: 'flex', flexDirection: 'column', gap: 18}},
+    h('div', {style: {display: 'flex', gap: 14, alignItems: 'flex-start'}},
+      h('div', {style: {width: 330, flex: 'none'}}, h(N.LiveCard, {type: 'Order', title: 'QA_IRN_44', fields: lf, sla: 'Breached', slaTooltip: 'Delivery breached by 1 hr 32 mins', marker: {status: 'Unassigned', letter: 'P'}})),
+      h('div', {style: {display: 'flex', flexWrap: 'wrap', gap: '12px 18px', alignContent: 'flex-start', paddingTop: 6}},
+        ['Unassigned', 'Assigned', 'In Transit', 'Picked Up', 'Delivered', 'Cancelled', 'Attempted'].map(s => h('div', {key: s, style: {display: 'flex', alignItems: 'center', gap: 6, font: '400 13px/18px Roboto', color: '#333'}}, h(N.StatusDot, {status: s}), s)),
+        h('div', {style: {display: 'flex', gap: 10, alignItems: 'center', width: '100%', marginTop: 6}}, h(N.SlaBadge, {state: 'Breached'}), h(N.SlaBadge, {state: 'On Time'}), h(N.SlaBadge, {state: 'Neutral'}), h(N.OrderTypeBadge, {type: 'Delivery'}), h(N.OrderTypeBadge, {type: 'Pickup'})))),
+    h('div', {style: {background: '#fff', padding: '8px 4px'}}, h(N.OrderTimeline, {milestones: done.map((m, i) => i < 4 ? {title: m[0], timestamp: m[1]} : {title: m[0], completed: false})}))), 760);
+
+/* interactive table */
+const tcols = [{key: 'order', title: 'Order No.', type: 'Link', href: () => '#'}, {key: 'type', title: 'Order Type', filter: 'Select'}, {key: 'status', title: 'Order Status', filter: 'Select'}, {key: 'origin', title: 'Origin'}, {key: 'dest', title: 'Destination'}, {key: 'trip', title: 'Trip No.', type: 'Link', href: () => '#'}];
+const trows = rows.slice(0, 9);
+function onSel(sel) {
+  const n = (sel && sel.length) || 0;
+  document.getElementById('hint').textContent = n ? `${n} selected: the actions are live` : 'Tick a few rows and watch the toolbar';
+  document.querySelectorAll('#a1,#a4').forEach(li => li.classList.toggle('on', n > 0));
+}
+mount('table-stage',
+  h('div', {style: {padding: 15, background: 'var(--surface-page)', width: 1000}},
+    h(N.Table, {label: 'Orders demo', selectType: 'Select', columns: tcols, rows: trows, onSelectionChange: onSel,
+      toolbar: {counter: '1 - 9 of 9', actions: [{label: 'Assign Now', trailing: 'Caret'}, {label: 'Update', trailing: 'Caret'}, {label: 'Mark as', trailing: 'Caret'}, {label: 'More', trailing: 'Caret'}]}})), 1000);
+
+/* content */
+mount('copy-stage',
+  h('div', {style: {padding: 22, background: 'var(--surface-page)', width: 560, display: 'flex', flexDirection: 'column', gap: 18}},
+    h(N.Toast, {type: 'Success', message: 'Order created successfully'}),
+    h(N.Modal, {overlay: false, title: 'Deletion Confirmation', footer: {primaryLabel: 'Delete', primaryIcon: 'delete-bin-line'}}),
+    h('div', {style: {background: '#fff', minHeight: 220, display: 'grid', placeItems: 'center'}},
+      h(N.EmptyState, {type: 'Illustrated', message: 'No Data Available', actions: h(N.EmptyStateActionsClearFiltersOrDateRange, {onClearFilters() {}, onChangeDateRange() {}})}))), 560);
+
+/* retheme: one primitive in, the whole purple family derived for the demo */
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+function brand(c) {
+  const map = c.toUpperCase() === '#6F0881' ? null : {
+    'purple-100': mix('#ffffff', c, .04), 'purple-200': mix('#ffffff', c, .13), 'purple-250': mix('#ffffff', c, .5),
+    'purple-300': mix('#ffffff', c, .65), 'purple-400': mix(c, '#9a9a9a', .45), 'purple-500': c,
+    'purple-700': mix('#000000', c, .7), 'purple-darkest': mix('#000000', c, .4)};
+  document.querySelectorAll('.stage.nx').forEach(st => {
+    for (const k of ['purple-100', 'purple-200', 'purple-250', 'purple-300', 'purple-400', 'purple-500', 'purple-700', 'purple-darkest']) {
+      if (map) st.style.setProperty('--' + k, map[k]); else st.style.removeProperty('--' + k);
+    }
+  });
+  document.getElementById('arch').style.setProperty('--b', c);
+  document.getElementById('hex').textContent = c.toUpperCase();
+}
+document.querySelectorAll('.picks .chip').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.picks .chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  brand(b.dataset.c);
+});
+}
+}
+</script>
+</body>
+</html>
