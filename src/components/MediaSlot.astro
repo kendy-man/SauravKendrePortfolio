@@ -1,0 +1,53 @@
+---
+// An image area on a card. With `src`, shows the screenshot inset on the tint.
+// Without it, shows a dashed placeholder labelled with what goes there.
+import Img from './Img.astro';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  label: string;
+  tint: string;        // CSS colour, e.g. var(--focused-tint)
+  ink: string;
+  line?: string;       // dashed border colour for placeholder frames
+  chips?: string[];
+  aspect?: string;     // CSS aspect-ratio
+  frame?: boolean;     // featured style: an inner framed box on the tint
+  dark?: boolean;      // research card on a dark section
+  sizes?: string;
+  position?: string;   // object-position for the screenshot
+}
+const { src, alt = '', label, tint, ink, line, chips = [], aspect = '16 / 9', frame = false, dark = false, sizes, position = 'top left' } = Astro.props;
+---
+<div class:list={['ms', frame && 'ms--frame', dark && 'ms--dark', src && 'ms--img']} style={`--ms-tint:${tint};--ms-ink:${ink};--ms-line:${line ?? 'transparent'};--ms-aspect:${aspect};--ms-pos:${position}`}>
+  {chips.length > 0 && (
+    <div class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</div>
+  )}
+  {frame ? (
+    <div class="ms-box">
+      {src ? <Img src={src} alt={alt} sizes={sizes} class="ms-pic" /> : <span>{label}</span>}
+    </div>
+  ) : src ? (
+    <div class="ms-inset"><Img src={src} alt={alt} sizes={sizes} class="ms-pic" /></div>
+  ) : (
+    <span>{label}</span>
+  )}
+</div>
+
+<style>
+  .ms {
+    position: relative; aspect-ratio: var(--ms-aspect); background: var(--ms-tint);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    font-family: var(--font-mono); font-size: 13px; color: var(--ms-ink); text-align: center;
+  }
+  .ms--dark { border-bottom: 1px solid var(--dark-border); }
+  .ms-inset { position: absolute; inset: 56px 28px 0; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: 0 8px 28px rgba(23,24,26,.12); }
+  .ms-inset :global(img), .ms-box :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: var(--ms-pos); }
+  .ms--dark.ms--img .ms-inset { inset: 0; border-radius: 0; box-shadow: none; }
+  .ms--frame { aspect-ratio: auto; min-height: 300px; padding: 56px 32px 28px; }
+  .ms-box {
+    width: 100%; max-width: 420px; aspect-ratio: 16 / 10; border-radius: 12px; background: var(--surface);
+    border: 1px dashed var(--ms-line); display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ms--img .ms-box { border-style: solid; border-color: var(--border); }
+</style>

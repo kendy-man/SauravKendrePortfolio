@@ -1,0 +1,311 @@
+---
+// Renders one content block inside a case study chapter. Styles live in CaseStudy.css.
+import Img from '../Img.astro';
+import Shot from './Shot.astro';
+import Carousel from './embeds/Carousel.astro';
+import NexusBrand from './embeds/NexusBrand.astro';
+import { inline } from '../../lib/rich';
+
+interface Props { block: any; index: number }
+const { block: b, index } = Astro.props;
+const first = index === 0;
+const label = (s: string) => s; // labels are plain text
+---
+<div class:list={['blk', b.full && 'only-full', first || b.type === 'viewer' ? 'ev' : !b.title && 'mt-12']} data-type={b.type}>
+  {b.title && <p class:list={['sub', first && 'sub-first']}>{b.title}</p>}
+
+  {b.type === 'cards' && (
+    <div class="grid" style={`--min:${b.min}px`}>
+      {b.items.map((c: any) => (
+        <div class:list={[c.dashed ? 'dashed' : 'card', 'pad-22 stack-8']}>
+          {c.label && <p class:list={['lbl', c.tone && `t-${c.tone}`]}>{label(c.label)}</p>}
+          {c.title && <p class="t3" set:html={inline(c.title)} />}
+          {c.body && <p class:list={['body', !c.title && 'body-ink']} set:html={inline(c.body)} />}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {b.type === 'flow' && (
+    <>
+      <div class="card flow">
+        {b.parties.map((p: any, i: number) => (
+          <>
+            <div class="flow-party">
+              <span aria-hidden="true" class:list={['flow-ic', `ic-${p.tone}`]}>{p.initial}</span>
+              <p class="t3">{p.name}</p>
+              <p class="body" set:html={inline(p.body)} />
+            </div>
+            {b.links[i] && (
+              <div class="flow-link">
+                <p class="lbl t-accent">{b.links[i].label}</p>
+                <p class="flow-link-b" set:html={inline(b.links[i].body)} />
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+      {b.note && <p class="flow-note" set:html={inline(b.note)} />}
+    </>
+  )}
+
+  {b.type === 'journeys' && (
+    <>
+      <div class="card pad-22">
+        {b.rows.map((row: any, r: number) => (
+          <>
+            <p class:list={['lbl', r > 0 ? 'row-label row-label--next' : 'row-label']}>{row.label}</p>
+            <ol class="steps">
+              {row.steps.map((s: any, i: number) => (
+                <li class:list={['step', s.optional && 'step--opt']}>
+                  <span class:list={['lbl', !s.optional && 't-accent']}>{i + 1}{s.optional && ' · Optional'}</span>
+                  <p class="t3 t3-16">{s.title}</p>
+                  <p class="body body-14" set:html={inline(s.body)} />
+                </li>
+              ))}
+              {Array.from({ length: Math.max(0, b.rows[0].steps.length - row.steps.length) }).map(() => <li aria-hidden="true" class="step step--blank"></li>)}
+            </ol>
+          </>
+        ))}
+      </div>
+      {b.callout && <div class="callout"><p set:html={inline(b.callout)} /></div>}
+    </>
+  )}
+
+  {b.type === 'table' && (
+    <div class="card tbl-wrap">
+      <table class="tbl">
+        {b.caption && <caption class="sr-only">{b.caption}</caption>}
+        <thead><tr>{b.cols.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {b.rows.map((row: any[]) => (
+            <tr>{row.map((cell) => typeof cell === 'string'
+              ? <td set:html={inline(cell)} />
+              : <td><span class:list={['chip-s', `chip-${cell.tone}`]}>{cell.chip}</span></td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {b.type === 'beforeAfter' && (
+    <div class="ba">
+      <div class="ba-before"><p class="lbl">Before</p><p class="ba-t" set:html={inline(b.before)} /></div>
+      <div class="ba-after"><p class="lbl">After</p><p class="ba-t ba-t--after" set:html={inline(b.after)} /></div>
+    </div>
+  )}
+
+  {b.type === 'timeline' && (
+    <ol class="timeline">
+      {b.steps.map((s: any, i: number) => (
+        <li><span class="lbl t-accent">Step {i + 1}</span><p class="t3 t3-16 mt-4">{s.title}</p><p class="body body-14" set:html={inline(s.body)} /></li>
+      ))}
+    </ol>
+  )}
+
+  {b.type === 'viewer' && (
+    <div class="card viewer" data-viewer>
+      <div class="viewer-bar">
+        <div class="seg" role="group" aria-label="Screen">
+          {b.screens.map((s: any, i: number) => (
+            <button type="button" class:list={[i === 0 && 'on']} aria-pressed={i === 0 ? 'true' : 'false'} data-screen={s.id}>{s.label}</button>
+          ))}
+        </div>
+        <div class="viewer-tools">
+          <div class="seg" role="group" aria-label="Version">
+            <button type="button" aria-pressed="false" data-ver="before">Before</button>
+            <button type="button" class="on" aria-pressed="true" data-ver="after">After</button>
+          </div>
+          <button type="button" class="pins-btn" aria-pressed="false" data-pins>Hide pins</button>
+        </div>
+      </div>
+      {b.screens.map((s: any, i: number) => (
+        ['before', 'after'].map((v) => (
+          <div class="viewer-panel" data-panel={`${s.id}-${v}`} hidden={!(i === 0 && v === 'after')}>
+            <Shot shot={s[v]} />
+          </div>
+        ))
+      ))}
+      <div class="legend">
+        <span><span aria-hidden="true" class="dot k-decided"></span>Decided</span>
+        <span><span aria-hidden="true" class="dot k-rejected"></span>Rejected</span>
+        <span><span aria-hidden="true" class="dot k-kept"></span>Kept</span>
+        <span><span aria-hidden="true" class="dot k-tradeoff"></span>Trade-off</span>
+      </div>
+    </div>
+  )}
+
+  {b.type === 'stages' && (
+    <ol aria-label={b.label} class="stages">
+      {b.items.map((s: any, i: number) => (
+        <li class:list={[s.highlight ? 'stage stage--on' : 'card stage']}>
+          <span class="lbl t-accent">{i + 1}</span>
+          <p class="t3 t3-16 mt-2">{s.title}</p>
+          <p class="body body-14" set:html={inline(s.body)} />
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {b.type === 'figureNotes' && (
+    <div class="card viewer viewer--single" data-viewer>
+      <Shot shot={b.shot} />
+    </div>
+  )}
+
+  {b.type === 'chips' && (
+    <ul class="chiplist">
+      {b.items.map((c: string) => <li class="card" set:html={inline(c)} />)}
+    </ul>
+  )}
+
+  {b.type === 'callout' && <div class="callout"><p set:html={inline(b.body)} /></div>}
+
+  {b.type === 'panel' && (
+    <div class="panel">
+      {b.metrics.length > 0 && (
+        <div class="panel-metrics">
+          {b.metrics.map((m: any) => (
+            <div><p class="panel-v" set:html={inline(m.value)} /><p class="panel-l" set:html={inline(m.label)} /></div>
+          ))}
+        </div>
+      )}
+      {b.tracking.length > 0 && (
+        <>
+          <p class="panel-sub">{b.trackingTitle}</p>
+          <div class="panel-track">
+            {b.tracking.map((t: any) => (
+              <div><p class="panel-tt">{t.title}</p><p class="panel-tb" set:html={inline(t.body)} /></div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )}
+
+  {/* ---------- blocks used by the cases migrated from the live site ---------- */}
+
+  {b.type === 'text' && (
+    <div class="prose-b">{b.paras.map((p: string) => <p set:html={inline(p)} />)}</div>
+  )}
+
+  {b.type === 'label' && <p class="sub">{b.text}</p>}
+
+  {b.type === 'figs' && (
+    <div class:list={['figs', `figs-${Math.min(b.cols, 3)}`]}>
+      {b.items.map((f: any) => (
+        <figure class="fig">
+          <div class="fig-img">
+            <Img src={f.src} alt={f.alt} sizes={b.cols > 1 ? `(min-width: 1240px) ${Math.round(880 / Math.min(b.cols, 3))}px, 92vw` : '(min-width: 1240px) 900px, 92vw'} />
+            {f.tag && <span class="fig-tag">{f.tag}</span>}
+          </div>
+          {f.caption && <figcaption class="shotcap" set:html={inline(f.caption)} />}
+        </figure>
+      ))}
+    </div>
+  )}
+
+  {b.type === 'points' && (
+    <div class="grid" style={`--min:${b.cols >= 4 ? 190 : b.cols === 3 ? 220 : 340}px`}>
+      {b.items.map((p: any) => (
+        <div class="card pad-22 stack-8">
+          {p.tag && <p class="lbl t-accent">{p.tag}</p>}
+          <p class="t3" set:html={inline(p.title)} />
+          {p.body.map((x: string) => <p class="body" set:html={inline(x)} />)}
+          {p.foot && <p class="pt-foot" set:html={inline(p.foot)} />}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {b.type === 'video' && (
+    <a class="card video" href={b.href} target="_blank" rel="noopener">
+      <span class="video-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="video-t"><span class="t3 t3-16">{b.label}</span>{b.caption && <span class="body body-14" set:html={inline(b.caption)} />}</span>
+      <span class="video-go">Watch{b.host && ` on ${b.host}`} ↗<span class="sr-only"> (opens in a new tab)</span></span>
+    </a>
+  )}
+
+  {b.type === 'steps' && (
+    <div class:list={['card pad-22 jsteps', b.tone && `jsteps--${b.tone}`]}>
+      {b.intro && <p class="body jsteps-intro" set:html={inline(b.intro)} />}
+      <ol class="steps">
+        {b.items.map((s: any, i: number) => (
+          <li class="step">
+            <span class="lbl t-accent">{i + 1}{s.mood && <span aria-hidden="true"> {s.mood}</span>}</span>
+            <p class="t3 t3-16 mt-4">{s.title}</p>
+            {s.where && <p class="body body-14">{s.where}</p>}
+          </li>
+        ))}
+      </ol>
+      {b.foot && <p class="jsteps-foot" set:html={inline(b.foot)} />}
+    </div>
+  )}
+
+  {b.type === 'quotes' && (
+    <div class="grid" style={`--min:${b.items.length === 1 ? 600 : b.items.length % 3 === 0 ? 220 : 300}px`}>
+      {b.items.map((q: any) => (
+        <figure class="card pad-22 quote">
+          <blockquote><p set:html={inline(q.body)} /></blockquote>
+          {q.by && <figcaption class="lbl">{q.by}</figcaption>}
+          {q.note && <p class="quote-note" set:html={inline(q.note)} />}
+        </figure>
+      ))}
+    </div>
+  )}
+
+  {b.type === 'stats' && (
+    <ol class:list={['statrow', b.chain && 'statrow--chain']}>
+      {b.items.map((s: any) => (
+        <li class="card"><p class="statrow-v" set:html={inline(s.value)} /><p class="body body-14" set:html={inline(s.label)} /></li>
+      ))}
+    </ol>
+  )}
+
+  {b.type === 'people' && (
+    <div class="grid" style="--min:300px">
+      {b.items.map((p: any) => (
+        <div class="card pad-22 person">
+          <p class="t3">{p.name}</p>
+          <p class="lbl">{p.role}</p>
+          {p.quote && <blockquote class="person-q"><p>“{p.quote}”</p></blockquote>}
+          {p.body && <p class="body" set:html={inline(p.body)} />}
+          {p.groups.map((g: any) => (
+            <div class="person-g"><p class="lbl">{g.label}</p><ul>{g.items.map((x: string) => <li set:html={inline(x)} />)}</ul></div>
+          ))}
+          {p.facts.length > 0 && (
+            <dl class="person-f">{p.facts.map((f: any) => <div><dt class="lbl">{f.label}</dt><dd set:html={inline(f.value)} /></div>)}</dl>
+          )}
+          {p.foot && <div class="person-foot"><p class="lbl t-accent">{p.footLabel}</p><p class="body body-ink" set:html={inline(p.foot)} /></div>}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {b.type === 'carousel' && <Carousel items={b.items} note={b.note} label={b.label ?? b.title} ratio={b.ratio} />}
+
+  {b.type === 'nexusBrand' && <NexusBrand />}
+
+  {b.type === 'list' && (
+    <ul class="blist">{b.items.map((x: string) => <li set:html={inline(x)} />)}</ul>
+  )}
+
+  {b.type === 'facts' && (
+    <dl class="bfacts">{b.items.map((f: any) => <div><dt class="lbl">{f.label}</dt><dd set:html={inline(f.value)} /></div>)}</dl>
+  )}
+
+  {b.type === 'metrics' && (
+    <div class="panel">
+      <ul class="mgrid">
+        {b.items.map((m: any) => (
+          <li>
+            <p class="panel-tt">{m.title}</p>
+            <p class="mgrid-d">{m.delta}</p>
+            <p class="mgrid-ba"><span>{m.before}</span><span aria-hidden="true">→</span><span class="sr-only">to</span><b>{m.after}</b></p>
+            <p class="panel-tb" set:html={inline(m.body)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>

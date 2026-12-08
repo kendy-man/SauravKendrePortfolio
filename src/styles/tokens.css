@@ -1,0 +1,83 @@
+/* Design tokens: HANDOFF.md section 4. Never hard-code a colour outside this file. */
+:root {
+  /* Colour */
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --surface-muted: #ECEBE5;
+  --surface-soft: #F1F0EA;      /* chips and hover rows in header popovers */
+  --surface-foot: #FAFAF7;      /* search panel footer */
+  --ink: #17181A;
+  --text-2: #3E4046;
+  --muted: #5B5D63;
+  --placeholder-text: #6B6D73;  /* input placeholders */
+  --border: #E4E2D9;
+  --divider: #D9D7CE;
+  --slot-line: #C9C6BA;         /* dashed border on neutral image slots */
+  --surface-warm: #EEEDE6;      /* About: the IDC card */
+  --divider-warm: #DCDAD1;      /* rules inside --surface-warm */
+  --chip-hover: #8C8E94;        /* Work: topic chip hover border */
+  --trailer-paper: #ECEDE9;     /* case trailer: notebook paper (the canvas draws its own) */
+  --accent: #2B45D4;
+  --accent-hover: #1A2E9E;
+  --accent-tint: #E9ECFB;
+  --accent-soft: #DCE2FB;       /* search highlight, text on cobalt */
+  --dark-border: #34363B;
+  --dark-surface: #24262B;      /* image slots on dark sections */
+  --dark-text: #F5F4EF;
+  --dark-text-2: #C9CAC4;
+  --dark-muted: #9FA0A6;
+  --dark-muted-2: #B9BAB4;
+  --white: #FFFFFF;
+
+  /* Case study template */
+  --seg-bg: #E9E8E1;            /* Skim/Full and Before/After switches */
+  --dash: #A9A79E;              /* dashed outlines: optional steps, "Before", "Next time" */
+  --rule-soft: #ECEBE5;         /* table rows */
+  --red: #B4361C;               /* Rejected */
+  --amber: #8A5A00;             /* Trade-off, Next time */
+  --amber-tint: #F6EBD3;  --amber-ink: #6E4700;
+  --green: #1F7A45;             /* Outcome label */
+  --live: #1F8A4C;              /* Live status dot */
+  --on-accent: #DDE2FA;         /* labels on cobalt */
+  --on-accent-2: #E3E7FB;
+
+  /* Work categories: tint, ink, line, dot */
+  --product-tint: #E9ECFB;  --product-ink: #3A4BB0;  --product-line: #8C9AE8;  --product-dot: #2B45D4;
+  --focused-tint: #EFE9DD;  --focused-ink: #6B5A3A;  --focused-line: #B9A57E;  --focused-dot: #A8884E;
+  --consumer-tint: #F6E4E4; --consumer-ink: #7A3E44; --consumer-line: #D29AA0; --consumer-dot: #C0606A;
+  --research-tint: #E2ECE6; --research-ink: #355C47; --research-line: #8DB39C; --research-dot: #4E8A66;
+  /* Nexus case studies: X-ray outlines on the live Order list (from the supplied page),
+     and the Me stations of the AI relay */
+  --xray-org: #6FC44B;  --xray-org-label: #14210D;  --xray-org-text: #B9F39F;
+  --xray-mol: #FF7AD9;  --xray-mol-label: #3A0F30;  --xray-mol-text: #FFC1EE;
+  --xray-atom: #FFD24A; --xray-atom-label: #3A2C05; --xray-atom-text: #FFE48C;
+  --nexus-frame: #F5F5F5;       /* behind live Nexus components while they load */
+  /* Second consumer slot colour, used by the JioStream Studio card on the homepage design */
+  --stream-tint: #E3E8F3;   --stream-ink: #36476B;
+
+  /* Type */
+  --font-head: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: 32px;
+  --section: 88px;
+
+  /* Shape */
+  --r-card: 20px;
+  --r-card-sm: 18px;
+  --r-panel: 24px;
+  --r-media: 16px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: .2s ease;
+  --shadow-hover: 0 12px 32px rgba(23, 24, 26, .08);
+  --shadow-pop: 0 24px 64px rgba(23, 24, 26, .18);
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 20px; }
+}

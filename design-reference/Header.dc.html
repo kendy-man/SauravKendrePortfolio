@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.kh{color:#17181A}
+.kh::before,.kh::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 40px);pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,rgba(0,0,0,.5) 75%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,rgba(0,0,0,.5) 75%,transparent 100%)}
+.kh::before{-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);background:rgba(245,244,239,.72)}
+.kh::after{background:rgba(23,24,26,.72);opacity:0;transition:opacity .3s ease}
+.kh-flush::before,.kh-flush::after{height:100%;-webkit-mask-image:none;mask-image:none}
+.kh-flush::before{background:rgba(245,244,239,.94)}
+.kh-dark::before{background:rgba(23,24,26,.2)}
+.kh-dark::after{opacity:1}
+.kh-auto{transition:transform .3s ease}
+.kh-hid{transform:translateY(-110%)}
+.kh-hid:focus-within{transform:none}
+.kh-in{height:64px;padding:0 32px}
+.kh-a{color:#17181A;transition:color .25s ease}
+.kh-a:hover{color:#2B45D4}
+.kh-cur{text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:2px;font-weight:600}
+.kh-cta{color:#FFFFFF;background:#17181A;transition:color .25s ease,background-color .25s ease}
+.kh-cta:hover{color:#FFFFFF;background:#2B45D4}
+.kh-links{display:flex;gap:22px;align-items:center;font-size:14px;flex:none}
+.kh-icons{display:flex;gap:8px;align-items:center;flex:none}
+.kh-x{display:flex}
+.kh-menu{display:flex}
+.kh-sf{border:1px solid rgba(23,24,26,.14);background:rgba(255,255,255,.55);color:#5B5D63;transition:border-color .25s ease,box-shadow .15s ease,background-color .25s ease}
+.kh-sf:focus-within{border-color:#2B45D4;background:#FFFFFF;box-shadow:0 0 0 4px rgba(43,69,212,.14)}
+.kh-sf input{outline:none;color:#17181A}
+.kh-sf input::placeholder{color:#6B6D73}
+.kh-clr{background:#ECEBE5;color:#3E4046}
+.kh-ib{width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(23,24,26,.14);background:rgba(255,255,255,.55);color:#17181A;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.kh-ib:hover{background:#FFFFFF}
+.kh-ib:focus-visible{outline:none;border-color:#2B45D4;box-shadow:0 0 0 4px rgba(43,69,212,.14)}
+.kh-dark .kh-a{color:#F5F4EF}
+.kh-dark .kh-cta{color:#17181A;background:#F5F4EF}
+.kh-dark .kh-sf{border-color:rgba(245,244,239,.22);background:rgba(245,244,239,.08);color:#B9BAB4}
+.kh-dark .kh-sf input{color:#F5F4EF}
+.kh-dark .kh-sf input::placeholder{color:#9FA0A6}
+.kh-dark .kh-sf:focus-within{background:rgba(245,244,239,.14);border-color:#8C9AE8;box-shadow:0 0 0 4px rgba(140,154,232,.22)}
+.kh-dark .kh-clr{background:rgba(245,244,239,.16);color:#F5F4EF}
+.kh-dark .kh-ib{border-color:rgba(245,244,239,.22);background:rgba(245,244,239,.08);color:#F5F4EF}
+.kh-chip:hover{background:#E4E2D9}
+.kh-res:focus-visible{outline:2px solid #2B45D4;outline-offset:-2px}
+.kh-mi{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;color:#17181A;text-decoration:none;font-size:17px;font-weight:500}
+.kh-mi:hover{background:#F1F0EA;color:#17181A}
+.kh-pop{right:32px;animation:khIn .18s ease-out}
+@keyframes khIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.kh-soc{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9D7CE;background:#FFFFFF;color:#17181A;text-decoration:none;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.kh-soc:hover{border-color:#17181A;color:#17181A}
+@media (min-width:1024px){.kh-nar{display:none}}
+@media (max-width:1023px){
+.kh-wide{display:none}
+.kh-field{display:none}
+.kh-sx .kh-field{display:block;flex:1 1 auto;max-width:none}
+.kh-sx .kh-logo,.kh-sx .kh-icons{display:none}
+}
+@media (max-width:600px){.kh-in{padding:0 20px}.kh-pop{right:16px}}
+@media (prefers-reduced-motion: reduce){.kh-auto,.kh::after,.kh-a,.kh-cta,.kh-sf,.kh-ib{transition:none}.kh-pop{animation:none}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17181A; font-size: 16px; line-height: 1.6">
+<div aria-hidden="true" style="height: 64px"></div>
+<header class="{{cls}}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50">
+<div class="kh-in" style="position: relative; max-width: 1240px; margin: 0 auto; box-sizing: border-box; display: flex; gap: 24px; align-items: center; justify-content: space-between">
+<a href="{{logoHref}}" class="kh-a kh-logo" style="flex: none; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; text-decoration: none">Kendre.</a>
+
+<div class="kh-field" style="position: relative; z-index: 46; flex: 1 1 200px; max-width: 440px; min-width: 0">
+<label for="site-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search this site</label>
+<div class="kh-sf" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="site-search" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="{{openStr}}" aria-controls="search-panel" placeholder="Search work, metrics, sections, or “get help”" value="{{q}}" onChange="{{onQ}}" onFocus="{{onOpen}}" onKeyDown="{{onKey}}" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; padding: 8px 0">
+<sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="kh-clr" aria-label="Clear search" onClick="{{clear}}" style="flex: none; width: 28px; height: 28px; border: 0; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-if>
+<button type="button" class="kh-x kh-nar" aria-label="Close search" onClick="{{collapse}}" style="flex: none; height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; align-items: center">Cancel</button>
+</div>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div id="search-panel" aria-label="Search results" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: min(680px, calc(100vw - 32px)); background: #FFFFFF; color: #17181A; border: 1px solid #E4E2D9; border-radius: 20px; box-shadow: 0 24px 64px rgba(23,24,26,.18); overflow: hidden; display: flex; flex-direction: column">
+<div style="max-height: min(560px, 70vh); overflow-y: auto; padding: 8px">
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 12px 4px">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #5B5D63">Try searching for</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button type="button" class="kh-chip" onClick="{{c.pick}}" style="border: 0; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #F1F0EA; color: #17181A; font: inherit; font-size: 14px; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showHelp}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 4px 4px 8px; padding: 22px 24px; border-radius: 16px; background: #2B45D4; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div>
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2">Get in touch</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #DCE2FB">The quickest ways to reach me.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22)">
+<span style="flex: 0 0 88px; font-size: 14px; color: #DCE2FB">Email</span>
+<span style="flex: 1 1 160px; font-weight: 600">[YOUR EMAIL]</span>
+<button type="button" onClick="{{copyEmail}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">{{copyLabel}}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22)">
+<span style="flex: 0 0 88px; font-size: 14px; color: #DCE2FB">LinkedIn</span>
+<a href="https://linkedin.com/in/sauravkendre" style="flex: 1 1 160px; font-weight: 600; color: #FFFFFF">linkedin.com/in/sauravkendre ↗</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22)">
+<span style="flex: 0 0 88px; font-size: 14px; color: #DCE2FB">Résumé</span>
+<a href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" onClick="{{onResume}}" style="flex: 1 1 160px; font-weight: 600; color: #FFFFFF">Download PDF</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22)">
+<span style="flex: 0 0 88px; font-size: 14px; color: #DCE2FB">Based in</span>
+<span style="flex: 1 1 160px; font-weight: 600">Mumbai, India (IST, UTC+5:30)</span>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="padding-top: 4px">
+<p style="margin: 0; padding: 10px 12px 6px; font-size: 13px; font-weight: 600; color: #5B5D63">{{g.label}}</p>
+<sc-for list="{{g.items}}" as="r" hint-placeholder-count="3">
+<a class="kh-res" href="{{r.href}}" data-rid="{{r.id}}" onClick="{{r.pick}}" onMouseEnter="{{r.hover}}" style="display: flex; gap: 14px; align-items: center; min-height: 56px; padding: 8px 12px; border-radius: 12px; text-decoration: none; color: #17181A; background: {{r.bg}}">
+<span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: {{r.tint}}; color: {{r.ink}}">
+<sc-if value="{{r.icDoc}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></sc-if>
+<sc-if value="{{r.icLens}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+<sc-if value="{{r.icChart}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l4-4 3 3 5-6"></path></svg></sc-if>
+<sc-if value="{{r.icPerson}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></sc-if>
+<sc-if value="{{r.icHash}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"></path></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 600; font-size: 15px; line-height: 1.35"><sc-for list="{{r.tparts}}" as="p"><sc-if value="{{p.hit}}"><mark style="background: #DCE2FB; color: #17181A; border-radius: 3px">{{p.t}}</mark></sc-if><sc-if value="{{p.miss}}"><span>{{p.t}}</span></sc-if></sc-for></span>
+<span style="font-size: 13px; line-height: 1.4; color: #5B5D63; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.desc}}</span>
+</span>
+<span style="flex: none; font-size: 13px; color: #5B5D63; white-space: nowrap">{{r.kind}}</span>
+</a>
+</sc-for>
+</div>
+</sc-for>
+
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 16px; text-align: center">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Nothing on this site matches “{{qShow}}”</p>
+<p style="margin: 8px auto 16px; max-width: 420px; font-size: 15px; color: #5B5D63">Try a product name, a metric or a section. If you're looking for something I haven't written up yet, ask me directly.</p>
+<button type="button" onClick="{{askHelp}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #2B45D4; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Show contact details</button>
+</div>
+</sc-if>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid #ECEBE5; background: #FAFAF7; font-size: 13px; color: #5B5D63">
+<span>{{status}}</span>
+<span class="kh-wide" style="gap: 14px"><span><kbd style="font-family: inherit; padding: 1px 6px; border: 1px solid #D9D7CE; border-radius: 5px; background: #FFFFFF">↑</kbd> <kbd style="font-family: inherit; padding: 1px 6px; border: 1px solid #D9D7CE; border-radius: 5px; background: #FFFFFF">↓</kbd> move</span> <span><kbd style="font-family: inherit; padding: 1px 6px; border: 1px solid #D9D7CE; border-radius: 5px; background: #FFFFFF">Enter</kbd> open</span> <span><kbd style="font-family: inherit; padding: 1px 6px; border: 1px solid #D9D7CE; border-radius: 5px; background: #FFFFFF">Esc</kbd> close</span></span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{anyOverlay}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close" onClick="{{close}}" style="position: fixed; inset: 0; z-index: 45; border: 0; padding: 0; margin: 0; background: {{overlayBg}}; cursor: default"></button>
+</sc-if>
+
+<nav aria-label="Main" class="kh-links kh-wide">
+<a href="{{homeHref}}" aria-current="{{homeCurrent}}" class="{{homeCls}}" onClick="{{closeMenu}}" style="text-decoration: none">Home</a>
+<a href="{{workHref}}" aria-current="{{workCurrent}}" class="{{workCls}}" onClick="{{closeMenu}}" style="text-decoration: none">Work</a>
+<a href="{{aboutHref}}" aria-current="{{aboutCurrent}}" class="{{aboutCls}}" onClick="{{closeMenu}}" style="text-decoration: none">About</a>
+<a href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" class="kh-cta" onClick="{{onResume}}" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 14px; border-radius: 999px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Résumé</a>
+</nav>
+
+<div class="kh-icons kh-nar">
+<button type="button" class="kh-ib" aria-label="Search this site" onClick="{{expand}}" style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+<a href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" class="kh-ib" aria-label="Download résumé" onClick="{{onResume}}" style="display: flex; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></a>
+<button type="button" class="kh-ib" aria-label="{{menuLabel}}" aria-expanded="{{menuStr}}" aria-controls="site-menu" onClick="{{toggleMenu}}" style="display: flex; position: relative; z-index: 47">
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+</button>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="site-menu" aria-label="Main" class="kh-menu kh-nar" style="position: absolute; top: calc(100% + 8px); right: 16px; z-index: 47; width: min(320px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px; background: #FFFFFF; border: 1px solid #E4E2D9; border-radius: 20px; box-shadow: 0 24px 64px rgba(23,24,26,.18); flex-direction: column; gap: 2px">
+<a href="{{homeHref}}" aria-current="{{homeCurrent}}" class="kh-mi" onClick="{{closeMenu}}">Home</a>
+<a href="{{workHref}}" aria-current="{{workCurrent}}" class="kh-mi" onClick="{{closeMenu}}">Work</a>
+<a href="{{aboutHref}}" aria-current="{{aboutCurrent}}" class="kh-mi" onClick="{{closeMenu}}">About</a>
+<a href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" onClick="{{onResume}}" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 999px; background: #17181A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download résumé</a>
+</nav>
+</sc-if>
+
+<sc-if value="{{dlOpen}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" class="kh-pop" style="position: absolute; top: calc(100% + 8px); z-index: 47; width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 20px; background: #FFFFFF; color: #17181A; border: 1px solid #E4E2D9; border-radius: 20px; box-shadow: 0 24px 64px rgba(23,24,26,.18); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #E9ECFB; color: #2B45D4; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0">
+<p style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3">Résumé of Saurav Kendre is downloading</p>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #5B5D63">Not started? <a href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" onClick="{{onResume}}" style="font-weight: 600">Download again</a></p>
+<p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5D63; overflow-wrap: anywhere">SauravKendre_UX_Resume.pdf</p>
+</div>
+<button type="button" aria-label="Close" onClick="{{closeDl}}" style="flex: none; width: 32px; height: 32px; margin: -4px -4px 0 0; border: 0; border-radius: 999px; background: #F1F0EA; color: #3E4046; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding-top: 16px; border-top: 1px solid #ECEBE5">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #5B5D63">Connect with me</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="kh-soc" href="https://linkedin.com/in/sauravkendre"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>LinkedIn ↗</a>
+<a class="kh-soc" href="mailto:[YOUR EMAIL]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email</a>
+<button type="button" class="kh-soc" onClick="{{copyEmail}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>{{copyEmailLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<a id="kh-resume-dl" href="{{resumeHref}}" download="SauravKendre_UX_Resume.pdf" tabindex="-1" aria-hidden="true" style="display: none">Résumé</a>
+
+</div>
+</header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","options":["home","work","case","about"],"default":"home"},"flush":{"editor":"boolean","default":false},"autoHide":{"editor":"boolean","default":false},"onFind":{"editor":null},"$preview":{"width":1440,"height":64}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { q: '', open: false, active: 0, copied: false, dark: false, sx: false, menu: false, dl: false };
+this._flat = [];
+this.onQ = (e) => { this.setState({ q: e.target.value, active: 0, open: true }); };
+this.onOpen = () => { if (!this.state.open) this.setState({ open: true, active: 0, menu: false }); };
+this.close = () => { this.setState({ open: false, menu: false, sx: false, dl: false }); };
+this.onResume = (e) => {
+if (!this.resumeUrl() && e && e.preventDefault) e.preventDefault();
+this.setState({ dl: true, open: false, menu: false, sx: false });
+};
+this.doResume = () => {
+if (this.resumeUrl()) { const a = document.getElementById('kh-resume-dl'); if (a) a.click(); }
+this.setState({ dl: true, open: false, menu: false, sx: false });
+};
+this.closeDl = () => { this.setState({ dl: false }); };
+this.closeSoon = () => { setTimeout(() => this.setState({ open: false, menu: false, sx: false }), 0); };
+this.clear = () => { this.setState({ q: '', active: 0, open: true }); this.focusInput(); };
+this.askHelp = () => { this.setState({ q: 'get help', active: 0, open: true }); this.focusInput(); };
+this.copyEmail = () => {
+try {
+navigator.clipboard.writeText('[YOUR EMAIL]').then(() => this.setState({ copied: true }), () => {});
+} catch (err) {}
+};
+this.expand = () => { this.setState({ sx: true, open: true, active: 0, menu: false, dl: false }); this.focusInput(); };
+this.collapse = () => { this.setState({ sx: false, open: false, q: '' }); };
+this.toggleMenu = () => { this.setState({ menu: !this.state.menu, open: false, sx: false, dl: false }); };
+this.closeMenu = () => { if (this.state.menu) this.setState({ menu: false }); };
+this.onKey = (e) => {
+const n = this._flat.length;
+const a = this.state.active || 0;
+if (e.key === 'ArrowDown') { e.preventDefault(); if (n) this.setState({ open: true, active: (a + 1) % n }); }
+else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) this.setState({ open: true, active: (a - 1 + n) % n }); }
+else if (e.key === 'Enter') { e.preventDefault(); const r = this._flat[a]; if (r) this.go(r); }
+else if (e.key === 'Escape') { this.setState({ open: false, sx: false }); if (e.target && e.target.blur) e.target.blur(); }
+};
+}
+componentDidMount() {
+this.onScroll = () => {
+const hdr = document.querySelector('header.kh');
+if (!hdr) return;
+const mid = hdr.getBoundingClientRect().height / 2;
+let on = false;
+document.querySelectorAll('[data-nav-dark="true"]').forEach((el) => {
+const r = el.getBoundingClientRect();
+if (r.top <= mid && r.bottom >= mid) on = true;
+});
+if (on !== this.state.dark) this.setState({ dark: on });
+if (this.props.autoHide) {
+const y = window.scrollY;
+const last = this._lastY || 0;
+let hid = this.state.hid;
+if (this.state.open || this.state.menu || this.state.sx || y < 80) hid = false;
+else if (y > last + 6) hid = true;
+else if (y < last - 6) hid = false;
+if (Math.abs(y - last) > 6 || y < 80) this._lastY = y;
+if (hid !== this.state.hid) this.setState({ hid: hid });
+}
+};
+window.addEventListener('scroll', this.onScroll, { passive: true });
+window.addEventListener('resize', this.onScroll);
+this.onScroll();
+}
+componentWillUnmount() {
+window.removeEventListener('scroll', this.onScroll);
+window.removeEventListener('resize', this.onScroll);
+}
+resumeUrl() {
+// Put the uploaded résumé PDF's /_blob/ url here. The download attribute names the file SauravKendre_UX_Resume.pdf.
+return '';
+}
+page() {
+const p = this.props.page;
+return p === 'work' || p === 'case' || p === 'about' ? p : 'home';
+}
+focusInput() {
+setTimeout(() => { const el = document.getElementById('site-search'); if (el) el.focus(); }, 0);
+}
+go(r) {
+if (r.resume) { this.doResume(); return; }
+if (r.find && this.props.onFind) {
+this.props.onFind(r.find);
+this.setState({ open: false, sx: false });
+return;
+}
+if (r.href.charAt(0) === '#') {
+this.setState({ open: false, sx: false });
+const el = document.getElementById(r.href.slice(1));
+if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+return;
+}
+const link = document.querySelector('a[data-rid="' + r.id + '"]');
+if (link) link.click();
+setTimeout(() => this.setState({ open: false, sx: false }), 0);
+}
+index() {
+const CS = 'CaseStudy.dc.html';
+const W = 'Work.dc.html';
+return [
+{ id: 'cs-ai', type: 'case', title: 'AI Insights', desc: 'Surfacing AI-generated insights inside the daily workflow', kw: 'ai artificial intelligence insights workflow featured machine learning llm', h: CS },
+{ id: 'cs-inv', type: 'case', title: 'Invoicing, scoped to ship', desc: 'Invoices, credit and debit notes, tax, e-way bill and e-invoicing in one product', kw: 'invoice invoicing billing finance gst tax taxation credit note debit note e-way eway bill e-invoice einvoice irn zero to one 0 to 1 scope mvp', h: CS },
+{ id: 'cs-ct', type: 'case', title: 'Control Tower dashboard', desc: 'An exceptions-first dashboard teams keep open all day', kw: 'control tower dashboard real-time realtime monitoring exceptions operations logistics data', h: CS },
+{ id: 'cs-help', type: 'case', title: 'Help Centre redesign', desc: 'Helping people find answers before they raise a ticket', kw: 'help centre center support self-serve documentation knowledge base tickets faq', h: CS },
+{ id: 'fx-cost', type: 'focused', title: 'Intuitive Cost Updating', desc: 'Fewer steps and fewer mistakes in a routine cost change', kw: 'cost update updating pricing workflow errors', h: '#focused', find: 'cost' },
+{ id: 'fx-ship', type: 'focused', title: 'Estimated shipping cost', desc: 'Showing the cost before the user commits', kw: 'shipping cost estimate estimated price transparency prototype', h: 'https://hook-mix-63968580.figma.site', ext: true },
+{ id: 'fx-bar', type: 'focused', title: 'Barcode template', desc: 'Setting up barcode labels', kw: 'barcode label template configuration print prototype', h: 'https://halt-media-22495103.figma.site', ext: true },
+{ id: 'fx-col', type: 'focused', title: 'Colour picker widget', desc: 'A design system component for choosing colour', kw: 'color colour picker widget design system component prototype', h: 'https://sleet-melon-43527172.figma.site', ext: true },
+{ id: 'b2c-tira', type: 'consumer', title: 'Tira Beauty', desc: 'Beauty commerce app at Jio Platforms', kw: 'tira beauty ecommerce e-commerce shopping jio app cosmetics', h: '#consumer', find: 'tira' },
+{ id: 'b2c-jio', type: 'consumer', title: 'JioStream Studio', desc: 'Consumer product at Jio Platforms', kw: 'jiostream jio stream studio streaming video', h: '#consumer', find: 'jio' },
+{ id: 'rs-prime', type: 'research', title: 'Cancelling Prime Video, measured', desc: 'Task analysis, SHERPA and Tobii eye-tracking, then a tested redesign', kw: 'prime video amazon cancellation cancel usability hfid sus eye tracking eye-tracking eyetracking tobii sherpa task analysis', h: '#research', find: 'prime' },
+{ id: 'rs-sabzi', type: 'research', title: 'Buying sabzi: the vendor vs the app', desc: 'Contextual inquiry on local vendors and quick commerce', kw: 'sabzi vegetables vendor quick commerce qcommerce contextual inquiry interviews observation', h: '#research', find: 'sabzi' },
+{ id: 'rs-garage', type: 'research', title: 'Inside two-wheeler repair garages', desc: 'Qualitative fieldwork for the DEO607 course', kw: 'garage two-wheeler bike repair mechanics fieldwork qualitative deo607 ethnography', h: '#research', find: 'garage' },
+{ id: 'rs-dark', type: 'research', title: 'Dark patterns in cancellation flows', desc: 'Qualitative study of Indian OTT and SaaS cancellation flows', kw: 'dark patterns deceptive design ott saas subscription cancellation qualitative', h: W, find: 'dark' },
+{ id: 'rs-loremiq', type: 'research', title: 'LoremIQ revenue workspace', desc: 'Design exercise: pipeline, deal preview and team forecast', kw: 'loremiq sales crm revenue pipeline forecast dashboard exercise exploration assignment', h: W, find: 'loremiq' },
+{ id: 'rs-claims', type: 'research', title: 'Claims adjudication console', desc: 'Design exercise: AI-native health insurance claims console', kw: 'claims insurance health adjudication ai console exercise exploration', h: W, find: 'claims' },
+{ id: 'rs-cadence', type: 'research', title: 'Cadence', desc: 'Concept: a running app built on momentum, not streaks', kw: 'cadence running fitness habit streak app concept exploration', h: W, find: 'cadence' },
+{ id: 'm-adopt', type: 'metric', title: '+67% feature adoption', desc: 'Outcome from shipped B2B work', kw: 'feature adoption 67 lift growth', h: '#work' },
+{ id: 'm-sla', type: 'metric', title: 'SLA adherence 73% → 88%', desc: 'Outcome from shipped B2B work', kw: 'sla adherence service level agreement 73 88', h: '#work' },
+{ id: 'm-idle', type: 'metric', title: 'Idle field workforce 21% → 13%', desc: 'Outcome from shipped B2B work', kw: 'idle field workforce utilisation utilization 21 13', h: '#work' },
+{ id: 'm-sus', type: 'metric', title: 'SUS 38.5 → 92.0', desc: 'System Usability Scale, Prime Video cancellation study', kw: 'sus system usability scale score 38.5 92', h: '#research', find: 'prime' },
+{ id: 'ex-ln', type: 'experience', title: 'LogiNext, Lead Product Designer', desc: 'Enterprise SaaS suite, sole designer', kw: 'loginext lead product designer current job work years 6 six career', h: '#experience' },
+{ id: 'ex-jio', type: 'experience', title: 'Jio Platforms', desc: 'Tira Beauty and JioStream Studio', kw: 'jio platforms previous job career', h: '#experience' },
+{ id: 'ex-idc', type: 'experience', title: 'IDC, IIT Bombay: ePGD Interaction Design', desc: 'Education', kw: 'idc iit bombay iitb education epgd interaction design degree course', h: '#experience' },
+{ id: 'ex-hfid', type: 'experience', title: 'HFID certificate, IIT Bombay', desc: 'Human factors in interaction design', kw: 'hfid certificate human factors credential certification', h: 'https://www.cep.iitb.ac.in/course/certificate/verify/cbc5', ext: true },
+{ id: 's-exp', type: 'section', title: 'Expertise', desc: 'Where I add the most', kw: 'expertise skills strengths capabilities what i do', h: '#expertise' },
+{ id: 's-work', type: 'section', title: 'Product case studies', desc: 'New products, complex systems, large redesigns', kw: 'work projects portfolio case studies product', h: '#work' },
+{ id: 's-focused', type: 'section', title: 'Focused UX work', desc: 'Short reads on single decisions', kw: 'focused ux small work decisions', h: '#focused' },
+{ id: 's-consumer', type: 'section', title: 'Consumer work', desc: 'B2C products at Jio Platforms', kw: 'consumer b2c', h: '#consumer' },
+{ id: 's-research', type: 'section', title: 'Research and practice', desc: 'Studies from IDC, IIT Bombay', kw: 'research practice studies academic', h: '#research' },
+{ id: 's-about', type: 'section', title: 'About', desc: 'Who I am and how I work', kw: 'about bio me story kendyman saurav', h: '#about' },
+{ id: 's-contact', type: 'section', title: 'Contact', desc: 'Email and LinkedIn', kw: 'contact', h: '#contact', w: '#contact' },
+{ id: 'p-home', type: 'page', title: 'Home', desc: 'The homepage', kw: 'home start top homepage', h: '#top', w: 'Homepage.dc.html' },
+{ id: 'p-work', type: 'page', title: 'All work', desc: 'Every project, filterable, as thumbnails or a list', kw: 'work index all projects explore list grid filter', h: W, w: '#top' },
+{ id: 'p-about', type: 'page', title: 'About', desc: 'Career, how I work, and life off the clock', kw: 'about bio me story kendyman saurav career experience timeline photography cycling gabriel cat', h: 'About.dc.html' },
+{ id: 'p-cs', type: 'page', title: 'Case study: Invoicing', desc: 'Full case study page', kw: 'invoicing case study page', h: CS },
+{ id: 'p-resume', type: 'page', title: 'Résumé', desc: 'Download SauravKendre_UX_Resume.pdf', kw: 'resume cv pdf download', h: '#contact', w: '#contact', resume: true }
+].map((it) => {
+const onWork = this.page() === 'work';
+const onCase = this.page() === 'case' || this.page() === 'about';
+let href = it.h;
+if (onWork) {
+if (it.find) href = '#index';
+else if (it.w) href = it.w;
+else if (it.h.charAt(0) === '#') href = 'Homepage.dc.html';
+}
+else if (onCase && it.h.charAt(0) === '#') href = 'Homepage.dc.html';
+return Object.assign({}, it, { href: href, find: onWork ? it.find : null, toHome: (onWork && !it.find && !it.w && it.h.charAt(0) === '#') || (onCase && it.h.charAt(0) === '#') });
+});
+}
+meta() {
+return {
+case: { group: 'Case studies', label: 'Case study', alias: 'case study studies project projects product', tint: '#E9ECFB', ink: '#2B45D4', icon: 'doc' },
+focused: { group: 'Focused UX work', label: 'Focused UX', alias: 'focused ux case study small', tint: '#EFE9DD', ink: '#6B5A3A', icon: 'doc' },
+consumer: { group: 'Consumer work', label: 'Consumer', alias: 'consumer b2c', tint: '#F6E4E4', ink: '#7A3E44', icon: 'doc' },
+research: { group: 'Research & exploration', label: 'Research', alias: 'research study studies exploration explorations exercise concept', tint: '#E2ECE6', ink: '#355C47', icon: 'lens' },
+metric: { group: 'Metrics', label: 'Metric', alias: 'metric metrics numbers impact results result outcome outcomes kpi', tint: '#E9ECFB', ink: '#2B45D4', icon: 'chart' },
+experience: { group: 'Experience and education', label: 'Experience', alias: 'experience career education', tint: '#ECEBE5', ink: '#3E4046', icon: 'person' },
+section: { group: 'Sections of the homepage', label: 'Section', alias: 'section sections', tint: '#ECEBE5', ink: '#3E4046', icon: 'hash' },
+page: { group: 'Pages', label: 'Page', alias: 'page pages', tint: '#ECEBE5', ink: '#3E4046', icon: 'doc' }
+};
+}
+norm(s) {
+return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+search(q) {
+const STOP = ['the', 'a', 'an', 'of', 'for', 'to', 'in', 'on', 'and', 'my', 'your', 'i', 'me', 'show', 'find', 'with', 'get', 'see'];
+const HELP = ['help', 'contact', 'hire', 'hiring', 'email', 'mail', 'reach', 'touch', 'talk', 'connect', 'call', 'phone', 'resume', 'cv', 'linkedin', 'available', 'availability', 'freelance', 'collaborate', 'message'];
+const raw = this.norm(q).replace(/[^a-z0-9%.\s-]/g, ' ').split(/\s+/).filter(Boolean);
+const terms = raw.filter((t) => STOP.indexOf(t) < 0);
+const help = raw.some((t) => HELP.indexOf(t) > -1 || (t.length >= 3 && HELP.some((h) => h.indexOf(t) === 0)));
+if (!terms.length) return { terms: [], groups: [], help: help };
+const M = this.meta();
+const scored = this.index().map((it) => {
+const title = this.norm(it.title);
+const kw = this.norm(it.kw + ' ' + M[it.type].alias);
+const desc = this.norm(it.desc);
+let score = 0, hits = 0;
+terms.forEach((t) => {
+let s = 0;
+if (title.split(/[^a-z0-9%.]+/).some((w) => w.indexOf(t) === 0)) s = 5;
+else if (title.indexOf(t) > -1) s = 3;
+else if (kw.split(/\s+/).some((w) => w.indexOf(t) === 0)) s = 2;
+else if (desc.indexOf(t) > -1 || kw.indexOf(t) > -1) s = 1;
+if (s) hits++;
+score += s;
+});
+return { it: it, score: score, all: hits === terms.length };
+});
+let found = scored.filter((x) => x.all && x.score > 0);
+if (!found.length) found = scored.filter((x) => x.score > 0 && terms.length > 1);
+found.sort((a, b) => b.score - a.score);
+found = found.slice(0, 12);
+const byType = {};
+const order = [];
+found.forEach((x) => {
+const t = x.it.type;
+if (!byType[t]) { byType[t] = []; order.push(t); }
+if (byType[t].length < 5) byType[t].push(x.it);
+});
+return { terms: terms.filter((t) => t.length >= 2), groups: order.map((t) => ({ label: M[t].group, items: byType[t] })), help: help };
+}
+parts(text, terms) {
+if (!terms.length) return [{ t: text, hit: false, miss: true }];
+const low = this.norm(text);
+const mark = [];
+for (let k = 0; k < text.length; k++) mark.push(false);
+terms.forEach((t) => {
+let i = low.indexOf(t);
+while (i > -1) { for (let k = i; k < i + t.length && k < text.length; k++) mark[k] = true; i = low.indexOf(t, i + t.length); }
+});
+const out = [];
+for (let k = 0; k < text.length; k++) {
+const last = out[out.length - 1];
+if (last && last.hit === mark[k]) last.t += text.charAt(k);
+else out.push({ t: text.charAt(k), hit: mark[k], miss: !mark[k] });
+}
+return out;
+}
+renderVals() {
+const st = this.state;
+const pg = this.page();
+const onWork = pg === 'work';
+const onCase = pg === 'case';
+const onAbout = pg === 'about';
+const away = pg !== 'home';
+const q = st.q || '';
+const qt = q.trim();
+const M = this.meta();
+const res = this.search(qt);
+const isEmpty = !qt;
+const sections = this.index().filter((x) => x.type === 'section');
+let groups = isEmpty ? [{ label: away ? 'Jump to the homepage' : 'Jump to a section', items: sections }] : res.groups;
+const flat = [];
+let i = 0;
+const active = Math.min(st.active || 0, 999);
+groups = groups.map((g) => ({
+label: g.label,
+items: g.items.map((it) => {
+const idx = i++;
+flat.push(it);
+const m = M[it.type];
+const on = idx === active;
+let kind = m.label;
+if (it.resume) kind = 'Download';
+else if (it.ext) kind = 'Opens ↗';
+else if (it.toHome) kind = 'On home';
+else if (it.type === 'section') kind = 'Jump';
+return {
+id: it.id, href: it.href, desc: it.desc, kind: kind,
+tparts: this.parts(it.title, res.terms),
+bg: on ? '#F1F0EA' : 'transparent', tint: m.tint, ink: m.ink,
+icDoc: m.icon === 'doc', icLens: m.icon === 'lens', icChart: m.icon === 'chart', icPerson: m.icon === 'person', icHash: m.icon === 'hash',
+pick: (e) => {
+if (it.resume) { if (e && e.preventDefault) e.preventDefault(); this.doResume(); return; }
+if (it.find && this.props.onFind) this.props.onFind(it.find);
+setTimeout(() => this.setState({ open: false, sx: false }), 0);
+},
+hover: () => { if (this.state.active !== idx) this.setState({ active: idx }); }
+};
+})
+}));
+this._flat = flat;
+const chips = ['Invoicing', 'SLA', 'Eye-tracking', 'Control Tower', 'Get help', 'Résumé'].map((label) => ({
+label: label,
+pick: () => { this.setState({ q: label, active: 0, open: true }); this.focusInput(); }
+}));
+const count = flat.length;
+const noResults = !isEmpty && !count && !res.help;
+let status = 'Searches case studies, metrics, research, experience and sections';
+if (!isEmpty) status = count ? (count + (count === 1 ? ' result' : ' results')) : (res.help ? 'Contact details' : 'No results');
+const cls = ['kh', st.dark ? 'kh-dark' : '', this.props.flush ? 'kh-flush' : '', st.sx ? 'kh-sx' : '', this.props.autoHide ? 'kh-auto' : '', st.hid ? 'kh-hid' : ''].join(' ').trim();
+return {
+cls: cls,
+logoHref: away ? 'Homepage.dc.html' : '#top',
+workHref: onWork ? '#index' : 'Work.dc.html',
+aboutHref: onAbout ? '#top' : 'About.dc.html',
+aboutCls: onAbout ? 'kh-a kh-cur' : 'kh-a',
+aboutCurrent: onAbout ? 'page' : 'false',
+workCls: (onWork || onCase) ? 'kh-a kh-cur' : 'kh-a',
+homeHref: away ? 'Homepage.dc.html' : '#top',
+homeCls: away ? 'kh-a' : 'kh-a kh-cur',
+homeCurrent: away ? 'false' : 'page',
+resumeHref: this.resumeUrl() || '#',
+dlOpen: !!st.dl,
+copyEmailLabel: st.copied ? 'Email copied' : 'Copy email',
+workCurrent: onWork ? 'page' : 'false',
+q: q, qShow: qt, hasQ: q.length > 0,
+open: !!st.open, openStr: st.open ? 'true' : 'false',
+menuOpen: !!st.menu, menuClosed: !st.menu, menuStr: st.menu ? 'true' : 'false',
+menuLabel: st.menu ? 'Close menu' : 'Open menu',
+anyOverlay: !!st.open || !!st.menu || !!st.dl,
+overlayBg: st.open ? 'rgba(23,24,26,.32)' : (st.menu ? 'rgba(23,24,26,.12)' : 'transparent'),
+isEmpty: isEmpty, showHelp: !isEmpty && res.help, noResults: noResults,
+groups: groups, chips: chips, status: status,
+copyLabel: st.copied ? 'Copied' : 'Copy',
+onQ: this.onQ, onOpen: this.onOpen, onKey: this.onKey, close: this.close, closeSoon: this.closeSoon,
+clear: this.clear, askHelp: this.askHelp, copyEmail: this.copyEmail,
+expand: this.expand, collapse: this.collapse, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, onResume: this.onResume, closeDl: this.closeDl
+};
+}
+}
+</script>
+</body>
+</html>

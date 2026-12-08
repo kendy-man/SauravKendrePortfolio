@@ -1,0 +1,150 @@
+---
+// Case study template: canvas board "Case study: Invoicing, 0 to 1" (CaseStudy-a1t1.dc.html).
+// Back link and hero, then a sticky chapter rail with Skim/Full beside the chapters.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/case/Shot.astro';
+import Block from '../../components/case/Block.astro';
+import Trailer from '../../components/case/Trailer.astro';
+import NexusXray from '../../components/case/embeds/NexusXray.astro';
+import Relay from '../../components/case/embeds/Relay.astro';
+import { inline } from '../../lib/rich';
+import { work, nextSlug } from '../../data/work';
+import '../../styles/case-study.css';
+
+export async function getStaticPaths() {
+  const all = await getCollection('caseStudies');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'caseStudies'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const nn = (i: number) => String(i).padStart(2, '0');
+const back = 'M19 12H5M11 6l-6 6 6 6';
+const all = await getCollection('caseStudies');
+const next = nextSlug(entry.id, all.map((e) => e.id));
+const nextTitle = next ? (work.find((w) => w.slug === next)?.title ?? all.find((e) => e.id === next)?.data.shortTitle) : undefined;
+---
+<Base page="case" flush title={d.shortTitle} description={d.description}>
+  <div class="cs" data-mode="full" data-case>
+    <nav class="cs-mbar" aria-label="Case study chapters">
+      <label for="cs-jump" class="sr-only">Jump to a chapter</label>
+      <select id="cs-jump" data-jump>
+        {d.chapters.map((c, i) => <option value={c.id}>{nn(i)} {c.nav}</option>)}
+      </select>
+      <div class="seg" role="group" aria-label="Reading length">
+        <button type="button" data-set="skim" aria-pressed="false">Skim</button>
+        <button type="button" data-set="full" aria-pressed="true" class="on">Full</button>
+      </div>
+    </nav>
+
+    <header id="top" class="cs-wrap cs-top">
+      <a class="cs-back" href="/work"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={back}></path></svg>All work</a>
+
+      <div class="cs-intro">
+        <div class="cs-intro-main">
+          <p class="kick">{d.kicker}</p>
+          <h1 class="cs-h1" set:html={inline(d.title)} />
+          <p class="cs-sub" set:html={inline(d.subtitle)} />
+          {d.placeholder && <p class="cs-draft">This case study is being written. The structure is here, the content is on its way.</p>}
+          {d.links.length > 0 && (
+            <div class="cs-links">
+              {d.links.map((l, i) => (
+                <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--secondary']} href={l.href} target="_blank" rel="noopener">{l.label} ↗<span class="sr-only"> (opens in a new tab)</span></a>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="card cs-read">
+          <p class="lbl">Read it your way</p>
+          <div class="seg" role="group" aria-label="Reading length">
+            <button type="button" data-set="skim" aria-pressed="false">Skim{d.readTime.skim && <span class="min">{d.readTime.skim}</span>}</button>
+            <button type="button" data-set="full" aria-pressed="true" class="on">Full{d.readTime.full && <span class="min">{d.readTime.full}</span>}</button>
+          </div>
+          <p class="cs-hint" data-hint>Full: every chapter with its detail, trade-offs and process.</p>
+        </div>
+      </div>
+
+      {d.stats.length > 0 && (
+        <div class="cs-stats">
+          {d.stats.map((s) => (
+            <div class="card cs-stat">
+              <p class="cs-stat-v">{s.value}{s.unit && <> <span>{s.unit}</span></>}</p>
+              <p class="cs-stat-l" set:html={inline(s.label)} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <dl class="cs-facts">
+        {d.facts.map((f) => (
+          <div><dt class="lbl">{f.label}</dt><dd class:list={[f.live && 'cs-live']} set:html={inline(f.value)} /></div>
+        ))}
+      </dl>
+
+      {d.hero?.type === 'nexusXray' ? <NexusXray cover={d.cover} caption={d.hero.caption ?? d.cover.caption} />
+        : d.hero?.type === 'relay' ? <Relay label={d.hero.label} stations={d.hero.stations} loop={d.hero.loop} />
+        : d.trailer
+        ? <div class="cs-cover"><Trailer slug={entry.id} title={d.title} chapters={d.trailer.chapters} cover={d.cover} /></div>
+        : (
+          <figure class="cs-cover">
+            <div class="cs-cover-panel">
+              {d.cover.src
+                ? <Shot shot={{ src: d.cover.src, alt: d.cover.alt, pins: [], notes: [] }} />
+                : <div class="cs-cover-slot">{d.cover.label}</div>}
+            </div>
+            {d.cover.caption && <figcaption set:html={inline(d.cover.caption)} />}
+          </figure>
+        )}
+    </header>
+
+    <div class="cs-wrap">
+      <div class="cs-layout">
+        <aside class="cs-rail" aria-label="On this page">
+          <div class="seg" role="group" aria-label="Reading length">
+            <button type="button" data-set="skim" aria-pressed="false">Skim{d.readTime.skim && <span class="min">{d.readTime.skim.replace(' min', 'm')}</span>}</button>
+            <button type="button" data-set="full" aria-pressed="true" class="on">Full{d.readTime.full && <span class="min">{d.readTime.full.replace(' min', 'm')}</span>}</button>
+          </div>
+          <div aria-hidden="true" class="cs-progress"><div data-progress></div></div>
+          <ol class="toc">
+            {d.chapters.map((c, i) => (
+              <li><a href={`#${c.id}`} data-toc={c.id} aria-current={i === 0 ? 'location' : undefined}><span class="n">{nn(i)}</span>{c.nav}</a></li>
+            ))}
+          </ol>
+        </aside>
+
+        <div class="cs-main">
+          {d.chapters.map((c, i) => (
+            <section id={c.id} class="ch" aria-labelledby={`${c.id}-h`} data-chapter>
+              <p class="kick"><b>{nn(i)}</b> · {c.kicker}</p>
+              <h2 id={`${c.id}-h`} class="ch-h" set:html={inline(c.title)} />
+              {c.lede && <p class="ch-lede" set:html={inline(c.lede)} />}
+              {c.blocks.map((b, bi) => <Block block={b} index={bi} />)}
+              {c.skimNote && (
+                <p class="more only-skim"><span set:html={inline(c.skimNote)} /><button type="button" data-set="full" data-from={c.id}>Read in Full</button></p>
+              )}
+            </section>
+          ))}
+
+          <section class="cs-end" aria-label="Keep exploring">
+            <div class="cs-end-in">
+              {next
+                ? <div><p class="lbl">Next case study</p><a class="cs-end-t" href={`/work/${next}`}>{nextTitle} →</a></div>
+                : <div><p class="lbl">Keep exploring</p><p class="cs-end-t">More case studies and focused UX work</p></div>}
+              <div class="cs-end-actions">
+                <a class="btn btn--secondary" href="#top">Back to top</a>
+                <a class="btn btn--primary" href="/work">All work →</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { initCaseStudy } from '../../lib/case-study';
+  initCaseStudy();
+</script>

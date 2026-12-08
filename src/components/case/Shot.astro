@@ -1,0 +1,36 @@
+---
+// A screenshot with numbered pins, plus the notes the pins point to.
+import Img from '../Img.astro';
+import { inline } from '../../lib/rich';
+
+interface Props { shot: any }
+const { shot } = Astro.props;
+const tag = { decided: 'Decided', rejected: 'Rejected', kept: 'Kept', tradeoff: 'Trade-off' } as const;
+---
+<div class="shotrow">
+  <figure class:list={['shotfig', shot.narrow && 'shotfig--narrow']}>
+    <div class="shot">
+      {shot.src
+        ? <Img src={shot.src} alt={shot.alt} sizes="(min-width: 1240px) 620px, 92vw" />
+        : <div class="shot-slot">{shot.alt || '[ADD: screenshot]'}</div>}
+      {shot.pins.map((p: any, i: number) => (
+        <span class:list={['pin', `k-${p.kind}`]} aria-hidden="true" style={`left:${p.x}%;top:${p.y}%`}>{i + 1}</span>
+      ))}
+    </div>
+    {shot.caption && <figcaption class="shotcap" set:html={inline(shot.caption)} />}
+  </figure>
+  {shot.notes.length > 0 && (
+    <ol class="notes">
+      {shot.notes.map((n: any, i: number) => (
+        <li>
+          <span class:list={['pn', `k-${n.kind}`]} aria-hidden="true">{i + 1}</span>
+          <div>
+            <p class:list={['tag', `c-${n.kind}`]}>{tag[n.kind as keyof typeof tag]}</p>
+            <p class="nt" set:html={inline(n.title)} />
+            <p class="nd" set:html={inline(n.body)} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+</div>

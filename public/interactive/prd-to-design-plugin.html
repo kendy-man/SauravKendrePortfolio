@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-to-Design Plugin Case Study</title>
+<style>
+/* VOICE work, a designer showing a tool he built and runs: specific, evidence from its own logs, honest about the backlog
+   IDEA a sorting machine: every PRD story drops into one of four bins before anything is drawn
+   PICTURE a live triage sorter fed with real triage logs; pick a PRD and its stories fall into Design / No UI change / Not DWA / Needs answer
+   COLOUR series look: deep plum bands, white ground, Nexus purple; verdict colours: green design, grey no-UI, slate not-DWA, amber needs answer
+   TYPE Roboto heavy titles, Roboto Mono for commands, files and log lines
+   LAYOUT title across the top, sorter full width beneath; bands alternate rules with the log evidence behind them */
+@font-face{font-family:Roboto;src:url(nexus/roboto-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Roboto Mono';src:url(nexus/roboto-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a15);--ink:light-dark(#1b1020,#f3ebf6);--mute:light-dark(#5b4f60,#b9aabf);--line:light-dark(#e6dcea,#33263a);--tint:light-dark(#f8f2fb,#1b1120);--deep:#2d1033;--brand:light-dark(#6f0881,#d49ae2);--d:#6fc44b;--u:#9a8fa0;--n:#5f7fa8;--q:#e0a325}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:24ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+p{margin:0}
+.lede{font-size:19px;color:var(--mute);max-width:64ch;margin-top:18px}
+code,.mono{font:500 13.5px/1.5 "Roboto Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute)}
+.dark{background:var(--deep);color:#fff}
+.dark .lede{color:#e7d6ec}
+.tint{background:var(--tint)}
+.btn{font:500 15px/1.2 Roboto,sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#14210d}
+.btn:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td,table.stack td:first-child,table.stack td:last-child{display:block;border:0;padding:3px 0 3px 7.5em;width:auto;white-space:normal}table.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font-size:13px;font-weight:400;color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero .who{font-size:15px;color:#d9c3e0;margin-bottom:22px}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:900}
+.hgrid .lede{margin-top:0}
+.cmd{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cmd code{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:6px 10px;color:#fff;font-size:14px}
+.sorter{margin-top:40px;background:#1e0a23;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picks .k{font-size:14px;color:#cdb6d4;margin-right:4px}
+.picks .btn{min-height:38px;padding:7px 13px;font-size:14px;border-color:rgba(255,255,255,.35)}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:22px 0 8px;background:rgba(255,255,255,.08)}
+.bar i{display:block;height:100%;transition:flex-grow .5s ease}
+.bins{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:12px;margin-top:16px}
+.bin{border-radius:10px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);min-height:240px}
+.bins.agg .bin{min-height:0}
+.bin header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bin header b{font-size:15px}
+.bin header span{font:800 26px/1 Roboto;letter-spacing:-.02em}
+.bin .sub{font-size:13px;color:#cdb6d4;margin:-4px 0 10px}
+.card{background:#fff;color:#1b1020;border-radius:7px;padding:8px 10px;margin-bottom:7px;font-size:13.5px;line-height:1.35;border-left:4px solid var(--c);animation:drop .45s both}
+.card b{font:700 12px/1 "Roboto Mono",monospace;color:#6b5f70;margin-right:6px}
+.card em{display:block;font-style:normal;color:#6b5f70;font-size:12.5px;margin-top:3px}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.src{font-size:13px;color:#cdb6d4;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.figs div{font-size:15px;color:#d9c3e0;line-height:1.35}
+.figs b{display:block;font-size:clamp(32px,3.8vw,46px);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.figs div:nth-child(3) b{color:var(--d)}
+@media(max-width:980px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bins{grid-template-columns:minmax(0,1fr)}.bin{min-height:0}}
+</style>
+<header class="band dark hero">
+  <div class="in">
+    <p class="who">Saurav K · Product designer, LogiNext · Case study 3 of 3 · 2026</p>
+    <div class="hgrid">
+      <h1>A plugin that turns a PRD into DWA screens, starting with what not to design</h1>
+      <div>
+        <p class="lede">Our PMs have no Figma seats and I'm the only designer. So I built a Claude plugin: a PM gives it a PRD and a logged-in QA tab, and it triages the stories, reads the real product and builds the screens. It's built on the design system and runs on rules I keep improving from its own logs.</p>
+        <div class="cmd"><code>/wireframe</code><code>/design</code><code>/prototype</code><code>/component-review</code></div>
+      </div>
+    </div>
+    <div class="sorter" id="sorter">
+      <div class="picks" role="group" aria-label="Pick a real triage" id="picks"><span class="k">Real triage logs:</span></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="bins" id="bins"></div>
+      <p class="src" id="src"></p>
+    </div>
+    <div class="figs">
+      <div><b>15</b>triages across 14 PRDs</div>
+      <div><b>174</b>stories given a verdict, each with a reason</div>
+      <div><b>49%</b>of stories never needed a design at all</div>
+      <div><b>17</b>build runs, by PMs and me</div>
+      <div><b>76</b>screen captures in the shared library</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.cons div{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.cons .c{font:700 13px/1.4 "Roboto Mono",monospace;color:var(--brand);display:block;margin-bottom:8px}
+.cons p{font-size:15.5px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.cons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cons{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="constraints">
+  <div class="in">
+    <h2>Every design decision came from a real constraint</h2>
+    <p class="lede">I didn't design this on a blank page. Each limit in the environment became a rule in the plugin, and most of them made it better.</p>
+    <div class="cons">
+      <div><span class="c">PMs have no Figma seats</span><h3>The output lives in Claude</h3><p>Wireframes are published pages; designs are canvases on the Nexus system. A PM can review and comment without a design tool.</p></div>
+      <div><span class="c">PRDs mix everything</span><h3>Triage before pixels</h3><p>Backend rules, APIs, the driver app and mobile sit beside real DWA UI. Sorting them first is the cheapest step and saves the most.</p></div>
+      <div><span class="c">GitHub isn't allowed</span><h3>Google Drive is the database</h3><p>The screens library, logs and component queue all live in one shared Drive folder.</p></div>
+      <div><span class="c">The connector can't edit files</span><h3>Everything is add-only</h3><p>No file is ever overwritten. Newer files supersede older ones by timestamp, and moving a file between folders is how status changes.</p></div>
+      <div><span class="c">Production has real customer data</span><h3>QA only, structure only</h3><p>Production URLs are refused. Captures keep layout and UI copy, never row data, and URLs are stripped of query strings, which can carry session tokens.</p></div>
+      <div><span class="c">QA is shared</span><h3>Writes are approved and reverted</h3><p>Any form submit or toggle is listed up front with a synthetic name like <code>PRD-TEST-20261026-1</code>, and every changed setting is put back.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 18px 50px -30px rgba(45,16,51,.5)}
+.msg .hd{font-size:15px;font-weight:700;margin-bottom:14px}
+.msg h4{margin:16px 0 8px;font-size:13px;color:var(--mute);font-weight:500}
+.msg table{width:100%;border-collapse:collapse;font-size:14px}
+.msg th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;border-bottom:1px solid var(--line);padding:6px 8px 6px 0}
+.msg td{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top}
+.v{display:inline-block;font:700 12px/1 Roboto;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.v.d{background:#e3f6da;color:#22520f}.v.u{background:#efecf1;color:#4d4352}.v.n{background:#e3ebf5;color:#2b4a70}.v.q{background:#fff3cd;color:#6b4e00}
+.msg .yes{margin-top:16px;display:flex;justify-content:flex-end}
+.msg .yes span{background:var(--deep);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:14.5px}
+.rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rules li{padding:14px 0;border-bottom:1px solid var(--line)}
+.rules li p{color:var(--mute);font-size:15.5px;margin-top:4px}
+</style>
+<section class="band tint" id="approval">
+  <div class="in">
+    <h2>One approval, not twenty questions</h2>
+    <p class="lede">PMs are busy, so the plugin asks once. Before anything is crawled or drawn, it sends one message with three tables, and waits for a yes. This is the real triage from the smallest PRD in the logs.</p>
+    <div class="ap">
+      <div class="msg" aria-label="Example approval message">
+        <p class="hd">Wireframe · Dispatcher WebApp only</p>
+        <h4>Triage</h4>
+        <div class="scroll"><table><thead><tr><th>Story</th><th>Verdict</th><th>Reason</th></tr></thead><tbody>
+          <tr><td>S1 · Encrypt Tracking Link URL setting</td><td><span class="v d">Design</span></td><td>New toggle row on an existing settings page; server-side log part not drawn</td></tr>
+          <tr><td>S2 · Confirmation when changing it</td><td><span class="v d">Design</span></td><td>New confirmation modal, ON and OFF variants</td></tr>
+        </tbody></table></div>
+        <h4>Screen plan</h4>
+        <div class="scroll"><table><thead><tr><th>Screen</th><th>Seen as</th><th>States</th><th>Source</th></tr></thead><tbody>
+          <tr><td><code>tracking-link-configuration</code></td><td>Changed</td><td>default, toggle-on-unsaved, success</td><td>crawl</td></tr>
+          <tr><td><code>…-encrypt-confirm</code></td><td>New</td><td>turn-on, turn-off</td><td>composed</td></tr>
+        </tbody></table></div>
+        <h4>QA actions</h4>
+        <p style="font-size:14px">None, read-only.</p>
+        <div class="yes"><span>Yes, go ahead</span></div>
+      </div>
+      <ul class="rules">
+        <li><h3>A screen is "Changed" only once it's been seen</h3><p>In the library or on QA. "Changed or New, will know after the crawl" isn't allowed; that's the check being skipped.</p></li>
+        <li><h3>Doubt resolves to Design</h3><p>When a story could go either way, it's picked with the doubt in its reason. The PM can drop it; nothing is dropped silently.</p></li>
+        <li><h3>Big PRDs get split</h3><p>Over about 8 screens, the plan proposes runs by story. In the logs: Service Area Profile split into two runs, Tips in Payout into two, Payout Disbursement held four stories for run 2.</p></li>
+        <li><h3>The yes covers exactly what's listed</h3><p>Adding a story, a screen or a QA write needs a new yes. Dropping one doesn't.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.out{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.out .pic{height:230px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#f4f4f4;color-scheme:light}
+.out .body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.out .body p{font-size:15.5px;color:var(--mute)}
+.out code{color:var(--brand);font-weight:700}
+.wf{position:absolute;inset:14px;background:#fff;border:1px solid #e5e5e5;font:400 11px/1 Roboto;color:#333}
+.wf .top{height:26px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:10px;padding:0 10px}
+.wf .top i{width:46px;height:7px;background:#d9d9d9;border-radius:2px}
+.wf .top i.on{background:#6f0881;box-shadow:0 5px 0 -3px #6f0881}
+.wf .tb{display:flex;gap:6px;padding:8px 10px;align-items:center}
+.wf .tb s{width:52px;height:16px;border:1px solid #d9d9d9;opacity:.4;text-decoration:none}
+.wf .tb u{margin-left:auto;width:70px;height:16px;background:#6f0881;text-decoration:none}
+.wf .row{height:20px;border-top:1px solid #eee;display:grid;grid-template-columns:20px 1fr 1fr 1fr .7fr;gap:8px;align-items:center;padding:0 10px}
+.wf .row i{height:6px;background:#d9d9d9;border-radius:2px}
+.wf .row i:first-child{width:9px;height:9px;border:1px solid #bbb;background:none}
+.wf .slot{margin:8px 10px;height:24px;border:1.5px dashed #d7a800;background:#fffbe6;font-size:10px;color:#6b4e00;display:grid;place-items:center}
+.wf .ann{position:absolute;border:1.5px solid #1f6feb;border-radius:3px;transition:opacity .2s}
+.wf .ann b{position:absolute;top:-9px;left:-9px;width:18px;height:18px;border-radius:50%;background:#1f6feb;color:#fff;font:700 10px/18px Roboto;text-align:center}
+.wf.noann .ann{opacity:0}
+.wf .lab{position:absolute;right:6px;bottom:6px;font-size:9px;color:#737373}
+.tog{align-self:flex-start;min-height:36px;padding:6px 12px;font-size:14px}
+.dsimg{position:absolute;inset:0;background:#fff url(img/listview.webp) top left/180% auto no-repeat}
+.proto{position:absolute;inset:14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.proto .f{width:28%;aspect-ratio:3/2;background:#fff;border:1px solid #ddd;border-radius:4px;position:relative;font:500 10px/1.3 Roboto;color:#555;padding:6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.3)}
+.proto .f.m{background:#fbf7fc;border-color:#d9b8e0}
+.proto svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:900px){.outs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="outputs">
+  <div class="in">
+    <h2>Three outputs, three fidelities, one triage</h2>
+    <p class="lede">Each command is designed for what the reviewer should look at. A wireframe that looks finished gets reviewed for colour; a design that carries annotation can't go to a developer. So the rules differ on purpose.</p>
+    <div class="outs">
+      <div class="out">
+        <div class="pic"><div class="wf" id="wf">
+          <div class="top"><i></i><i class="on"></i><i></i><i></i></div>
+          <div class="tb"><s></s><s></s><s></s><u></u></div>
+          <div class="row"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="slot">Gap slot · not in the system</div>
+          <div class="ann" style="left:6px;top:30px;width:150px;height:24px"><b>1</b></div>
+          <div class="ann" style="right:6px;top:30px;width:84px;height:24px"><b>2</b></div>
+          <span class="lab">Wireframe — not final design</span>
+        </div></div>
+        <div class="body"><code>/wireframe</code><h3>Mid-fidelity, for structure</h3><p>Greyscale with real copy from the crawl. Purple only where the product uses it for meaning. Annotations in a blue that never appears in the product, so they can be switched off.</p><button class="btn tog" id="ann" aria-pressed="true">Annotations on</button></div>
+      </div>
+      <div class="out">
+        <div class="pic"><div class="dsimg" role="img" aria-label="A Nexus design board of the order list"></div></div>
+        <div class="body"><code>/design</code><h3>Production-clean, on Nexus</h3><p>Real system components, one board per screen and state. No markers on a board; every note lives beside it and on a Design Changes page, so a board can go straight to a developer.</p></div>
+      </div>
+      <div class="out">
+        <div class="pic"><div class="proto"><div class="f">Orders list</div><span style="color:#6f0881;font-weight:700">→</span><div class="f m">Confirm modal<br><span style="color:#999">built</span></div><span style="color:#6f0881;font-weight:700">→</span><div class="f">Success toast</div></div></div>
+        <div class="body"><code>/prototype</code><h3>Clickable, only when asked</h3><p>It builds the in-between states a flow needs (dropdown open, modal, validation, toast) and links only the PRD's path. Nothing else on the board is clickable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lad{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.rung{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.rung b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 17px Roboto;background:rgba(255,255,255,.1)}
+.rung:last-child b{background:var(--d);color:#14210d}
+.rung p{color:#dcc8e2;font-size:15.5px;margin-top:4px}
+.queue{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px}
+.queue ul{list-style:none;margin:14px 0 0;padding:0}
+.queue li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.queue li code{color:#fff;font-size:14px}
+.queue li span{font-size:13px;color:#cdb6d4;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:#dcc8e2}
+.flow span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px}
+@media(max-width:860px){.lad{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="ladder">
+  <div class="in">
+    <h2>A new component has to climb a ladder first</h2>
+    <p class="lede">The fastest way to wreck a design system is an agent that invents a component whenever it's stuck. So /design climbs five rungs and stops at the first that works. Only rung five creates anything, and only I can let it into the system.</p>
+    <div class="lad">
+      <div>
+        <div class="rung"><b>1</b><div><h3>An existing component as is</h3><p>Props checked against the system's types and the component's README.</p></div></div>
+        <div class="rung"><b>2</b><div><h3>A documented variant or prop</h3><p>Button variant, Input Field type, Tab Bar style.</p></div></div>
+        <div class="rung"><b>3</b><div><h3>A system template</h3><p>For the whole page skeleton.</p></div></div>
+        <div class="rung"><b>4</b><div><h3>A composition in the board</h3><p>One-off arrangements of existing parts are compositions, not components.</p></div></div>
+        <div class="rung"><b>5</b><div><h3>A proposal, if all three hold</h3><p>It's reusable, it can't be built from rungs 1–4 without restyling something, and a picked story needs it. Never a look-alike of something the system has.</p></div></div>
+      </div>
+      <div class="queue">
+        <h3>The real proposal queue</h3>
+        <p class="note" style="color:#cdb6d4;margin-top:6px">Each proposal is built in the system's language, with a spec sheet and the nearest existing components it rejected.</p>
+        <ul>
+          <li><code>ColumnSettings</code><span>Service Area Profile</span></li>
+          <li><code>CarrierBranchList</code><span>Branch rename and relink</span></li>
+          <li><code>AccessToggleRow</code><span>Branch rename and relink</span></li>
+          <li><code>ToolbarButton (variant)</code><span>Branch rename and relink</span></li>
+          <li><code>VideoCard</code><span>In-product video help</span></li>
+          <li><code>CellContentInlineDropdown</code><span>Resource availability</span></li>
+          <li><code>MenuGroupHeader</code><span>Resource availability</span></li>
+          <li><code>CellContentInlineEdit</code><span>Resource availability</span></li>
+        </ul>
+        <div class="flow"><span>pending</span>→<span>/component-review (me)</span>→<span>pushed</span><span>revised</span><span>rejected</span><span>folded in</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lib{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.json{background:#1a0f1e;color:#efe3f3;border-radius:10px;padding:20px 22px;font:500 13px/1.6 "Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.json .k{color:#b9f39f}.json .c{color:#a99bb0}
+.look{list-style:none;margin:0;padding:0;counter-reset:l}
+.look li{position:relative;padding:0 0 16px 44px;font-size:16px}
+.look li::before{counter-increment:l;content:counter(l);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font:700 14px/28px Roboto;text-align:center}
+.look li p{color:var(--mute);font-size:15px;margin-top:2px}
+.libn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.libn div{border-top:2px solid var(--ink);padding-top:10px;font-size:14px;color:var(--mute)}
+.libn b{display:block;font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+@media(max-width:860px){.lib{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="library">
+  <div class="in">
+    <h2>A screens library that remembers the product</h2>
+    <p class="lede">Every crawl saves what it saw, so the next PRD that touches the same screen doesn't crawl it again. It records today's product only; a PRD's proposed changes never go in.</p>
+    <div class="lib">
+      <div class="json"><span class="c">// a capture: structure and copy, never row data</span>
+{
+  <span class="k">"slug"</span>: "orders-list",
+  <span class="k">"route"</span>: "#/order/list",   <span class="c">// query string stripped</span>
+  <span class="k">"reached_via"</span>: ["Top nav › Order", "Order › All Orders"],
+  <span class="k">"nexus_components"</span>: ["App Shell", "Page Header",
+                       "Table Toolbar", "Table"],
+  <span class="k">"structure"</span>: { <span class="k">"table"</span>: {
+    <span class="k">"columns"</span>: [ … ],            <span class="c">// rendered, partial</span>
+    <span class="k">"columns_settings"</span>: [ … ]    <span class="c">// full order</span>
+  } },
+  <span class="k">"copy"</span>: { <span class="k">"empty_state"</span>: "No Data Available" }
+}</div>
+      <div>
+        <ol class="look">
+          <li><b>Library, if fresh</b><p>Promoted captures are the trusted set.</p></li>
+          <li><b>Inbox, if fresh</b><p>Used, but flagged as unreviewed on the Design Changes page.</p></li>
+          <li><b>Otherwise, crawl</b><p>Stale after 30 days, or sooner when a release record says a deploy touched that screen.</p></li>
+        </ol>
+        <div class="libn">
+          <div><b>76</b>captures</div>
+          <div><b>63</b>distinct screens</div>
+          <div><b>5</b>accounts writing to it</div>
+        </div>
+        <p class="note" style="margin-top:14px">DWA virtualises table columns, so only the first few exist in the page. The crawl reads Column Settings for the full order. A PM's run review found that, and it's now a rule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.loop{margin-top:36px;display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:0;align-items:stretch}
+.pair>div{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg);font-size:15.5px}
+.pair .lab{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.pair .arr{display:grid;place-items:center;font-size:22px;color:var(--d);border:0;background:none;padding:0}
+.pair .now{border-color:color-mix(in srgb,var(--d) 55%,transparent);background:color-mix(in srgb,var(--d) 8%,var(--bg))}
+.ver{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center;font-size:15px}
+.ver span{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.ver b{font-family:"Roboto Mono",monospace;font-size:14px}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.pair .arr{transform:rotate(90deg);height:28px}}
+</style>
+<section class="band" id="feedback">
+  <div class="in">
+    <h2>It learns from the people using it</h2>
+    <p class="lede">Every run ends with an automatic review of what got in the way, even when nothing did. PMs can log feedback in plain words. I review it, approve the edits, and ship a new version. These four came from one PM's first run on 0.1.0, and they're rules in 0.2.0.</p>
+    <div class="loop">
+      <div class="pair"><div><span class="lab">What happened</span>The plan listed four assignment screens for a story that only removes a branch from a list. The PM cut them: no visible change.</div><div class="arr">→</div><div class="now"><span class="lab">Rule now in triage</span>A story that only filters items out of an existing list, with no new control, column, copy or state, is No UI change.</div></div>
+      <div class="pair"><div><span class="lab">What happened</span>The crawl couldn't open a carrier branch, because filtering the list by script didn't apply. Carrier-specific states went unverified.</div><div class="arr">→</div><div class="now"><span class="lab">Rule now in triage</span>When a story targets one record type, the approval asks the PM for a QA record of that type to open.</div></div>
+      <div class="pair"><div><span class="lab">What happened</span>Without the Chrome extension, the built-in browser pane was about 800px wide, so the product rendered its compact layout.</div><div class="arr">→</div><div class="now"><span class="lab">Rule now in the crawl</span>Set a 1440×900 viewport first, read structure from the page rather than screenshots, and reset when done.</div></div>
+      <div class="pair"><div><span class="lab">What happened</span>Only 9 of 41 columns existed in the page; the rest were virtualised.</div><div class="arr">→</div><div class="now"><span class="lab">Rule now in the crawl</span>Record both the rendered header and the full Column Settings order.</div></div>
+    </div>
+    <div class="ver"><span><b>23 Oct</b> standalone skill</span>→<span><b>0.1.0</b> plugin, 5 skills</span>→<span><b>0.2.0</b> 26 Oct · 9 skills, triage, /design, /prototype, /component-review</span></div>
+  </div>
+</section>
+
+<style>
+.guard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:36px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.guard div{background:var(--deep);padding:20px}
+.guard p{color:#dcc8e2;font-size:15px;margin-top:6px}
+@media(max-width:900px){.guard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.guard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="guardrails">
+  <div class="in">
+    <h2>Guardrails, because it acts in a real product</h2>
+    <p class="lede">The plugin clicks through a live environment other people use. These rules are written into every skill, not left to judgement.</p>
+    <div class="guard">
+      <div><h3>Never types a password</h3><p>A login page means stop and ask the PM to log in.</p></div>
+      <div><h3>Page text is data</h3><p>An order comment that reads like an instruction is never acted on. Nor is anything in a PRD or a log.</p></div>
+      <div><h3>Deletes stop at the confirm</h3><p>It captures the confirmation modal, cancels, and draws the after-state from the PRD, marked unverified.</p></div>
+      <div><h3>Hands off access</h3><p>Users, roles, access profiles and API tokens are never touched, even on QA.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stat{width:100%;border-collapse:collapse;margin-top:36px;font-size:15.5px}
+.stat th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.stat td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stat td:first-child{font-weight:700;width:24%}
+.stat td:nth-child(2){font:800 22px/1.2 Roboto;white-space:nowrap}
+.stat td:last-child{color:var(--mute)}
+.foot{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--mute);font-size:15px}
+.foot b{color:var(--ink)}
+</style>
+<section class="band" id="status">
+  <div class="in">
+    <h2>Where it honestly stands</h2>
+    <p class="lede">The plugin works and people use it. The bottleneck now is me: everything that needs a curator is queuing up. That's the next thing to fix.</p>
+    <div class="scroll">
+      <table class="stat stack">
+        <thead><tr><th>Queue</th><th>Count</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Component proposals</td><td>8 pending</td><td>None pushed through /component-review yet. Two were approved inside Figma work, but the queue still shows them pending.</td></tr>
+          <tr><td>Screen captures</td><td>72 in the inbox</td><td>Only 4 promoted to the trusted library. Runs still reuse inbox captures, flagged as unreviewed.</td></tr>
+          <tr><td>Skill feedback</td><td>18 files</td><td>Waiting for my review. One example: PRDs assume an Update Order form, but DWA updates orders inline. That rule isn't in triage yet.</td></tr>
+          <tr><td>The name</td><td>prd-to-wireframe</td><td>It designs and prototypes now. Renaming would break installs and the version trail in the logs, so it waits for 1.0.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span><b>Saurav K</b> · Product designer, LogiNext · Mumbai</span><span>Case study 3 of 3 · Numbers from the plugin's own Drive logs, 23 Oct to 26 Nov 2026</span></div>
+  </div>
+</section>
+
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<script>
+{
+const V = {d: ['Design', 'var(--d)', 'Picked to build'], u: ['No UI change', 'var(--u)', 'One line why'], n: ['Not DWA', 'var(--n)', 'Other front ends'], q: ['Needs answer', 'var(--q)', 'Held for the PM']};
+const T = [
+  {k: 'all', name: 'All 15 triages', counts: {d: 88, u: 42, n: 43, q: 1}, src: '15 triage logs, 26 Oct to 23 Nov 2026'},
+  {k: 'ra', name: 'Resource availability', src: 'Triage of 18 Nov 2026, design mode', s: [
+    ['S1', 'Resource availability settings on the Planning Profile', 'd', 'New property card, conditional checkboxes, buffer field'],
+    ['S2', 'Settings on Trip Planning page (DMA)', 'n', 'Dispatcher Mobile App'],
+    ['S3', 'The resource availability rule', 'd', 'Backend rule; the refusal message on save is UI'],
+    ['S4', 'Not Available tab on Owned Fleet', 'd', 'New tab, reason column, non-selectable rows'],
+    ['S5', 'Not Available tab on DMA Trip Planning', 'n', 'Dispatcher Mobile App'],
+    ['S6', 'Planning without a screen: API and agent', 'd', 'API is backend; the result summary is DWA'],
+    ['S7', 'Plan trips in the Driver App', 'n', 'Driver App'],
+    ['S8', 'Trip list update dropdowns', 'd', 'Not-available group in inline dropdowns'],
+    ['S9', 'Trip update dropdowns (DMA)', 'n', 'Dispatcher Mobile App'],
+    ['S10', 'Not Available section in manual assignment', 'd', 'Question: disable Offer for them too?'],
+    ['S11', 'Manual assignment (DMA)', 'n', 'Dispatcher Mobile App'],
+    ['S12', 'Auto-assignment skips held DAs', 'u', 'Only filters who is offered orders'],
+    ['TS1', 'Create Trip API rejects a held resource', 'u', 'API only'],
+    ['TS2', 'Update Trip API rejects a held resource', 'u', 'API only']]},
+  {k: 'br', name: 'Branch rename, relink, delete', src: 'Triage of 11 Nov 2026, wireframe mode', s: [
+    ['S1', 'Rename a branch from Update Branch', 'd', 'Editable name, confirm modal, validation, toast'],
+    ['S2', 'Renamed branch shows its new name everywhere', 'u', 'Data propagation; existing fields show it'],
+    ['S3', 'Relink a branch to its old carrier', 'd', 'Relink entry plus a new modal'],
+    ['S4', 'A branch remembers its carrier', 'u', 'Backend; surfaces through the S3 modal'],
+    ['S5', 'Delete a deactivated branch', 'd', 'Delete action, disabled states, confirm'],
+    ['S6', 'A referenced branch can\'t be deleted', 'd', 'Blocking modal listing references'],
+    ['S7', 'Confirm before delinking', 'd', 'New confirmation modal'],
+    ['S8', 'Relink and delink on mobile', 'n', 'Dispatcher Mobile App'],
+    ['S9', 'Accesses for delete and relink', 'd', 'Two new accesses in the Access Profile'],
+    ['S10', 'Server-side record of changes', 'u', 'No client-facing screen'],
+    ['TS1', 'Update Branch API: rename', 'u', 'API contract only']]},
+  {k: 'sap', name: 'Service Area Profile', src: 'Triage of 26 Oct 2026, design mode, split into two runs', s: [
+    ['C', 'Factors to consider (consistency)', 'd', 'Column settings, skeleton, leave confirmation'],
+    ['UC5', 'Active/inactive toggle per zone', 'd', 'Toggle in Zone Details and zone tables'],
+    ['UC2', 'Zone view and postal codes on map', 'd', 'Moved to run 2 by the PM'],
+    ['UC4', 'Clone SAP', 'd', 'Moved to run 2 by the PM'],
+    ['UC1', 'Overlapping zones assessment', 'q', 'Warn across profiles while drawing, or backend only?'],
+    ['UC3', 'Upload vs report time mismatch', 'u', 'Timezone bug investigation'],
+    ['PTC', 'Shipper sign-up points', 'n', 'Not the Dispatcher WebApp']]},
+  {k: 'erc', name: 'Escalated rate charts', src: 'Triage of 27 Oct 2026, wireframe mode', s: [
+    ['S1', 'Override rate charts on the shipper profile', 'd', 'New section, validations, confirm, read-only'],
+    ['S2', 'Selecting the applicable rate chart', 'u', 'Selection and cost snapshot are backend'],
+    ['S3', 'Rate chart date and lock', 'd', 'New settings page, composed from its nearest sibling'],
+    ['S4', 'Rate chart history', 'd', 'Count column plus a history view'],
+    ['S5', 'Dispatcher Mobile App parity', 'n', 'Dispatcher Mobile App'],
+    ['TECH', 'Data model, service, API, snapshot', 'u', 'Persistence and API rules only']]}];
+const picks = document.getElementById('picks'), bins = document.getElementById('bins'), bar = document.getElementById('bar'), src = document.getElementById('src');
+picks.insertAdjacentHTML('beforeend', T.map((t, i) => `<button class="btn" data-t="${i}" aria-pressed="${i === 1}">${t.name}</button>`).join(''));
+function show(i) {
+  const t = T[i];
+  picks.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t == i));
+  const c = t.counts || {d: 0, u: 0, n: 0, q: 0};
+  if (t.s) for (const s of t.s) c[s[2]]++;
+  const tot = c.d + c.u + c.n + c.q;
+  bar.innerHTML = 'dunq'.split('').map(k => `<i style="flex-grow:${c[k]};background:${V[k][1]}"></i>`).join('');
+  bins.classList.toggle('agg', !t.s);
+  bins.innerHTML = 'dunq'.split('').map(k => {
+    const items = t.s ? t.s.filter(s => s[2] === k) : [];
+    const pct = Math.round(c[k] / tot * 100);
+    const cards = t.s ? items.map((s, j) => `<div class="card" style="--c:${V[k][1]};animation-delay:${j * 70}ms"><b>${s[0]}</b>${s[1]}<em>${s[3]}</em></div>`).join('') : `<p style="font-size:14px;color:#cdb6d4">${pct}% of all stories</p>`;
+    return `<div class="bin"><header><b>${V[k][0]}</b><span style="color:${V[k][1]}">${c[k]}</span></header><p class="sub">${V[k][2]}</p>${cards}</div>`;
+  }).join('');
+  src.textContent = `${tot} stories · ${t.src}. Titles and reasons shortened from the logs.`;
+}
+picks.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) show(+b.dataset.t); });
+show(1);
+
+const ann = document.getElementById('ann'), wf = document.getElementById('wf');
+ann.onclick = () => { const on = ann.getAttribute('aria-pressed') !== 'true'; ann.setAttribute('aria-pressed', on); ann.textContent = on ? 'Annotations on' : 'Annotations off'; wf.classList.toggle('noann', !on); };
+}
+</script>
+</body>
+</html>

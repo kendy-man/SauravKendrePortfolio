@@ -11,3 +11,7 @@ coverage/
 scratch_*.html
 scratch_*.txt
 gdoc_content.txt
+
+# Astro
+.astro/
+.vercel/

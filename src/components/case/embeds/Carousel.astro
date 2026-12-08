@@ -1,0 +1,70 @@
+---
+// A horizontal, snap-scrolling gallery with Previous/Next buttons and arrow keys.
+// Screens are shown at a fixed aspect, anchored to the top, as on the supplied Nexus page.
+import Img from '../../Img.astro';
+import { inline } from '../../../lib/rich';
+import '../../../styles/case-embeds.css';
+
+interface Item { src: string; alt: string; caption?: string }
+interface Props { items: Item[]; note?: string; label?: string; ratio?: string }
+const { items, note, label = 'Gallery', ratio = '1464 / 900' } = Astro.props;
+---
+<div class="crs" data-carousel>
+  <div class="crs-nav">
+    {note && <p class="crs-note" set:html={inline(note)} />}
+    <span class="crs-count" aria-hidden="true"><b data-pos>1</b> / {items.length}</span>
+    <button type="button" class="btn btn--quiet crs-btn" data-step="-1" aria-label="Previous">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+    <button type="button" class="btn btn--quiet crs-btn" data-step="1" aria-label="Next">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+  <div class="crs-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label={label} style={`--ratio:${ratio}`}>
+    {items.map((it, i) => (
+      <figure class="crs-item" aria-label={`${i + 1} of ${items.length}`}>
+        <div class="crs-shot"><Img src={it.src} alt={it.alt} sizes="(min-width: 1240px) 760px, 86vw" widths={[480, 800, 1200, 1600]} /></div>
+        {it.caption && <figcaption class="shotcap" set:html={inline(it.caption)} />}
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((box) => {
+    const track = box.querySelector<HTMLElement>('.crs-track')!;
+    const pos = box.querySelector<HTMLElement>('[data-pos]');
+    const figs = [...track.querySelectorAll<HTMLElement>('.crs-item')];
+    const prev = box.querySelector<HTMLButtonElement>('[data-step="-1"]')!;
+    const next = box.querySelector<HTMLButtonElement>('[data-step="1"]')!;
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const current = () => {
+      const left = track.scrollLeft;
+      let best = 0;
+      figs.forEach((f, i) => { if (Math.abs(f.offsetLeft - track.offsetLeft - left) < Math.abs(figs[best].offsetLeft - track.offsetLeft - left)) best = i; });
+      return best;
+    };
+    const update = () => {
+      const i = current();
+      if (pos) pos.textContent = String(i + 1);
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = end;
+    };
+    const step = (d: number) => {
+      const w = figs[0].getBoundingClientRect().width + gap();
+      track.scrollBy({ left: d * w, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    });
+    let t = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

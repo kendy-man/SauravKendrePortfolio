@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus AI Workflow Case Study</title>
+<link rel="stylesheet" href="nexus/tokens.css">
+<link rel="stylesheet" href="nexus/bundle.css">
+<style>
+/* VOICE work, a designer showing how he directs AI: specific, honest about where it breaks
+   IDEA a relay: sources → AI extraction → my decisions → Nexus → AI builds → my review → back into the library
+   PICTURE the relay drawn as one route with stations coloured by who owns them (AI pink-indigo, me green), a token travelling it
+   COLOUR same series look as case study 1: deep plum bands, white ground, Nexus purple; AI stations in the system's own ai-indigo, human stations in pickup green
+   TYPE Roboto heavy for titles, Roboto Mono for prompts, files and tokens
+   LAYOUT title across the top, route full width beneath; bands alternate rules with the evidence that proves them */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a15);--ink:light-dark(#1b1020,#f3ebf6);--mute:light-dark(#5b4f60,#b9aabf);--line:light-dark(#e6dcea,#33263a);--tint:light-dark(#f8f2fb,#1b1120);--deep:#2d1033;--ai:#8f84e0;--aid:#6559aa;--me:#6fc44b;--brand:light-dark(#6f0881,#d49ae2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Roboto","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:24ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+p{margin:0}
+.lede{font-size:19px;color:var(--mute);max-width:64ch;margin-top:18px}
+code{font:500 13.5px/1.45 "Roboto Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute)}
+.dark{background:var(--deep);color:#fff}
+.dark .lede{color:#e7d6ec}
+.tint{background:var(--tint)}
+.who-ai,.who-me{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.who-ai{background:color-mix(in srgb,var(--ai) 22%,transparent);color:light-dark(#3f3591,#cfc9ff)}
+.who-me{background:color-mix(in srgb,var(--me) 25%,transparent);color:light-dark(#22520f,#c6f5b1)}
+.dark .who-ai{color:#d9d4ff}.dark .who-me{color:#d4f8c4}
+.btn{font:500 15px/1.2 "Roboto",sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;text-align:left}
+.btn[aria-pressed=true]{background:var(--me);border-color:var(--me);color:#14210d}
+.btn:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td,table.stack td:first-child,table.stack td:last-child{display:block;border:0;padding:3px 0 3px 7.5em;width:auto;white-space:normal}table.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font-size:13px;font-weight:400;color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero .who{font-size:15px;color:#d9c3e0;margin-bottom:22px}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:900}
+.hgrid .lede{margin-top:0}
+.route{position:relative;margin-top:40px;padding-top:26px}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.stn{position:relative;border-radius:12px;padding:18px 16px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);min-height:210px;display:flex;flex-direction:column;gap:8px}
+.stn.ai{border-color:color-mix(in srgb,var(--ai) 60%,transparent);background:color-mix(in srgb,var(--aid) 22%,transparent)}
+.stn.me{border-color:color-mix(in srgb,var(--me) 60%,transparent);background:color-mix(in srgb,var(--me) 10%,transparent)}
+.stn.nx{background:#fff;color:#1b1020;border-color:#fff}
+.stn b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.stn p{font-size:14.5px;color:#e3d3e8;line-height:1.45}
+.stn.nx p{color:#5b4f60}
+.stn .tag{align-self:flex-start}
+.stn.nx .who-ai,.stn.nx .who-me{color:#1b1020}
+.loop{margin-top:16px;display:flex;align-items:center;gap:12px;color:#d9c3e0;font-size:15px}
+.loop i{flex:1;height:0;border-top:2px dashed color-mix(in srgb,var(--me) 70%,transparent)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.figs div{font-size:15px;color:#d9c3e0;line-height:1.35}
+.figs b{display:block;font-size:clamp(32px,3.8vw,46px);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.figs div:first-child b{color:var(--me)}
+@media(max-width:980px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr)}.stn{min-height:0}}
+</style>
+<header class="band dark hero">
+  <div class="in">
+    <p class="who">Saurav K · Product designer, LogiNext · Case study 2 of 3 · 2026</p>
+    <div class="hgrid">
+      <h1>How I taught AI to build with Nexus, not around it</h1>
+      <p class="lede">AI is fast and confidently wrong in exactly the places a design system exists to prevent. So I set it up as a relay: AI reads, extracts and builds; I decide, review and approve; and every decision goes back into the system so the next run starts smarter.</p>
+    </div>
+    <div class="route" id="route">
+      <svg id="rsvg" aria-hidden="true"></svg>
+      <div class="st">
+        <div class="stn ai"><span class="who-ai tag">AI</span><b>Read the product</b><p>Figma file, production CSS, Storybook and the live QA app, read by machine, not by memory.</p></div>
+        <div class="stn ai"><span class="who-ai tag">AI</span><b>Extract, closed world</b><p>Only what's observably there. Every line cites a node. Gaps and conflicts are flagged, never filled.</p></div>
+        <div class="stn me"><span class="who-me tag">Me</span><b>Decide on record</b><p>The run stops for me. My answers become numbered decisions the agent has to obey.</p></div>
+        <div class="stn nx"><span class="who-ai tag">AI + me</span><b>Nexus</b><p>Tokens, 314 components, a README contract each, layouts and templates. Written for a reader with no memory.</p></div>
+        <div class="stn ai"><span class="who-ai tag">AI</span><b>Build from the library</b><p>Screens in Figma or on a canvas, from library components only. Missing pieces become slots.</p></div>
+        <div class="stn me"><span class="who-me tag">Me</span><b>Review and approve</b><p>I correct, approve proposals, and turn every repeated correction into a rule.</p></div>
+      </div>
+      <div class="loop"><span>Every correction and approved component goes back into Nexus</span><i></i><span class="who-me">loop</span></div>
+    </div>
+    <div class="figs">
+      <div><b>4</b>sources read by machine</div>
+      <div><b>1,450</b>elements harvested from 115 Storybook stories, 0 errors</div>
+      <div><b>51</b>conflicts flagged before anything was built</div>
+      <div><b>15</b>gaps the first pilot surfaced as slots, not inventions</div>
+      <div><b>314</b>components an agent can call by name</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.fail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.fail div{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.fail .x{font:700 14px/1 "Roboto Mono",monospace;color:#c0392b;margin-bottom:12px;display:block}
+.fail p{color:var(--mute);margin-top:8px;font-size:16px}
+.fail .fix{margin-top:14px;padding-left:12px;border-left:3px solid var(--me);color:var(--ink);font-size:15.5px}
+@media(max-width:860px){.fail{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="failure">
+  <div class="in">
+    <h2>First, I designed against how AI fails</h2>
+    <p class="lede">My early experiments weren't wasted. Each one showed me a specific way an agent goes wrong with a design system, and each fix is now a rule in the workflow.</p>
+    <div class="fail">
+      <div><span class="x">It autocompletes</span><h3>It invents what "should" exist</h3><p>It sees a primary button and adds a danger variant. It sees three spacing values and rounds them to a 4pt grid. The output looks plausible and quietly drifts from the product.</p><p class="fix">Fix: a closed world. If it can't cite a node, it doesn't ship.</p></div>
+      <div><span class="x">It searches badly</span><h3>Runtime lookups are noisy</h3><p>In my first PRD-to-Figma chain, the generator searched the library while building. Results came back fuzzy and from the wrong libraries, even with a filter set.</p><p class="fix">Fix: resolve components before the build, never during it.</p></div>
+      <div><span class="x">It hits a straw</span><h3>Tools cap what they return</h3><p>Pulling Storybook values through the browser tool truncated at about 1,500 characters. One Input Field alone blew past it: about 80 round trips just to move the data.</p><p class="fix">Fix: move data as files. One in-browser harvest, saved as JSON.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cw{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.prompt{background:#1a0f1e;color:#efe3f3;border-radius:10px;padding:22px 24px;font:500 14px/1.65 "Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt .k{color:#b9f39f}.prompt .c{color:#a99bb0}
+.phases{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.phases li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.phases li b{font:700 14px/1.6 "Roboto Mono",monospace;color:var(--brand)}
+.phases li.stop{background:color-mix(in srgb,var(--me) 14%,transparent);padding-inline:10px;margin-inline:-10px;border-radius:6px}
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.files div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.files code{font-weight:700;color:var(--brand)}
+.files p{font-size:14.5px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.cw{grid-template-columns:minmax(0,1fr)}.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band tint" id="closed">
+  <div class="in">
+    <h2>Rule 1: a closed world, where every line has a source</h2>
+    <p class="lede">I wrote the extraction prompt so the agent reverse-engineers the system instead of designing one. Irregularity becomes a flagged conflict, not a rounding error. Absent states are listed as absent, not filled in.</p>
+    <div class="cw">
+      <div class="prompt"><span class="c"># THE ONE HARD RULE — CLOSED WORLD</span>
+The design system contains <span class="k">only what is observably present</span> in this Figma file.
+
+- Do not invent a <span class="k">danger</span> variant because a primary exists.
+- Do not normalize away irregularity. If two buttons differ by 2px of padding, that is a <span class="k">conflict to flag</span>.
+- Every line must be traceable to a node. If you cannot cite a node, the line does not ship.
+
+<span class="c"># Work in phases. Stop after Phase 1 and report.</span></div>
+      <div>
+        <ul class="phases">
+          <li><b>Phase 0</b><span>Access and inventory. Every instance traced to its main component.</span></li>
+          <li class="stop"><b>Phase 1</b><span>Foundations and tokens, then a hard stop for my review. <span class="who-me">Me</span></span></li>
+          <li><b>Phase 2</b><span>Atomic classification: atoms, molecules, organisms, templates.</span></li>
+          <li><b>Phase 3</b><span>Conflict audit across 11 classes, blockers first.</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px">First run, on the invoicing file: 698 instances traced to 100 remote components, a 68-component spec, and 51 conflicts (8 blocker, 15 high, 19 medium, 9 low).</p>
+      </div>
+    </div>
+    <div class="files">
+      <div><code>design-system.json</code><p>Tokens, props, states and anatomy, each with evidence and a confidence level</p></div>
+      <div><code>design-system.md</code><p>The same catalogue for people, foundations first</p></div>
+      <div><code>conflicts.md</code><p>Every drift with an ID, a severity and a fix</p></div>
+      <div><code>agent-contract.md</code><p>The rules a fresh agent with no memory must follow</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.src{margin-top:36px;border-top:2px solid var(--ink)}
+.src .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.6fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.src h3{font-size:18px}
+.src .how{font-size:15.5px}
+.src .got{font-size:15.5px;color:var(--mute)}
+.src .lab{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+@media(max-width:820px){.src .r{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band" id="sources">
+  <div class="in">
+    <h2>Rule 2: AI reads the product, not my memory of it</h2>
+    <p class="lede">Each source needed a different technique, and each one caught something the others missed. I chose the technique; the agent did the reading.</p>
+    <div class="src">
+      <div class="r"><div><h3>Figma library</h3></div><div class="how"><span class="lab">How</span>Plugin API scripts that walk every variable collection with its alias chains, and resolve each instance to its main component, one by one, because there's no batch call.</div><div class="got"><span class="lab">What it caught</span>The primitive-to-semantic structure behind every colour, and 269 library components to build from.</div></div>
+      <div class="r"><div><h3>Production CSS</h3></div><div class="how"><span class="lab">How</span>Computed styles read from the shipped app, mapped to tokens, with weights translated (100 → Regular, 500–600 → Medium, 700–800 → Bold).</div><div class="got"><span class="lab">What it caught</span>The real values: #333 table text, the 3.54:1 warning, a shadow that production applies twice.</div></div>
+      <div class="r"><div><h3>Internal Storybook</h3></div><div class="how"><span class="lab">How</span>A DOM harvester run inside the VPN-protected Storybook through my browser, across 115 stories in one pass, saved as a 188 KB JSON file.</div><div class="got"><span class="lab">What it caught</span>It was a separate lineage: blue #5698D3, a 2px radius, no token layer, and Roboto never loaded. A source I could have trusted by mistake.</div></div>
+      <div class="r"><div><h3>Live QA product</h3></div><div class="how"><span class="lab">How</span>Three crawls through my logged-in browser: header panels and Control Tower, then forms, details, reports and payments, then a sweep driven by a coverage list.</div><div class="got"><span class="lab">What it caught</span>45 components that existed in the product and had never been drawn in Figma.</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.hd{display:grid;gap:12px}
+.hd div{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:18px 20px}
+.hd code{color:var(--me);font-weight:700}
+.hd p{font-size:15.5px;color:#dcc8e2;margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--me)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--deep);border:2px solid var(--me)}
+.tl .q{font-size:15px;color:#cdb6d4}
+.tl .q b{color:#fff}
+.tl .r{font-size:16px;color:#fff;margin-top:4px}
+</style>
+<section class="band dark" id="decide">
+  <div class="in">
+    <h2>Rule 3: the agent stops, and I decide on record</h2>
+    <p class="lede">The audit raised questions only a person could answer, like whether the blue was intentional. The agent asked; I answered once; the answer became a numbered decision it reads on every run. My corrections work the same way: said once, they become rules.</p>
+    <div class="dec">
+      <div class="hd">
+        <div><code>HD-01</code><p>Nexus tokens are authoritative for colour. The Ant blue is residue, so it's removed, not tokenised.</p></div>
+        <div><code>HD-02</code><p>Invoicing builds on antd 5 with radius 0. The record is the only authority for it.</p></div>
+        <div><code>HD-03</code><p>Every detachment was accidental. Re-attach instead of preserving the drift.</p></div>
+      </div>
+      <ol class="tl">
+        <li><div class="q"><b>The agent</b> inlined a raw 24px text node for a page title instead of a Text component</div><div class="r">My rule: build the component first, then use it. Never inline raw styles.</div></li>
+        <li><div class="q"><b>The agent</b> drew a row-level Actions column in the SAP pilot tables</div><div class="r">My rule: actions live in the Table Toolbar, disabled until a row is selected. No Actions column, anywhere. It's now in the Table's README.</div></li>
+        <li><div class="q"><b>The agent</b> suggested adding a Text Area variant to the shared Input Field</div><div class="r">My rule for pilots: no edits to library pages, no new variants. New things stay local until approved.</div></li>
+        <li><div class="q"><b>Production</b> turned out to have no bounded status pill</div><div class="r">I removed the Tag. The agent diffed the new system and reworked every affected screen to plain text and Badge.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.viewer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);margin-top:16px;align-items:start}
+.file{background:#1a0f1e;color:#efe3f3;border-radius:10px;padding:22px 24px;font:500 13.5px/1.65 "Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:330px}
+.file .h{color:#b9f39f}.file .c{color:#a99bb0}
+.why{font-size:16.5px}
+.why p+p{margin-top:12px;color:var(--mute)}
+@media(max-width:860px){.viewer{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="readable">
+  <div class="in">
+    <h2>Rule 4: write the system for a reader with no memory</h2>
+    <p class="lede">An agent can't look at a Figma file and infer intent. So Nexus ships as files it can read cold: tokens with usage notes, a contract per component, layout rules and template recipes. These are real excerpts.</p>
+    <div class="tabs" role="tablist" aria-label="What an agent reads">
+      <button class="btn" role="tab" data-f="tok" aria-pressed="true">tokens.json</button>
+      <button class="btn" role="tab" data-f="readme" aria-pressed="false">Table README</button>
+      <button class="btn" role="tab" data-f="lay" aria-pressed="false">Layouts.md</button>
+      <button class="btn" role="tab" data-f="con" aria-pressed="false">agent-contract.md</button>
+    </div>
+    <div class="viewer">
+      <div class="file" id="file" aria-live="polite"></div>
+      <div class="why" id="why"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.asks{display:flex;flex-direction:column;gap:10px}
+.asks .btn{border-radius:10px;width:100%}
+.out{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.out .top{padding:20px 22px;border-bottom:1px solid var(--line)}
+.verdict{display:inline-block;font:700 13px/1 "Roboto",sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.v-ok{background:#e3f6da;color:#22520f}.v-no{background:#fdecea;color:#a31d14}.v-slot{background:#fff3cd;color:#6b4e00}.v-rec{background:#ece9ff;color:#3f3591}
+.out h3{font-size:20px}
+.out .rule{margin-top:8px;color:var(--mute);font-size:16px}
+.out .rule code{color:var(--brand)}
+#sim-stage{position:relative;min-height:90px;background:#f5f5f5;color-scheme:light;overflow:hidden}
+.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.slot{margin:22px;height:120px;border:2px dashed #d7a800;background:#fffbe6;border-radius:4px;display:grid;place-items:center;font:500 14px/1.4 "Roboto",sans-serif;color:#6b4e00;text-align:center;padding:12px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="simulate">
+  <div class="in">
+    <h2>Try it: ask the agent for something</h2>
+    <p class="lede">These are requests I actually see. Pick one to see which rule decides the outcome. When a component exists, it's rendered live from the Nexus library. When it doesn't, you get what the agent leaves me: a slot and a question.</p>
+    <div class="sim">
+      <div class="asks" role="group" aria-label="Requests">
+        <button class="btn" data-a="0" aria-pressed="true">"A primary Save button"</button>
+        <button class="btn" data-a="1" aria-pressed="false">"A notes field on the order form"</button>
+        <button class="btn" data-a="2" aria-pressed="false">"Add an Actions column with Edit and Delete"</button>
+        <button class="btn" data-a="3" aria-pressed="false">"Show order status as a coloured pill in the table"</button>
+        <button class="btn" data-a="4" aria-pressed="false">"A phone number input with a country code"</button>
+        <button class="btn" data-a="5" aria-pressed="false">"Make the warning text darker, it fails contrast"</button>
+      </div>
+      <div class="out">
+        <div class="top"><span class="verdict" id="sv"></span><h3 id="sh"></h3><p class="rule" id="sr"></p></div>
+        <div id="sim-stage"><div class="slot">Loading the Nexus library…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.pc .img{aspect-ratio:16/9;background:#f5f5f5 top/100% auto no-repeat;border-bottom:1px solid var(--line)}
+.pc .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc .nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:8px}
+.pc .nums span{font-size:14px;color:var(--mute)}
+.pc .nums b{display:block;font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.pc p{font-size:15.5px;color:var(--mute)}
+.more{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.more div{border-top:2px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mute)}
+.more b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+@media(max-width:900px){.proof{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="proof">
+  <div class="in">
+    <h2>Proof: real PRDs, built on the system</h2>
+    <p class="lede">The workflow is only worth something if it holds up on real work. In each of these, the agent built from Nexus components, and I made the calls.</p>
+    <div class="proof">
+      <div class="pc"><div class="img" style="background-image:url(img/saptiers.webp)" role="img" aria-label="Service Area Profile tiers screen"></div><div class="body"><h3>Service Area Profile pilot</h3><p>The first PRD on Nexus, in Figma. Gaps went into a register instead of becoming invented components; afterwards the agent checked that the library pages were untouched.</p><div class="nums"><span><b>19</b>screens</span><span><b>15</b>gaps as slots</span><span><b>0</b>library edits</span></div></div></div>
+      <div class="pc"><div class="img" style="background-image:url(img/walletbalance.webp)" role="img" aria-label="Wallet balance screen"></div><div class="body"><h3>Shipper Payments</h3><p>Triaged before designing, checked against QA, built from real components. When I changed the system, the agent diffed it and reworked every affected screen.</p><div class="nums"><span><b>9</b>artboards</span><span><b>7</b>use cases triaged out</span><span><b>5</b>PRD gaps surfaced</span></div></div></div>
+      <div class="pc"><div class="img" style="background-image:url(img/listview.webp)" role="img" aria-label="Order list screen"></div><div class="body"><h3>Resource availability in trip planning</h3><p>Six stories built straight into Figma from the library. Two boards I corrected against production screenshots; the new pieces went to a proposal page and replaced their slots once I approved them.</p><div class="nums"><span><b>6</b>stories built</span><span><b>2</b>boards corrected</span><span><b>8</b>stories excluded with reasons</span></div></div></div>
+    </div>
+    <div class="more">
+      <div><b>What's New panel</b>A Nexus redesign and an exact production replica, side by side</div>
+      <div><b>Column search, 3-character minimum</b>Four states on the real Table and Tooltip components</div>
+      <div><b>In-product video help</b>A Video Card proposed, approved, then used</div>
+      <div><b>Marketing poster</b>Built from product UI components, not screenshots</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.split{width:100%;border-collapse:collapse;margin-top:36px;font-size:15.5px}
+.split th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.split td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.split td:first-child{font-weight:700;width:20%}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:40px}
+.lim div{padding-left:16px;border-left:3px solid #d7a800}
+.lim p{color:var(--mute);font-size:15.5px;margin-top:4px}
+@media(max-width:800px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="split">
+  <div class="in">
+    <h2>Who does what now</h2>
+    <p class="lede">The work didn't disappear; it moved. The agent does the reading, the tracing and the production. I spend my time on the decisions that used to get made by accident.</p>
+    <div class="scroll">
+      <table class="split stack">
+        <thead><tr><th>Step</th><th>The agent</th><th>Me</th></tr></thead>
+        <tbody>
+          <tr><td>Reading the product</td><td>Walks Figma, CSS, Storybook and QA; traces every instance</td><td>Picks the technique and the source of truth for each layer</td></tr>
+          <tr><td>Building the system</td><td>Writes tokens, components, READMEs and templates from the evidence</td><td>Answers the stop-and-ask questions; signs every decision record</td></tr>
+          <tr><td>Designing a PRD</td><td>Builds screens from library components; leaves slots for gaps</td><td>Decides what needs design, corrects screens, approves proposals</td></tr>
+          <tr><td>Keeping it current</td><td>Diffs a changed system and reworks affected screens</td><td>Turns repeated corrections into rules in the system</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:56px;font-size:24px">Where it still breaks</h3>
+    <div class="lim">
+      <div><h3>Variants from Storybook</h3><p>Each story renders one default state, so the harvest gave 115 states, not the full variant matrix. Variants still come from the Figma file.</p></div>
+      <div><h3>Icons from an icon font</h3><p>Storybook glyphs came out as empty boxes. Nexus uses the Remix set instead, and real artwork is passed in where production uses rasters.</p></div>
+      <div><h3>Maps and real-time behaviour</h3><p>Map overlays and live updates render as states from props. Wiring real interaction is still a developer's job.</p></div>
+      <div><h3>No component source</h3><p>The bundle has no editable source, so approved components are appended to it, with a backup kept in case it's ever regenerated.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:#d9c3e0;font-size:15px}
+.foot b{color:#fff}
+.close3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:36px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.close3 div{background:var(--deep);padding:24px}
+.close3 p{color:#dcc8e2;font-size:15.5px;margin-top:8px}
+@media(max-width:800px){.close3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="next">
+  <div class="in">
+    <h2>What I'd tell another designer doing this</h2>
+    <div class="close3">
+      <div><h3>Give it less freedom, not more context</h3><p>A closed world with a stop point beat every long prompt I wrote before it.</p></div>
+      <div><h3>Make your opinions files</h3><p>Decision records and README rules are what stop plausible-but-wrong output. Tokens alone don't.</p></div>
+      <div><h3>Every correction is a rule waiting to be written</h3><p>If I said it twice, it belongs in the system, not in my next prompt.</p></div>
+    </div>
+    <div class="foot"><span><b>Saurav K</b> · Product designer, LogiNext · Mumbai</span><span>Case study 2 of 3. Next: the PRD-to-design plugin that runs this workflow for PMs.</span></div>
+  </div>
+</section>
+
+<script>
+{
+/* route line + travelling token */
+const svg = document.getElementById('rsvg'), route = document.getElementById('route');
+const drawRoute = () => {
+  const stns = [...route.querySelectorAll('.stn')], b = route.getBoundingClientRect();
+  const pts = stns.map(s => { const r = s.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top - 13]; });
+  if (pts.length < 2) return;
+  const sameRow = pts.every(p => Math.abs(p[1] - pts[0][1]) < 4);
+  if (!sameRow) { svg.innerHTML = ''; return; }
+  const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 6"/><circle r="6" fill="#6fc44b"><animateMotion dur="7s" repeatCount="indefinite" path="${d}"/></circle>`;
+};
+const rro = new ResizeObserver(drawRoute); rro.observe(route);
+
+/* file viewer */
+const F = {
+  tok: [`<span class="c">// tokens.json · 1 of 277 colour tokens</span>
+{
+  <span class="h">"name"</span>: "status-warning-fg",
+  <span class="h">"value"</span>: "{amber-600}",
+  <span class="h">"usage"</span>: "Warning text. Contrast: 3.54:1 on
+    status-warning-bg — below 4.5:1. Production
+    value kept; pair with an icon or word."
+}`, '<p><b>Values carry their own rules.</b> The contrast failure is kept as shipped, but the token tells the agent how it may be used.</p><p>142 semantic tokens alias 135 primitives, so an agent never needs to pick a hex value.</p>'],
+  readme: [`<span class="c"># Table · README.md (excerpt)</span>
+<span class="h">Consumer supplies:</span> columns, rows, selectType,
+selection, onEdit, toolbar props, loading, label.
+
+- Empty values render a blank cell — no dash,
+  no "N/A", no placeholder icon or chip.
+- Metrics (production-measured): padding 15 top /
+  15 left / 0 right / 0 bottom. Default columns
+  154 wide (min 150).
+- <span class="h">Open in the file:</span> production divider ≈ #E0E0E0
+  vs divider #E5E5E5; production applies the
+  shadow twice.`, '<p><b>Every component has a contract.</b> What the consumer supplies, the measured production metrics, the tokens, accessibility, and the drift that\'s still open.</p><p>The README is paraphrased from the description on the Figma component, so designers and agents read the same rules.</p>'],
+  lay: [`<span class="c"># Layouts.md · Spacing rhythm</span>
+| Between                         | Space |
+| Page edge ↔ content             | 15    |
+| Rows of cards                   | 15    |
+| Cards inside a row (KPI, chart) | 10    |
+| Form blocks inside a form card  | 30    |
+| Live cards in a pane            | 3     |
+
+<span class="h">Tables</span> take the full content width.
+Never shrink a list table to make room
+for side panels — use a drawer instead.`, '<p><b>Layout is written down, not implied.</b> Spacing isn\'t tokenised yet, so the real gaps from the templates are recorded as numbers to reuse, not invent.</p><p>Twenty templates act as composition recipes: a new screen starts from one.</p>'],
+  con: [`<span class="c"># agent-contract.md</span>
+- Component IDs are the only vocabulary. To place
+  a button, use atom.button — never author one.
+- If a needed component does not exist, <span class="h">stop and
+  ask the human</span>. Do not compose a substitute.
+- Never hardcode a value that has a token.
+- Never use a prop value or state not listed as
+  observed for that component.
+- Components carrying a blocker conflict may not
+  be used until it's resolved.`, '<p><b>The contract is the leash.</b> It turns "be careful" into checkable rules, and it\'s written so a fresh agent with no memory of the audit can follow it.</p><p>The stop-and-ask rule is why gaps show up as slots instead of made-up components.</p>']};
+const file = document.getElementById('file'), why = document.getElementById('why');
+const showF = k => { file.innerHTML = F[k][0]; why.innerHTML = F[k][1]; document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k)); };
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => showF(b.dataset.f));
+showF('tok');
+
+/* simulator */
+const A = [
+  ['v-ok', 'Exact match', 'Button, variant primary', 'The library has it, so the agent places it by name. It never authors a button.', 'btn'],
+  ['v-ok', 'Existing component, observed prop', 'Input Field, type Multiline', 'Covered by an observed prop value, with the label rule from the content guide. No new component needed.', 'notes'],
+  ['v-no', 'Refused by convention', 'Actions go to the Table Toolbar', 'The Table README rules out an Actions column. Bulk actions sit in the toolbar and wake up when rows are selected.', 'toolbar'],
+  ['v-no', 'Refused by record', 'Plain text in tables, Badge elsewhere', 'Production has no bounded status pill, so the Tag was removed from Nexus. Table cells use plain text; Badge carries status outside tables.', 'badge'],
+  ['v-slot', 'Not in the system: stop and ask', 'A slot on the screen, a proposal for me', 'Phone input is a known open slot in the pilot templates. The agent leaves a dashed slot so the flow can still be reviewed, and puts the proposal on its own page for my approval.', 'slot'],
+  ['v-rec', 'Not the agent\'s call', 'A token change needs a decision record', 'The value is production-exact and its note says so. Changing it belongs in the normalise layer as a recorded decision. Until then, the agent pairs warning text with an icon.', 'warn']];
+const st = document.getElementById('sim-stage');
+let root = null, sc = null;
+const fit = () => { if (!sc) return; sc.style.transform = 'none'; const w = sc.scrollWidth, hh = sc.scrollHeight, s = Math.min(1, st.clientWidth / w); sc.style.transform = `scale(${s})`; st.style.height = Math.ceil(hh * s) + 'px'; };
+const sro = new ResizeObserver(fit); sro.observe(st);
+function view(kind) {
+  const N = window.Nexus;
+  if (!N || !window.ReactDOM) return null;
+  const h = React.createElement;
+  const pad = c => h('div', {style: {padding: 22, display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center'}}, c);
+  if (kind === 'btn') return pad([h(N.Button, {key: 1, variant: 'primary', size: 'L', label: 'Save'}), h(N.Button, {key: 2, variant: 'secondary', size: 'L', label: 'Cancel'})]);
+  if (kind === 'notes') return h('div', {style: {padding: 22, width: 380}}, h(N.InputField, {type: 'Multiline', label: 'Delivery Notes', placeholder: 'Add delivery notes'}));
+  if (kind === 'toolbar') return h('div', {style: {padding: 18, width: 1300, background: '#fff'}}, h(N.TableToolbar, {selection: 'Active', selectedCount: 3, counter: '1 - 50 of 248'}));
+  if (kind === 'badge') return pad([h(N.Badge, {key: 1, status: 'Success'}, 'Delivered'), h(N.Badge, {key: 2, status: 'Warning'}, 'On Hold'), h(N.Badge, {key: 3, status: 'Error'}, 'Failed'), h('span', {key: 4, style: {font: '400 12px/16px Roboto', color: '#333', padding: '6px 10px', background: '#fff', border: '1px solid #e5e5e5'}}, 'Table cell: Not Dispatched')]);
+  if (kind === 'warn') return pad(h(N.Toast, {type: 'Warning', message: 'Please fill the values'}));
+  return null;
+}
+function pick(i) {
+  const a = A[i];
+  document.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-pressed', b.dataset.a == i));
+  const v = document.getElementById('sv'); v.className = 'verdict ' + a[0]; v.textContent = a[1];
+  document.getElementById('sh').textContent = a[2];
+  document.getElementById('sr').textContent = a[3];
+  const el = view(a[4]);
+  if (!el) { if (root) { root.unmount(); root = null; } sc = null; st.style.height = ''; st.innerHTML = a[4] === 'slot' ? '<div class="slot">Slot · Phone Input with country code<br>Proposal pending on the "New Component Proposals" page</div>' : '<div class="slot">The component library could not load here.</div>'; return; }
+  if (!root) { st.innerHTML = '<div class="scaler"><div></div></div>'; sc = st.firstChild; root = ReactDOM.createRoot(sc.firstChild); }
+  root.render(el); setTimeout(fit, 60); setTimeout(fit, 400);
+}
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => pick(+b.dataset.a));
+window.__pick = pick;
+}
+</script>
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<script src="nexus/react.production.min.js"></script>
+<script src="nexus/react-dom.production.min.js"></script>
+<script src="nexus/bundle.js"></script>
+<script>{ if (window.__pick) window.__pick(0); }</script>
+</body>
+</html>

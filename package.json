@@ -1,9 +1,23 @@
 {
   "name": "saurav-kendre-portfolio",
   "private": true,
-  "version": "0.2.0",
-  "description": "Static portfolio site served from site/. The previous React/Vite site lives on branch backup/site-v1-2026-11-18.",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Portfolio V3, built with Astro. The previous static site stays in site/ until V3 is live; the React site lives on branch backup/site-v1-2026-11-18.",
   "scripts": {
-    "dev": "python3 -m http.server 3000 --directory site"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "dev:legacy": "python3 -m http.server 3001 --directory site"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.4.13",
+    "marked": "^18.3.0"
   }
 }

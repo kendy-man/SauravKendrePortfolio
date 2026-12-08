@@ -1,0 +1,26 @@
+---
+// A section title with the outline "Explore" button beside it (links to /work).
+interface Props {
+  title: string;
+  id?: string;
+  level?: 'h2' | 'h3';
+  size?: 'lg' | 'md';
+  dark?: boolean;
+  explore?: string | false;
+  /** Space above and below, in px (the design sets these per section). */
+  mt?: number;
+  mb?: number;
+}
+const { title, id, level = 'h2', size = 'lg', dark = false, explore = '/work', mt = 0, mb = 0 } = Astro.props;
+const Tag = level;
+---
+<div class="sh" id={id} style={`margin:${mt}px 0 ${mb}px`}>
+  <Tag class:list={['sh-t', size === 'md' && 'sh-t--md']}>{title}</Tag>
+  {explore && <a class:list={['btn', dark ? 'btn--secondary-dark' : 'btn--secondary']} href={explore} aria-label={`Explore all ${title.toLowerCase()}`}>Explore</a>}
+</div>
+
+<style>
+  .sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .sh-t { font-family: var(--font-head); font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+  .sh-t--md { font-size: 24px; letter-spacing: -0.01em; }
+</style>

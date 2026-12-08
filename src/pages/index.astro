@@ -1,0 +1,223 @@
+---
+// Homepage: design-reference/Homepage.dc.html. LOCKED: same order, copy and sizes.
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import FocusedCard from '../components/FocusedCard.astro';
+import ConsumerCard from '../components/ConsumerCard.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import Ph from '../components/Ph.astro';
+import { resume } from '../data/site';
+---
+<Base page="home">
+  <script is:inline slot="head">
+    // Old hash routes (#/case/<slug>) from the previous site land on the new pages.
+    (function () { var m = location.hash.match(/^#\/case\/([\w-]+)/); if (m) location.replace('/work/' + m[1]); })();
+  </script>
+
+  <section id="top" class="container hero">
+    <p class="eyebrow hero-eyebrow">Saurav Kendre · Lead Product Designer · 6 years</p>
+    <h1 class="h1 hero-title">I make complex B2B software feel as easy as a good consumer app.</h1>
+    <p class="lede hero-lede">I lead design across an enterprise SaaS suite at LogiNext: real-time dashboards, finance workflows and AI features. Before that I built consumer products at Jio Platforms. Trained in interaction design at IDC, IIT Bombay.</p>
+    <div class="hero-ctas">
+      <a class="btn btn--primary" href="#work">See selected work</a>
+      <a class="btn btn--secondary" href={resume.href} download={resume.filename} data-resume>Download résumé</a>
+    </div>
+  </section>
+
+  <section id="expertise" class="container expertise" aria-labelledby="expertise-title">
+    <div class="ex-wrap">
+      <div class="ex-head">
+        <h2 id="expertise-title" class="ex-title">Where I add the most</h2>
+        <p class="ex-sub">Six years across B2B and B2C.</p>
+      </div>
+      <div class="ex-grid">
+        <div class="ex-item">
+          <h3>Complex workflows</h3>
+          <p>Many rules, few decisions for the user.</p>
+          <p class="ex-proof"><a href="/work/invoicing-0-to-1">Invoicing</a> · <a href="#focused">Cost updating</a></p>
+        </div>
+        <div class="ex-item">
+          <h3>All-day dashboards</h3>
+          <p>Built around exceptions, read at a glance.</p>
+          <p class="ex-proof"><a href="/work/control-tower">Control Tower</a></p>
+        </div>
+        <div class="ex-item">
+          <h3>AI in the workflow</h3>
+          <p>Insight where the decision gets made.</p>
+          <p class="ex-proof"><a href="/work/ai-insights">AI Insights</a></p>
+        </div>
+        <div class="ex-item">
+          <h3>Research to decision</h3>
+          <p>Evidence that settles design arguments.</p>
+          <p class="ex-proof"><a href="#research">Prime Video</a> · <a href="#research">Sabzi study</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="container work">
+    <SectionHead title="Product case studies" mb={28} explore="/work?cat=product" />
+
+    <ProductCard
+      featured
+      href="/work/ai-insights"
+      eyebrow="B2B SaaS · Featured"
+      title="AI Insights"
+      desc="An insight is only useful if it shows up where the decision gets made. I designed how AI-generated insights surface inside the daily workflow, at the moment a team needs to act."
+      chips={['AI UX', 'Workflow design', 'Sole designer']}
+      media={{ label: 'Screenshot: AI Insights panel', tint: 'var(--product-tint)', ink: 'var(--product-ink)', line: 'var(--product-line)' }}
+    />
+
+    <div class="row">
+      <ProductCard
+        href="/work/invoicing-0-to-1"
+        ariaLabel="Invoicing, scoped to ship: read the case study"
+        eyebrow="B2B SaaS · Finance"
+        title="Invoicing, scoped to ship"
+        desc="Five document types, each with its own tax rules, in one product. The key call was what to leave out: reconciliation and a dashboard waited so billing could ship first."
+        chips={['0 to 1', 'Tax compliance', 'Sole designer']}
+        media={{ src: 'img/invoicing/create-final.webp', alt: 'The create invoice form: order details, line items and a pinned summary.', label: 'Screenshot: invoice builder', tint: 'var(--focused-tint)', ink: 'var(--focused-ink)' }}
+      />
+      <ProductCard
+        href="/work/table-toolbar"
+        ariaLabel="One toolbar for every table: read the case study"
+        eyebrow="B2B SaaS · Tables"
+        title="One toolbar for every table"
+        desc="As a new joiner I couldn't find the actions I needed during UAT. I moved every row action into one toolbar above the table, tested it with other new joiners, and built it once for every list view."
+        chips={['Found in UAT', 'Tested with new joiners', 'Every table']}
+        media={{ src: 'img/table-toolbar/01-hero-orders-table.webp', alt: 'The orders table with the new toolbar.', label: 'Screenshot: table toolbar', tint: 'var(--research-tint)', ink: 'var(--research-ink)' }}
+      />
+    </div>
+
+    <SectionHead id="focused" title="Focused UX work" mt={80} mb={16} explore="/work?cat=focused" />
+    <p class="sec-intro">Smaller pieces of work that changed how something behaves. Short reads, but often the decisions I'm proudest of.</p>
+    <div class="row row--20">
+      <FocusedCard eyebrow="Workflow" title="Intuitive Cost Updating" href="/work/intuitive-cost-updating">
+        <Fragment slot="problem">A routine cost change took too many steps and invited mistakes.</Fragment>
+        <Fragment slot="impact">Revising an estimate went from 42 minutes to 11, and rate-chart edits went to zero.</Fragment>
+      </FocusedCard>
+      <FocusedCard eyebrow="Interaction design" title="Estimated shipping cost" href="https://hook-mix-63968580.figma.site" external>
+        <Fragment slot="problem">Users couldn't see what a shipment would cost until after they committed to it.</Fragment>
+        <Ph slot="impact">[ADD]</Ph>
+      </FocusedCard>
+      <FocusedCard eyebrow="Configuration" title="Barcode template" href="https://halt-media-22495103.figma.site" external>
+        <Ph slot="problem">[ADD: what made setting up barcode labels hard.]</Ph>
+        <Ph slot="impact">[ADD]</Ph>
+      </FocusedCard>
+    </div>
+
+    <SectionHead id="consumer" title="Consumer work" level="h3" size="md" mt={72} mb={24} explore="/work?cat=consumer" />
+    <div class="row">
+      <ConsumerCard
+        eyebrow="B2C · Jio Platforms · Beauty commerce"
+        title="Tira Beauty"
+        media={{ label: 'Screenshot: Tira Beauty app', tint: 'var(--consumer-tint)', ink: 'var(--consumer-ink)' }}
+      ><Ph>[ADD: one line on what you designed and what changed for shoppers.]</Ph></ConsumerCard>
+      <ConsumerCard
+        eyebrow="B2C · Jio Platforms"
+        title="JioStream Studio"
+        media={{ src: 'img/site/ZDGP3CH6GHPrzFDKwNPDC4YBmY.webp', alt: 'JioStream Studio, the visual playlist builder.', label: 'Screenshot: JioStream Studio', tint: 'var(--stream-tint)', ink: 'var(--stream-ink)' }}
+      >A no-code console for shoppable video, rebuilt so admins can see a playlist before they ship it.</ConsumerCard>
+    </div>
+  </section>
+
+  <section id="research" class="research" data-nav-dark="true" aria-labelledby="research-title">
+    <div class="container research-in">
+      <div class="sh-dark">
+        <h2 id="research-title" class="h2">Research and practice</h2>
+        <a class="btn btn--secondary-dark" href="/work?cat=research" aria-label="Explore all research and practice">Explore</a>
+      </div>
+      <p class="research-intro">Studies from my ePGD in Interaction Design at IDC, IIT Bombay. This is where I sharpen method away from production deadlines.</p>
+      <div class="row">
+        <ResearchCard
+          eyebrow="HFID · Usability"
+          title="Cancelling Prime Video, measured"
+          desc="Task analysis, SHERPA error prediction and Tobii eye-tracking on a cancellation flow, then a redesign tested against it."
+          outcome="SUS 38.5 → 92.0"
+          media={{ src: 'img/site/prime-eyetracking-1.webp', alt: 'Eye-tracking heatmap from the Prime Video cancellation study.', label: 'Photo: eye-tracking session' }}
+        />
+        <ResearchCard
+          eyebrow="Contextual inquiry"
+          title="Buying sabzi: the vendor vs the app"
+          desc="Interviews and observation on why people still buy vegetables from the local vendor when quick commerce is ten minutes away."
+          media={{ label: 'Photo: vendor interview' }}
+        />
+        <ResearchCard
+          eyebrow="Qualitative fieldwork"
+          title="Inside two-wheeler repair garages"
+          desc="Field visits to small repair garages for the DEO607 research course, mapping how mechanics diagnose, quote and track work."
+          media={{ label: 'Photo: garage field visit' }}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="container about" aria-labelledby="about-title">
+    <div class="about-copy">
+      <h2 id="about-title" class="h2 about-title">About</h2>
+      <p class="about-lede">I'm Saurav, though most people call me Kendyman. I'm a product designer who has worked on both sides: consumer apps where every tap counts, and B2B SaaS where one screen has to carry a whole team's workday.</p>
+      <p>Today I lead design at LogiNext, owning an enterprise SaaS suite as its only designer. Before that I designed consumer products at Jio Platforms, on Tira Beauty and JioStream Studio. Consumer work taught me to care about the first five seconds. B2B taught me the hard part is rarely the screen. It's the workflow around it, and deciding what not to build yet.</p>
+      <p>Right now I'm studying interaction design at IDC, IIT Bombay, and spending a lot of time on how AI should show its work to the people who rely on it.</p>
+    </div>
+    <div id="experience" class="about-lists">
+      <div>
+        <p class="eyebrow about-label">Experience</p>
+        <dl class="about-dl">
+          <div><dt>LogiNext</dt><dd>Lead Product Designer</dd></div>
+          <div><dt>Jio Platforms</dt><dd>Tira Beauty, JioStream Studio</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="eyebrow about-label">Education</p>
+        <dl class="about-dl">
+          <div><dt>IDC, IIT Bombay</dt><dd>ePGD Interaction Design</dd></div>
+          <div><dt>IIT Bombay</dt><dd><a href="https://www.cep.iitb.ac.in/course/certificate/verify/cbc5" target="_blank" rel="noopener">HFID certificate ↗</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 64px; padding-bottom: 72px; }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-title { max-width: 860px; }
+  .hero-lede { margin-top: 24px; }
+  .hero-ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .expertise { padding-bottom: var(--section); }
+  .ex-wrap { border-top: 1px solid var(--divider); padding-top: 40px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .ex-head { flex: 1 1 240px; }
+  .ex-title { font-family: var(--font-head); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+  .ex-sub { margin-top: 10px; max-width: 280px; font-size: 15px; color: var(--muted); }
+  .ex-grid { flex: 999 1 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px; }
+  .ex-item { display: flex; flex-direction: column; gap: 6px; }
+  .ex-item h3 { font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .ex-item p { font-size: 15px; color: var(--text-2); }
+  .ex-item .ex-proof { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .ex-proof a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+  .work { padding-bottom: var(--section); }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .row--20 { gap: 20px; }
+  .sec-intro { margin-bottom: 28px; max-width: 600px; color: var(--text-2); }
+
+  .research { background: var(--ink); color: var(--dark-text); }
+  .research-in { padding-top: 80px; padding-bottom: 80px; }
+  .sh-dark { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .research-intro { margin-bottom: 36px; max-width: 600px; color: var(--dark-muted-2); }
+  .research :global(a:not(.btn)) { color: var(--product-line); }
+
+  .about { padding-top: var(--section); padding-bottom: var(--section); display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  .about-copy { flex: 1 1 520px; color: var(--text-2); }
+  .about-title { margin-bottom: 20px; color: var(--ink); }
+  .about-copy p + p { margin-top: 16px; }
+  .about-lede { font-size: 17px; }
+  .about-lists { flex: 1 1 340px; display: flex; flex-direction: column; gap: 32px; }
+  .about-label { margin-bottom: 14px; }
+  .about-dl { margin: 0; border-bottom: 1px solid var(--divider); }
+  .about-dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--divider); }
+  .about-dl dt { font-weight: 600; }
+  .about-dl dd { margin: 0; color: var(--muted); text-align: right; }
+</style>
