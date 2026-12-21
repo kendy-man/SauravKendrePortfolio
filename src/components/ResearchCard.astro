@@ -2,15 +2,16 @@
 // Dark research card with an image slot on top.
 import MediaSlot from './MediaSlot.astro';
 interface Props {
+  href: string;
   eyebrow: string;
   title: string;
   desc: string;
   outcome?: string;
   media: { src?: string; alt?: string; label: string };
 }
-const { eyebrow, title, desc, outcome, media } = Astro.props;
+const { href, eyebrow, title, desc, outcome, media } = Astro.props;
 ---
-<article class="rc">
+<a class="rc" href={href} aria-label={`${title}: read the case study`}>
   <MediaSlot {...media} tint="var(--dark-surface)" ink="var(--dark-muted)" aspect="16 / 10" dark sizes="(min-width: 1240px) 400px, 95vw" position="center" />
   <div class="rc-body">
     <p class="eyebrow">{eyebrow}</p>
@@ -18,12 +19,15 @@ const { eyebrow, title, desc, outcome, media } = Astro.props;
     <p class="rc-desc">{desc}</p>
     {outcome && <p class="rc-out">{outcome}</p>}
   </div>
-</article>
+</a>
 
 <style>
-  .rc { flex: 1 1 340px; border: 1px solid var(--dark-border); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
+  .rc { flex: 1 1 340px; text-decoration: none; color: var(--dark-text); transition: transform var(--ease), border-color var(--ease); border: 1px solid var(--dark-border); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
+  .rc:hover { color: var(--dark-text); transform: translateY(-3px); border-color: var(--dark-muted); }
+  .rc:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .rc, .rc:hover { transition: none; transform: none; } }
   .rc-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; }
-  .rc-title { font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 1.25; }
+  .rc-title { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 1.25; }
   .rc-desc { color: var(--dark-text-2); font-size: 15px; }
   .rc-out { margin-top: auto; padding-top: 8px; font-family: var(--font-head); font-weight: 600; font-size: 22px; color: var(--white); }
 </style>

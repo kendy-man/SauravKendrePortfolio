@@ -35,9 +35,6 @@ export function buildIndex(caseKeywords: Record<string, string[]> = {}): SearchI
 
   return [
     ...items,
-    { id: 'm-adopt', type: 'metric', title: '+67% feature adoption', desc: 'Outcome from shipped B2B work', kw: 'feature adoption 67 lift growth', href: '#work', home: true },
-    { id: 'm-sla', type: 'metric', title: 'SLA adherence 73% → 88%', desc: 'Outcome from shipped B2B work', kw: 'sla adherence service level agreement 73 88', href: '#work', home: true },
-    { id: 'm-idle', type: 'metric', title: 'Idle field workforce 21% → 13%', desc: 'Outcome from shipped B2B work', kw: 'idle field workforce utilisation utilization 21 13', href: '#work', home: true },
     { id: 'm-sus', type: 'metric', title: 'SUS 38.5 → 92.0', desc: 'System Usability Scale, Prime Video cancellation study', kw: 'sus system usability scale score 38.5 92', href: '#research', home: true },
     { id: 'ex-ln', type: 'experience', title: 'LogiNext, Lead Product Designer', desc: 'Enterprise SaaS suite, sole designer', kw: 'loginext lead product designer current job work years 6 six career', href: '#experience', home: true },
     { id: 'ex-jio', type: 'experience', title: 'Jio Platforms', desc: 'Tira Beauty and JioStream Studio', kw: 'jio platforms previous job career', href: '#experience', home: true },

@@ -1,26 +1,32 @@
 ---
 import MediaSlot from './MediaSlot.astro';
 interface Props {
+  href: string;
   eyebrow: string;
   title: string;
   media: { src?: string; alt?: string; label: string; tint: string; ink: string };
 }
-const { eyebrow, title, media } = Astro.props;
+const { href, eyebrow, title, media } = Astro.props;
 ---
-<div class="card cc">
+<a class="card cc" href={href} aria-label={`${title}: read the case study`}>
   <MediaSlot {...media} sizes="(min-width: 1240px) 600px, 95vw" />
   <div class="cc-body">
     <p class="eyebrow">{eyebrow}</p>
-    <h3 class="cc-title">{title}</h3>
+    <div class="cc-row">
+      <h3 class="cc-title">{title}</h3>
+      <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </div>
     <p class="cc-desc"><slot /></p>
   </div>
-</div>
+</a>
 
 <style>
   .cc {
-    flex: 1 1 460px; color: var(--ink); background: var(--surface); border: 1px solid var(--border);
+    flex: 1 1 460px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column;
   }
+  .cc:hover { color: var(--ink); }
+  .cc-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .cc-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; }
   .cc-title { font-family: var(--font-head); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; line-height: 1.2; }
   .cc-desc { color: var(--text-2); }

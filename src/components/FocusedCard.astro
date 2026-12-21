@@ -1,5 +1,6 @@
 ---
-// Focused UX card: eyebrow, title, Problem, Impact, then a Read or Prototype link.
+// Focused UX card: eyebrow, title, Problem and Impact (or a one-line description), then a Read or
+// Prototype cue. The whole card is the link.
 interface Props {
   eyebrow: string;
   title: string;
@@ -7,26 +8,34 @@ interface Props {
   external?: boolean;
 }
 const { eyebrow, title, href, external = false } = Astro.props;
+const hasProblem = Astro.slots.has('problem');
+const hasImpact = Astro.slots.has('impact');
+const hasDesc = Astro.slots.has('desc');
 ---
-<article class="card fc">
+<a
+  class="card fc"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  aria-label={external ? `${title}: open the prototype (opens in a new tab)` : `${title}: read the case study`}
+>
   <p class="eyebrow">{eyebrow}</p>
   <h3 class="fc-title">{title}</h3>
-  <p class="fc-line"><strong>Problem.</strong> <slot name="problem" /></p>
-  <p class="fc-line"><strong>Impact.</strong> <slot name="impact" /></p>
-  {external ? (
-    <a class="fc-link" href={href} target="_blank" rel="noopener" aria-label={`${title}: open the prototype (new tab)`}>Prototype ↗</a>
-  ) : (
-    <a class="fc-link" href={href} aria-label={`${title}: read`}>Read →</a>
-  )}
-</article>
+  {hasDesc && <p class="fc-line"><slot name="desc" /></p>}
+  {hasProblem && <p class="fc-line"><strong>Problem.</strong> <slot name="problem" /></p>}
+  {hasImpact && <p class="fc-line"><strong>Impact.</strong> <slot name="impact" /></p>}
+  <span class="fc-link" aria-hidden="true">{external ? 'Prototype ↗' : 'Read →'}</span>
+</a>
 
 <style>
   .fc {
-    flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card-sm);
+    flex: 1 1 260px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card-sm);
     padding: 24px; display: flex; flex-direction: column; gap: 10px;
   }
   .fc-title { font-family: var(--font-head); font-weight: 600; font-size: 19px; line-height: 1.25; }
   .fc-line { font-size: 15px; color: var(--text-2); }
   .fc-line strong { color: var(--ink); }
-  .fc-link { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+  .fc:hover { color: var(--ink); }
+  .fc-link { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+  .fc:hover .fc-link { color: var(--accent-hover); }
 </style>

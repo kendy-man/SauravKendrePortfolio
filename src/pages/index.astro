@@ -1,12 +1,11 @@
 ---
-// Homepage: design-reference/Homepage.dc.html. LOCKED: same order, copy and sizes.
+// Homepage: design-reference/Homepage.dc.html. Same order and sizes; placeholder projects were swapped for written case studies.
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProductCard from '../components/ProductCard.astro';
 import FocusedCard from '../components/FocusedCard.astro';
 import ConsumerCard from '../components/ConsumerCard.astro';
 import ResearchCard from '../components/ResearchCard.astro';
-import Ph from '../components/Ph.astro';
 import { resume } from '../data/site';
 ---
 <Base page="home">
@@ -35,22 +34,22 @@ import { resume } from '../data/site';
         <div class="ex-item">
           <h3>Complex workflows</h3>
           <p>Many rules, few decisions for the user.</p>
-          <p class="ex-proof"><a href="/work/invoicing-0-to-1">Invoicing</a> · <a href="#focused">Cost updating</a></p>
+          <p class="ex-proof"><a href="/work/invoicing-0-to-1">Invoicing</a> · <a href="/work/intuitive-cost-updating">Cost updating</a></p>
         </div>
         <div class="ex-item">
           <h3>All-day dashboards</h3>
           <p>Built around exceptions, read at a glance.</p>
-          <p class="ex-proof"><a href="/work/control-tower">Control Tower</a></p>
+          <p class="ex-proof"><a href="/work/maxiq-revenue-workspace">MaxIQ</a> · <a href="/work/nexus-design-system">Nexus</a></p>
         </div>
         <div class="ex-item">
           <h3>AI in the workflow</h3>
           <p>Insight where the decision gets made.</p>
-          <p class="ex-proof"><a href="/work/ai-insights">AI Insights</a></p>
+          <p class="ex-proof"><a href="/work/prd-to-design-plugin">PRD plugin</a> · <a href="/work/nexus-ai-workflow">Nexus AI workflow</a></p>
         </div>
         <div class="ex-item">
           <h3>Research to decision</h3>
           <p>Evidence that settles design arguments.</p>
-          <p class="ex-proof"><a href="#research">Prime Video</a> · <a href="#research">Sabzi study</a></p>
+          <p class="ex-proof"><a href="/work/amazon-prime-cancellation">Prime Video</a> · <a href="/work/pret-loyalty">Pret loyalty</a></p>
         </div>
       </div>
     </div>
@@ -61,12 +60,12 @@ import { resume } from '../data/site';
 
     <ProductCard
       featured
-      href="/work/ai-insights"
+      href="/work/nexus-design-system"
       eyebrow="B2B SaaS · Featured"
-      title="AI Insights"
-      desc="I designed how AI-generated insights show up inside the daily workflow, at the moment a team needs to act."
-      chips={['AI UX', 'Workflow design', 'Sole designer']}
-      media={{ label: 'Screenshot: AI Insights panel', tint: 'var(--product-tint)', ink: 'var(--product-ink)', line: 'var(--product-line)' }}
+      title="Nexus design system"
+      desc="One design system behind every Dispatcher WebApp screen, rebuilt from production: copied exactly, changed only on record."
+      chips={['Design system', '314 components', 'Mostly solo']}
+      media={{ src: 'img/nexus/liveops.webp', alt: 'The live operations screen, built from Nexus components.', label: 'Screenshot: Nexus templates', tint: 'var(--product-tint)', ink: 'var(--product-ink)', line: 'var(--product-line)' }}
     />
 
     <div class="row">
@@ -99,22 +98,22 @@ import { resume } from '../data/site';
       </FocusedCard>
       <FocusedCard eyebrow="Interaction design" title="Estimated shipping cost" href="https://hook-mix-63968580.figma.site" external>
         <Fragment slot="problem">Users couldn't see what a shipment would cost until after they committed to it.</Fragment>
-        <Ph slot="impact">[ADD]</Ph>
       </FocusedCard>
       <FocusedCard eyebrow="Configuration" title="Barcode template" href="https://halt-media-22495103.figma.site" external>
-        <Ph slot="problem">[ADD: what made setting up barcode labels hard.]</Ph>
-        <Ph slot="impact">[ADD]</Ph>
+        <Fragment slot="desc">Setting up barcode label templates.</Fragment>
       </FocusedCard>
     </div>
 
     <SectionHead id="consumer" title="Consumer work" level="h3" size="md" mt={72} mb={24} explore="/work?cat=consumer" />
     <div class="row">
       <ConsumerCard
-        eyebrow="B2C · Jio Platforms · Beauty commerce"
-        title="Tira Beauty"
-        media={{ label: 'Screenshot: Tira Beauty app', tint: 'var(--consumer-tint)', ink: 'var(--consumer-ink)' }}
-      ><Ph>[ADD: one line on what you designed and what changed for shoppers.]</Ph></ConsumerCard>
+        href="/work/pret-a-manger"
+        eyebrow="B2C · Jio Platforms · Food ordering"
+        title="Pret a Manger"
+        media={{ src: 'img/site/4iQ7aefMaKUpzY1Gked5kway30.webp', alt: 'Pret a Manger app screens for ordering in India.', label: 'Screenshot: Pret app', tint: 'var(--consumer-tint)', ink: 'var(--consumer-ink)' }}
+      >Bringing Pret's loyalty app to India, where a menu and a payment screen are not enough reason to open an app.</ConsumerCard>
       <ConsumerCard
+        href="/work/jiostream-studio"
         eyebrow="B2C · Jio Platforms"
         title="JioStream Studio"
         media={{ src: 'img/site/ZDGP3CH6GHPrzFDKwNPDC4YBmY.webp', alt: 'JioStream Studio, the visual playlist builder.', label: 'Screenshot: JioStream Studio', tint: 'var(--stream-tint)', ink: 'var(--stream-ink)' }}
@@ -128,9 +127,10 @@ import { resume } from '../data/site';
         <h2 id="research-title" class="h2">Research and practice</h2>
         <a class="btn btn--secondary-dark" href="/work?cat=research" aria-label="Explore all research and practice">Explore</a>
       </div>
-      <p class="research-intro">Studies from my ePGD in Interaction Design at IDC, IIT Bombay. I use them to sharpen my methods away from production deadlines.</p>
+      <p class="research-intro">Studies from my ePGD in Interaction Design at IDC, IIT Bombay, plus research and design exercises from outside my day job. I use them to sharpen my methods away from production deadlines.</p>
       <div class="row">
         <ResearchCard
+          href="/work/amazon-prime-cancellation"
           eyebrow="HFID · Usability"
           title="Cancelling Prime Video, measured"
           desc="Task analysis, SHERPA error prediction and Tobii eye-tracking on a cancellation flow, then a redesign tested against it."
@@ -138,16 +138,19 @@ import { resume } from '../data/site';
           media={{ src: 'img/site/prime-eyetracking-1.webp', alt: 'Eye-tracking heatmap from the Prime Video cancellation study.', label: 'Photo: eye-tracking session' }}
         />
         <ResearchCard
-          eyebrow="Contextual inquiry"
-          title="Buying sabzi: the vendor vs the app"
-          desc="Interviews and observation on why people still buy vegetables from the local vendor when quick commerce is ten minutes away."
-          media={{ label: 'Photo: vendor interview' }}
+          href="/work/pret-loyalty"
+          eyebrow="Secondary research · Loyalty"
+          title="Pret Loyalty Research"
+          desc="Competitor and secondary research to shape a loyalty programme that fits how people in India pay and order."
+          media={{ src: 'img/site/4qo0f0Uc16tOpx4CVpET4OmhRBs.webp', alt: 'Loyalty research artefacts for Pret in India.', label: 'Image: loyalty research' }}
         />
         <ResearchCard
-          eyebrow="Qualitative fieldwork"
-          title="Inside two-wheeler repair garages"
-          desc="Field visits to small repair garages for the DEO607 research course, mapping how mechanics diagnose, quote and track work."
-          media={{ label: 'Photo: garage field visit' }}
+          href="/work/maxiq-revenue-workspace"
+          eyebrow="Design exercise · Dashboards"
+          title="MaxIQ Revenue Workspace"
+          desc="Rep pipeline, deal preview and team forecast, with the reasoning behind each decision."
+          outcome="24 boards from a 3-screen brief"
+          media={{ src: 'img/site/loremiq/pipeline.webp', alt: 'The My Pipeline screen from the MaxIQ revenue workspace.', label: 'Screenshot: pipeline view' }}
         />
       </div>
     </div>
