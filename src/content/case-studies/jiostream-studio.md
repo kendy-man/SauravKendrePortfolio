@@ -78,41 +78,41 @@ chapters:
       body: '**Checked the hypothesis with client admins**, then designed a **drag-and-drop playlist builder** and a **live preview** of the final website or app.'
     - label: The result
       tone: green
-      body: A richer, more visual console that lets admins ship shoppable video ==without writing or testing any code==.
+      body: A more visual console. Admins now ship shoppable video ==without writing or testing any code==.
 - id: overview
   nav: Overview
   kicker: ''
   title: Overview
-  lede: JioStream is a **no-code B2B video commerce** solution designed for businesses. It enables brands to seamlessly integrate **interactive shoppable videos** into their apps or websites without any coding.
+  lede: JioStream is a **no-code B2B video commerce** product for businesses. Brands use it to put **interactive shoppable videos** into their apps or websites without writing code.
   blocks:
   - type: text
     paras:
-    - This product enhances product discoverability metrics, facilitates user interactions, and improves brand engagement metrics.
+    - Brands use it to help shoppers discover products, interact with them, and engage with the brand.
     full: true
   skimNote: There is more detail here in Full.
 - id: how-it-started
   nav: How it started
   kicker: ''
-  title: How it started?
-  lede: At first users uploaded videos, then they had to **create a playlist** in order to integrate the main product.
+  title: How it started
+  lede: Users uploaded videos, then had to **create a playlist** before they could integrate the main product.
   blocks:
   - type: text
     paras:
-    - Earlier the person creating the playlist had to upload videos based on names and tags, **there was no preview**. When they started creating auto-playlists, there was no way to rearrange the videos. There was no visualisation for how the playlist would look on the final website or app. ==Small gaps amounted to big UX journey gaps.==
-    - To confirm my hypothesis, I contacted some of our clients (admins handling the accounts) to check what issues they were facing and verified that my hypothesis overlapped with their pain points. **Turned out the hypothesis was right.**
+    - The person creating the playlist picked videos by name and tag, with **no preview**. Auto-playlists gave them no way to rearrange the videos, and nothing showed how the playlist would look on the final website or app. ==Together, these small gaps made each playlist slow to build and hard to check.==
+    - To check my hypothesis, I contacted some of our clients (admins handling the accounts) and asked what issues they faced. **Their pain points matched the hypothesis.**
     full: true
   skimNote: There is more detail here in Full.
 - id: pain-points
   nav: Pain points
   kicker: ''
   title: Pain Points
-  lede: Three gaps, each small on its own, that ==added up to a painful journey==.
+  lede: Three gaps, each small on its own, ==added up to a painful journey==.
   blocks:
   - type: list
     items:
-    - Creating a playlist was a painful task.
+    - Creating a playlist was hard work.
     - There was **no control over auto-generated playlists** (re-arranging videos, branding, etc.).
-    - New users of the console **had to integrate code** to check how a particular layout would look, as there was no visualisation. It consumed a lot of time and effort.
+    - New users of the console **had to integrate code** to check how a particular layout would look, as there was no visualisation. That took a lot of time and effort.
 - id: after-redesign
   nav: After redesign
   kicker: ''
@@ -147,7 +147,7 @@ chapters:
   nav: Visualisation
   kicker: ''
   title: Solving for Visualisation
-  lede: '**Live website/app mockup viewer** in the side drawer, toggle layouts (carousel, grid, bubble) and immediately ==visualise how it renders before deploying== the snippet.'
+  lede: '**Live website/app mockup viewer** in the side drawer, toggle layouts (carousel, grid, bubble) and ==see how it renders before deploying== the snippet.'
   blocks:
   - type: figs
     cols: 1
@@ -162,12 +162,12 @@ chapters:
   nav: Conclusion
   kicker: ''
   title: Conclusion
-  lede: A richer, more visual console that lets admins ship ==without writing or testing any code==.
+  lede: A more visual console. Admins now ship ==without writing or testing any code==.
   blocks:
   - type: figs
     cols: 1
     items:
     - src: img/site/7ZpdVYVohYLH0DWH9YVySMVy0.webp
       alt: A richer, more visual console that lets admins ship without writing or testing any code.
-      caption: A richer, more visual console that lets admins ship without writing or testing any code.
+      caption: A more visual console. Admins now ship without writing or testing any code.
 ---

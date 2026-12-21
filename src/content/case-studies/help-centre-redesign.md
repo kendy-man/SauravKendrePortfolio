@@ -18,10 +18,10 @@ keywords:
 - lovable
 - chatbot
 - navigation
-description: A self-serve knowledge base for a multi-product logistics platform, redesigned around how users actually look for things.
+description: A self-serve knowledge base for a multi-product logistics platform, redesigned around how users look for things.
 kicker: Website design · Enterprise logistics
 title: Help Centre Redesign
-subtitle: A self-serve knowledge base for a multi-product logistics platform, redesigned **around how users actually look for things**.
+subtitle: A self-serve knowledge base for a multi-product logistics platform, redesigned **around how users look for things**.
 readTime:
   skim: 4 min
   full: 6 min
@@ -88,13 +88,13 @@ chapters:
 - id: framing
   nav: Framing
   kicker: The framing
-  title: What this looked like vs. what it actually was
-  lede: On paper this was **a website refresh**. In practice ==it was a wayfinding problem==.
+  title: A website refresh with a wayfinding problem inside
+  lede: On paper this was **a website refresh**. Once I dug in, ==I found a wayfinding problem==.
   blocks:
   - type: text
     paras:
-    - LogiNext is a logistics platform with very different user types living inside the same product. Dispatchers, shippers, drivers, and internal teams all spend hours in the system every day, and all of them sometimes need to look something up. The old Help Centre **treated them as one audience**. Articles for dispatchers sat next to articles for drivers, with no categorisation, no segmentation, and no fast path to the thing you actually came for.
-    - For users who live in the product all day, that friction compounds. **A 30-second lookup that takes 3 minutes**, repeated across thousands of users, ==becomes a real operational cost==.
+    - LogiNext is a logistics platform with very different user types living inside the same product. Dispatchers, shippers, drivers, and internal teams all spend hours in the system every day, and all of them sometimes need to look something up. The old Help Centre **treated them as one audience**. Articles for dispatchers sat next to articles for drivers, with no categorisation, no segmentation, and no fast path to what you came for.
+    - For users who live in the product all day, that friction adds up. **A 30-second lookup that takes 3 minutes**, repeated across thousands of users, ==costs real hours of operations time==.
     full: true
   - type: callout
     body: How do you build one Help Centre for multiple products and multiple audiences, without making any of them feel like an afterthought?
@@ -102,8 +102,8 @@ chapters:
 - id: problem
   nav: Problem
   kicker: The problem
-  title: What was actually breaking
-  lede: 'The old Help Centre had a few specific problems, but they all rolled up to the same thing: ==the page didn''t reflect how users thought about their own work==.'
+  title: What was breaking
+  lede: 'The old Help Centre had a few specific problems, and they all came from one root: ==the page didn''t match how users thought about their own work==.'
   blocks:
   - type: points
     cols: 2
@@ -116,13 +116,13 @@ chapters:
       - Navigation between adjacent topics took unnecessary clicks.
     - title: Headers ate the page
       body:
-      - Excessive vertical space pushed the actual content below the fold.
+      - Oversized headers pushed the content below the fold.
     - title: Static, unloved article pages
       body:
       - Nothing about the layout made reading or scanning easier.
   - type: text
     paras:
-    - None are dramatic on their own. Together they meant **most users gave up on the Help Centre and pinged support** instead, exactly what it existed to prevent.
+    - None are dramatic on their own. Together they meant **most users gave up on the Help Centre and pinged support** instead, which is what the Help Centre exists to prevent.
     full: true
   - type: video
     label: The old Help Centre, walkthrough
@@ -134,18 +134,18 @@ chapters:
   nav: Constraint
   kicker: The constraint
   title: The one rule I couldn't break
-  lede: The article database and backend architecture had to stay as-is. ==I was redesigning the surface, not the system.==
+  lede: The article database and backend architecture had to stay as-is. ==I could redesign the surface and nothing underneath it.==
   blocks:
   - type: text
     paras:
-    - That sounds like a limitation, but it actually clarified the work. This was never going to be a content overhaul. It was **a navigation and presentation problem**. Every design decision had to earn its place by helping users find existing content faster, not by restructuring what that content was.
+    - The limit made the work clearer. I had **a navigation and presentation problem**, and a content overhaul was off the table. Each design decision had to help users find existing content faster.
     full: true
   skimNote: There is more detail here in Full.
 - id: audiences
   nav: Audiences
   kicker: Information architecture
-  title: Start from the audience, not the content
-  lede: The first move was rebuilding the IA ==around who is using the Help Centre, not what articles exist==.
+  title: Start from the audience
+  lede: I started by rebuilding the IA ==around who uses the Help Centre==, instead of around the articles that exist.
   blocks:
   - type: text
     paras:
@@ -174,7 +174,7 @@ chapters:
       - Reserved on day one for a future release
   - type: text
     paras:
-    - Sounds obvious in hindsight, but the old Help Centre never made this split explicit. By putting the product segmentation **on the landing page itself**, a user lands and immediately sees the part of the system they actually work in. The cognitive load of "is this article for me?" **drops to near zero**.
+    - It sounds obvious now, but the old Help Centre never made this split explicit. With the product segmentation **on the landing page itself**, you land and see the part of the system you work in. You stop asking **"is this article for me?"**
     full: true
   - type: figs
     cols: 1
@@ -187,13 +187,13 @@ chapters:
   nav: Process
   kicker: Process
   title: Using AI to compress the stakeholder loop
-  lede: The part of this project I'm most proud of **isn't on the final screen**. ==It's how we got to the final screen.==
+  lede: I'm proudest of **how we got to the final screen**, more than the screen itself.
   blocks:
   - type: text
     paras:
-    - 'A normal wireframing cycle goes: designer drafts in Figma, sends to stakeholders, waits, gets feedback over a few days, iterates, sends again. For a project with CEO and VP-of-Product visibility, **that loop eats weeks**.'
-    - Instead, I used Lovable.app to generate a working preliminary version of the landing page directly, then ran a live working session with stakeholders against that artefact instead of static wireframes. **Edits happened in the room. Decisions happened in the room.** Foundational approval that would normally take a week **happened in 3–4 hours**.
-    - 'This wasn''t AI as a novelty. It was AI used to remove a specific bottleneck in the design process: **the asynchronous feedback gap**. The output was a wireframe everyone had already agreed to, which made the high-fidelity phase dramatically faster because nothing fundamental was still under negotiation.'
+    - 'A normal wireframing cycle goes: designer drafts in Figma, sends to stakeholders, waits, gets feedback over a few days, iterates, sends again. For a project with CEO and VP-of-Product visibility, **that loop takes weeks**.'
+    - Instead, I used Lovable.app to generate a working preliminary version of the landing page directly, then ran a live working session with stakeholders against that artefact instead of static wireframes. **We made edits and decisions in the room.** Foundational approval that would normally take a week **took 3–4 hours**.
+    - 'I used AI to remove one bottleneck in the design process: **the asynchronous feedback gap**. We came out with a wireframe everyone had already agreed to, so the high-fidelity phase went much faster. Nothing fundamental was still under negotiation.'
     full: true
   - type: video
     label: The stakeholder session against a Lovable-built wireframe
@@ -205,7 +205,7 @@ chapters:
   nav: High fidelity
   kicker: High fidelity
   title: Figma, and the calls I made
-  lede: With the wireframe locked, I moved into Figma for the visual layer. This was where the design system came together, and where I made **the calls that would carry across every future Help Centre page**.
+  lede: With the wireframe locked, I moved into Figma for the visual layer. There I built the design system and made **the calls that carry across future Help Centre pages**.
   blocks:
   - type: points
     cols: 2
@@ -213,17 +213,17 @@ chapters:
     - title: Colour, why purple
       body:
       - Modern and technological **without being as overused as blue** in logistics/SaaS. Reads as premium for enterprise buyers. Vibrant enough to anchor an information-dense interface without feeling sterile.
-      - It became the unifying visual element across all five product areas, the segmentation could have visually fragmented the site, **the shared colour ties it back together**.
+      - The segmentation could have split the site visually across five product areas. **The shared purple ties them together.**
       tag: Decision 1
     - title: Typography, Open Sans, with a reason
       body:
-      - Open Sans for primary, Noto Sans as fallback. **Practical, not aesthetic.** LogiNext operates across multiple regions and languages. Open Sans has **broad language coverage**, an open-source licence, and renders cleanly at the small sizes a docs site needs.
+      - Open Sans for primary, Noto Sans as fallback. **I chose it for practical reasons.** LogiNext operates across multiple regions and languages. Open Sans has **broad language coverage**, an open-source licence, and renders cleanly at the small sizes a docs site needs.
       - A flashier display face would have looked nicer in a portfolio screenshot. ==It would have failed users reading docs in Hindi, Arabic, or Spanish.==
       tag: Decision 2
     - title: Handoff, a real design system
       body:
       - Formalised colour, type scale, spacing, and component specs into a Style Guide. Engineering got **a single source of truth** instead of measuring screenshots.
-      - '**A few days upfront. Weeks saved during build.**'
+      - '**It took a few days upfront and saved weeks during build.**'
       tag: Decision 3
 - id: outcome
   nav: Outcome
@@ -234,7 +234,7 @@ chapters:
   - type: text
     paras:
     - QA ran as a full UAT cycle, tracked through JIRA, validating that the build matched the approved design and that usability held up under real article browsing patterns.
-    - 'It''s still early days, so **I''m not going to fabricate impact numbers**. What I can say: the team has ==stopped pointing at the Help Centre as a known weakness==, and the architecture decisions made here are **already being reused** in adjacent product surfaces.'
+    - 'It''s still early, so **I won''t claim impact numbers**. The team has ==stopped pointing at the Help Centre as a known weakness==, and adjacent product surfaces **already reuse its architecture decisions**.'
     full: true
   - type: video
     label: The shipped Help Centre, walkthrough
@@ -250,27 +250,27 @@ chapters:
   - type: points
     cols: 2
     items:
-    - title: Audience segmentation beats content reorganisation when you can't touch the backend
+    - title: When you can't touch the backend, segment by audience
       body:
-      - I couldn't restructure the article database, but I could **restructure how users approach it**. Most of the user-facing improvement came from that single move.
-    - title: AI is most useful when it removes a process bottleneck, not when it adds a feature
+      - I couldn't restructure the article database, but I could **restructure how users approach it**. Most of the user-facing improvement came from that one move.
+    - title: Use AI to remove a process bottleneck
       body:
-      - Using Lovable for stakeholder-facing wireframes compressed a multi-week loop into hours. The design quality didn't come from AI. ==The speed of consensus did.==
+      - Lovable wireframes in front of stakeholders turned a multi-week loop into hours. AI didn't add design quality. ==It sped up agreement.==
     - title: Colour and font choices deserve real reasoning in B2B
       body:
-      - Purple wasn't a vibe. Open Sans wasn't a default. Both have specific jobs in a multilingual, enterprise, docs-heavy product, and being able to explain those jobs out loud is part of being **a designer instead of a stylist**.
+      - I picked purple and Open Sans for specific jobs in a multilingual, enterprise, docs-heavy product. I should be able to **explain those jobs out loud**.
     - title: Design systems pay for themselves at handoff
       body:
-      - Upfront cost of formalising tokens and components looks like overhead. At build time, it's the thing that prevents engineers from **rebuilding a button six different ways**.
+      - Formalising tokens and components looks like overhead upfront. At build time, it stops engineers from **rebuilding a button six different ways**.
 - id: team
   nav: Team
   kicker: Team
-  title: Sole designer, not solo
+  title: Sole designer, with a team
   lede: '**Two Product Managers** ran functional execution. The **Tech Writing team** owned the content side and shaped the information architecture with me.'
   blocks:
   - type: text
     paras:
-    - '**The CEO and VP of Product were direct stakeholders**, which raised the stakes on stakeholder alignment, which is why the synchronous AI wireframing session mattered as much as it did.'
+    - '**The CEO and VP of Product were direct stakeholders**, so alignment carried high stakes. That made the live AI wireframing session matter even more.'
     full: true
   skimNote: There is more detail here in Full.
 ---

@@ -66,7 +66,7 @@ trailer:
     say: I read the numbers before opening Figma. I kept four of seven KPIs, put the riskiest deal first, and used colour only where someone needs to act.
   - label: Result
     head: the result
-    say: I delivered twenty-four boards and a clickable prototype, with every state on laptop and tablet. It is a take-home, so there are no usage numbers.
+    say: I delivered twenty-four boards and a clickable prototype, with all states on laptop and tablet. It is a take-home, so there are no usage numbers.
 chapters:
 - id: glance
   nav: At a glance
@@ -82,11 +82,11 @@ chapters:
     - label: The approach
       tone: accent
       title: Read the numbers first, then cut
-      body: '**Every element had to change a decision.** ==Colour marks only what needs action.=='
+      body: '**Each element had to change a decision.** ==Colour marks only what needs action.=='
     - label: The result
       tone: green
       title: 3 screens asked, 24 boards delivered
-      body: '**Every state, tablet and laptop**, a full foundations sheet and a working prototype.'
+      body: '**All states, on tablet and laptop**, a full foundations sheet and a working prototype.'
 - id: users
   nav: Users
   kicker: Users
@@ -110,7 +110,7 @@ chapters:
       - label: The data
         value: Even if every best-case deal closes, the team ends at 87%, **still $1.11M short**.
       - label: So
-        value: '**His screen leads with the gap, not attainment.** It is about finding new commit.'
+        value: '**His screen leads with the gap, ahead of attainment.** His job is finding new commit.'
 - id: process
   nav: Process
   kicker: Process
@@ -140,7 +140,7 @@ chapters:
   nav: Colour and type
   kicker: Colour and type
   title: Colour only where it changes what someone does next
-  lede: '**A healthy deal is the normal state, so it gets no colour.** That is what lets ==Vertex''s 38 read from across the room==.'
+  lede: '**A healthy deal is the normal state, so it gets no colour.** So ==Vertex''s 38 reads from across the room==.'
   blocks:
   - type: figs
     cols: 3
@@ -222,7 +222,7 @@ chapters:
 - id: deal-preview
   nav: Deal preview
   kicker: Screen 2 · Deal preview
-  title: A panel, because the list is the point
+  title: A panel, so the list stays in view
   lede: 'Priya opens deals in a rhythm: **open, read, close, next**. Daniel drills down and **cannot lose his place**. I tested four patterns against that.'
   blocks:
   - type: figs
@@ -255,7 +255,7 @@ chapters:
   - type: text
     paras:
     - Every deal in Negotiation starts at 75. **Each signal moves it.**
-    title: The why is bigger than the number
+    title: The reasons matter more than the number
   - type: stats
     items:
     - value: '75'
@@ -275,7 +275,7 @@ chapters:
     chain: true
   - type: text
     paras:
-    - 'Every signal says where it came from: **From CRM** for what a person entered, **Inferred** for the product''s reading, with its source.'
+    - 'Each signal says where it came from: **From CRM** for what a person entered, **Inferred** for the product''s reading, with its source.'
     full: true
     title: Designing the AI honestly
   - type: points
@@ -295,17 +295,17 @@ chapters:
       tag: '3'
     full: true
   - type: callout
-    body: The score went down after her correction. ==It is there to be accurate, not kind.==
+    body: The score went down after her correction. ==It aims to be accurate, even when the news is bad.==
   - type: figs
     cols: 2
     items:
     - src: img/site/loremiq/deal-healthy.webp
-      alt: Healthy deal. Northwind at 82 reads calm, not bland.
-      caption: Healthy deal. Northwind at 82 reads calm, not bland.
+      alt: Healthy deal. Northwind at 82 reads calm.
+      caption: Healthy deal. Northwind at 82 reads calm.
       tag: Final
     - src: img/site/loremiq/deal-thin.webp
-      alt: Thin data. Two days old gets "Too early to score" and why, not a guess.
-      caption: Thin data. Two days old gets "Too early to score" and why, not a guess.
+      alt: Thin data. A two-day-old deal gets "Too early to score" and the reason, instead of a guess.
+      caption: Thin data. A two-day-old deal gets "Too early to score" and the reason, instead of a guess.
       tag: Final
   skimNote: There is more detail here in Full.
 - id: forecast
@@ -360,8 +360,8 @@ chapters:
 - id: responsive
   nav: Responsive
   kicker: Responsive
-  title: Restructure, don't scroll
-  lede: Chrome compresses before data does.
+  title: Restructure instead of scrolling
+  lede: The chrome shrinks before the data does.
   blocks:
   - type: figs
     cols: 2
@@ -385,7 +385,7 @@ chapters:
     items:
     - title: Seven KPIs became four
       body:
-      - Each ends in **an answer, not a figure to interpret**.
+      - Each ends in **an answer you don't have to interpret**.
     - title: Priya's first row is her biggest risk
       body:
       - By default, before any filter.
@@ -394,13 +394,13 @@ chapters:
       - The number that decides his Monday call.
     - title: Colour means four things
       body:
-      - '**Red is rare enough to matter.**'
+      - '**Red shows up rarely, so people notice it.**'
     - title: The AI can be wrong in public
       body:
       - Labelled, correctable, and **the score follows the correction**.
     - title: 24 boards and a prototype
       body:
-      - Every state and edge case, clickable from KPI to filtered list to preview.
+      - All states and edge cases, clickable from KPI to filtered list to preview.
   - type: points
     cols: 2
     items:

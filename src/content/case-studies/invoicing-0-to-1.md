@@ -64,7 +64,7 @@ chapters:
     nav: Context
     kicker: Context
     title: "Finance, inside the tool dispatchers already use every day"
-    lede: "Not a separate app. Invoicing sits on top of LogiNext's Dispatcher Web App and builds on the orders and trips already in the system."
+    lede: "Invoicing sits on top of LogiNext's Dispatcher Web App instead of in a separate app, and builds on the orders and trips already in the system."
     skimNote: "In Full: who bills whom."
     blocks:
       - type: cards
@@ -72,7 +72,7 @@ chapters:
         min: 190
         items:
           - { title: "10 days", body: "Backend needed a head start. The client's own timeline was about two months." }
-          - { title: "A new domain", body: "Finance was new to the whole org, not just to me." }
+          - { title: "A new domain", body: "Finance was new to me and to the whole org." }
           - { title: "Bloated PRDs", body: "AI-written PRDs also asked for payments and ledgers." }
           - { title: "Global next", body: "Clients in the US and Singapore were already lined up." }
       - type: flow
@@ -85,7 +85,7 @@ chapters:
         links:
           - { label: "Services bill →", body: "Tax and invoice. IRN is their call." }
           - { label: "Goods bill →", body: "The full chain, required by law." }
-        note: "Two billing relationships on one platform, both starting from data the system already has. That's why invoicing had to sit on top of that data, not next to it."
+        note: "Two billing relationships on one platform, both starting from data the system already has. So invoicing had to sit on top of that data."
 
   - id: insights
     nav: Insights
@@ -96,8 +96,8 @@ chapters:
     blocks:
       - type: cards
         items:
-          - { label: Insight 1, tone: accent, title: "Every document depends on the one before it", body: "If tax is wrong, the invoice, IRN and e-way bill are wrong too. So I designed in dependency order, starting with tax." }
-          - { label: Insight 2, tone: accent, title: "The real work is at the exceptions", body: "Most of it runs on its own. People work in two places: setting things up, and fixing things when they fail." }
+          - { label: Insight 1, tone: accent, title: "Each document depends on the one before it", body: "If tax is wrong, the invoice, IRN and e-way bill are wrong too. So I designed in dependency order, starting with tax." }
+          - { label: Insight 2, tone: accent, title: "People work at the exceptions", body: "Most of it runs on its own. People work in two places: setting things up, and fixing things when they fail." }
           - { label: Insight 3, tone: accent, title: "Two journeys need different things", body: "A goods bill needs the full chain by law. A services bill stops at the invoice, with the IRN optional." }
       - type: journeys
         full: true
@@ -113,13 +113,13 @@ chapters:
             steps:
               - { title: Taxation, body: "The same rules, inherited by every document." }
               - { title: Invoice, body: "Built on the tax lines." }
-              - { title: IRN, body: "The dispatcher decides, so it's a layer, not a step.", optional: true }
-        callout: "**What this changed:** IRN and e-way bills became optional layers on top of the invoice, not steps every dispatcher has to click through."
+              - { title: IRN, body: "The dispatcher decides, so it's an optional layer.", optional: true }
+        callout: "**What this changed:** IRN and e-way bills became optional layers on top of the invoice, so dispatchers don't have to click through them."
 
   - id: scope
     nav: Scope
     kicker: Scope
-    title: "v1 shipped the chain, not the wish list"
+    title: "v1 shipped the chain and left the wish list"
     lede: "My rule for cutting: find the exact goal the user is trying to reach, and the shortest way to get them there. Everything else waits."
     skimNote: "In Full: the scope before and after."
     blocks:
@@ -211,14 +211,14 @@ chapters:
   - id: decisions
     nav: Key decision
     kicker: Key decision
-    title: "A tax rule change can never quietly break invoices"
-    lede: "One wrong rule mis-taxes every invoice after it, so saving a draft wasn't enough. Every change now goes through four stages, and old rules are never overwritten."
+    title: "A tax rule change can't break invoices without warning"
+    lede: "One wrong rule mis-taxes each invoice after it, so a saved draft wasn't enough. Each change now goes through four stages, and the system keeps old rules instead of overwriting them."
     skimNote: "In Full: trade-offs, smaller calls, unhappy paths and heuristics."
     blocks:
       - type: stages
         label: Life of a tax rule change
         items:
-          - { title: Draft, body: "Every change starts here." }
+          - { title: Draft, body: "Each change starts here." }
           - { title: Schedule, body: "Set against an end-dated current rule." }
           - { title: Simulate, body: "Tested on the real engine. No records.", highlight: true }
           - { title: Live, body: "On its start date. History kept." }
@@ -232,14 +232,14 @@ chapters:
             - { kind: decided, title: "A sandbox on the real engine", body: "Nothing is created, so it's safe. Same engine as production, so it's trusted." }
             - { kind: decided, title: "Draft rules on a toggle", body: "A scheduled change is tested against live rules before it publishes." }
             - { kind: decided, title: "Outcome first, detail below", body: "Scan for the answer, then drill into the line that's off." }
-            - { kind: decided, title: "Show the trace, not just the answer", body: "People can't fix what they can't see." }
+            - { kind: decided, title: "Show the trace with the answer", body: "People can't fix what they can't see." }
             - { kind: tradeoff, title: "Dense, and it speaks tax", body: "Built for finance admins. The red gate flags a line that's out of scope." }
       - type: table
         full: true
         title: What each simulator choice costs
         cols: [Choice, Why, Trade-off]
         rows:
-          - [Show the trace, "Each step says what happened and why.", "Dense. Built for finance admins, not occasional users."]
+          - [Show the trace, "Each step says what happened and why.", "Dense, and built for finance admins. Occasional users will find it heavy."]
           - [Sandbox on the real engine, "Safe, and the result can be trusted.", "A separate place to go, so drafts lead users there."]
           - [Draft rules on a toggle, "Test a scheduled change before it publishes.", "One more mode to keep in mind. The toggle sits next to Run."]
           - [Outcome first, "Users scan for the answer, then drill in.", "Totals can look healthy while a line is out of scope. The red gate warns."]
@@ -295,7 +295,7 @@ chapters:
         min: 280
         items:
           - { label: After handoff, title: "Scope moved. The core flows didn't.", body: "The dashboard and payment management were deprioritised, tax rules became label-driven to work outside India, and the UX was lined up with the Dispatcher app. Because the design was built on rules, labels and shared patterns, none of it forced a redesign." }
-          - { label: Still pushing for, tone: accent, title: "An exception control tower", body: "IRN, e-way bills and invoices run on APIs, and when they fail, that is the work. Today users filter each list one module at a time. It didn't make v1. I kept making the case, and it's agreed for the next iteration." }
+          - { label: Still pushing for, tone: accent, title: "An exception control tower", body: "IRN, e-way bills and invoices run on APIs, and handling their failures is the daily work. Today users filter each list one module at a time. It didn't make v1. I kept making the case, and it's agreed for the next iteration." }
 
   - id: reflection
     nav: Reflection
@@ -307,6 +307,6 @@ chapters:
         items:
           - { label: "01", tone: accent, title: "Learn fast, then scope hard", body: "Two days on the domain saved weeks of building the wrong things." }
           - { label: "02", tone: accent, title: "Wireframe on a real system", body: "Realistic wireframes aligned 4 PMs, developers and the VP quickly." }
-          - { label: "03", tone: accent, title: "Design for the exceptions", body: "Automate the everyday. Put the effort where people actually work." }
+          - { label: "03", tone: accent, title: "Design for the exceptions", body: "Automate the everyday. Put the effort where people work." }
           - { label: Next time, tone: amber, title: "Document the wireframes better", body: "Flows built at different times drifted apart, and I had to pull them back.", dashed: true }
 ---

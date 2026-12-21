@@ -10,16 +10,16 @@ format: Case study
 topics: [AI, Design systems]
 chips: []
 keywords: [ai, agent, llm, claude, workflow, design system, nexus, closed world, extraction, prompt, storybook, figma plugin api, production css, crawl, decision record, agent contract, readme, tokens, prd, pilot, slots, proposals]
-description: "AI is fast and confidently wrong in exactly the places a design system exists to prevent. I set it up as a relay: AI reads, extracts and builds; I decide, review and approve; every decision goes back into the system."
+description: "AI works fast and gets things wrong in the places a design system exists to protect. I set it up as a relay: AI reads, extracts and builds; I decide, review and approve; each decision goes back into the system."
 
 kicker: "LogiNext · AI workflow · Case study 2 of 3"
-title: "How I taught AI to build with Nexus, not around it"
-subtitle: "AI is fast and confidently wrong in exactly the places a design system exists to prevent. So I set it up as a relay: AI reads, extracts and builds; I decide, review and approve; and every decision goes back into the system so the next run starts smarter."
+title: "How I taught AI to build with Nexus"
+subtitle: "AI works fast and gets things wrong in the places a design system exists to protect. So I set it up as a relay. AI reads, extracts and builds. I decide, review and approve. Each decision goes back into the system, and the next run starts from it."
 readTime: { skim: "3 min", full: "8 min" }
 stats:
   - { value: "1,450", label: "elements harvested from 115 Storybook stories, 0 errors" }
   - { value: "51", label: "conflicts flagged before anything was built" }
-  - { value: "15", label: "gaps the first pilot surfaced as slots, not inventions" }
+  - { value: "15", label: "gaps the first pilot left as slots instead of inventing parts" }
   - { value: "314", label: "components an agent can call by name" }
 facts:
   - { label: "Role", value: "Product designer" }
@@ -36,26 +36,26 @@ cover:
 hero:
   type: relay
   label: "The relay, from sources to screens"
-  loop: "Every correction and approved component goes back into Nexus"
+  loop: "Corrections and approved components go back into Nexus"
   stations:
-    - { who: ai, tag: "AI", title: "Read the product", body: "Figma file, production CSS, Storybook and the live QA app, read by machine, not by memory." }
-    - { who: ai, tag: "AI", title: "Extract, closed world", body: "Only what's observably there. Every line cites a node. Gaps and conflicts are flagged, never filled." }
+    - { who: ai, tag: "AI", title: "Read the product", body: "Figma file, production CSS, Storybook and the live QA app, read by machine." }
+    - { who: ai, tag: "AI", title: "Extract, closed world", body: "Only what's observably there. Each line cites a node. The agent flags gaps and conflicts and leaves them open." }
     - { who: me, tag: "Me", title: "Decide on record", body: "The run stops for me. My answers become numbered decisions the agent has to obey." }
-    - { who: both, tag: "AI + me", title: "Nexus", body: "Tokens, 314 components, a README contract each, layouts and templates. Written for a reader with no memory." }
+    - { who: both, tag: "AI + me", title: "Nexus", body: "Tokens, 314 components, a README contract each, layouts and templates. Written so a reader with no memory can use it." }
     - { who: ai, tag: "AI", title: "Build from the library", body: "Screens in Figma or on a canvas, from library components only. Missing pieces become slots." }
-    - { who: me, tag: "Me", title: "Review and approve", body: "I correct, approve proposals, and turn every repeated correction into a rule." }
+    - { who: me, tag: "Me", title: "Review and approve", body: "I correct screens, approve proposals, and turn repeated corrections into rules." }
 
 chapters:
   - id: failure
     nav: How AI fails
     kicker: Starting point
     title: "First, I designed against how AI fails"
-    lede: "My early experiments weren't wasted. Each one showed me a specific way an agent goes wrong with a design system, and each fix is now a rule in the workflow."
+    lede: "Each early experiment showed me one way an agent goes wrong with a design system. Each fix is now a rule in the workflow."
     blocks:
       - type: points
         cols: 3
         items:
-          - { tag: "It autocompletes", title: "It invents what \"should\" exist", body: ["It sees a primary button and adds a danger variant. It sees three spacing values and rounds them to a 4pt grid. The output looks plausible and quietly drifts from the product."], foot: "**Fix:** a closed world. If it can't cite a node, it doesn't ship." }
+          - { tag: "It autocompletes", title: "It invents what \"should\" exist", body: ["It sees a primary button and adds a danger variant. It sees three spacing values and rounds them to a 4pt grid. The output looks plausible and drifts away from the product."], foot: "**Fix:** a closed world. If it can't cite a node, it doesn't ship." }
           - { tag: "It searches badly", title: "Runtime lookups are noisy", body: ["In my first PRD-to-Figma chain, the generator searched the library while building. Results came back fuzzy and from the wrong libraries, even with a filter set."], foot: "**Fix:** resolve components before the build, never during it." }
           - { tag: "It hits a straw", title: "Tools cap what they return", body: ["Pulling Storybook values through the browser tool truncated at about 1,500 characters. One Input Field alone blew past it: about 80 round trips just to move the data."], foot: "**Fix:** move data as files. One in-browser harvest, saved as JSON." }
 
@@ -63,7 +63,7 @@ chapters:
     nav: "Rule 1: closed world"
     kicker: Rule 1
     title: "A closed world, where every line has a source"
-    lede: "I wrote the extraction prompt so the agent reverse-engineers the system instead of designing one. Irregularity becomes a flagged conflict, not a rounding error. Absent states are listed as absent, not filled in."
+    lede: "I wrote the extraction prompt so the agent reverse-engineers the system instead of designing one. It flags irregular values as conflicts and lists missing states as missing."
     skimNote: "In Full: the four phases, and the files the first run produced."
     blocks:
       - type: quotes
@@ -92,8 +92,8 @@ chapters:
   - id: sources
     nav: "Rule 2: read the product"
     kicker: Rule 2
-    title: "AI reads the product, not my memory of it"
-    lede: "Each source needed a different technique, and each one caught something the others missed. I chose the technique; the agent did the reading."
+    title: "AI reads the product itself"
+    lede: "Each source needed its own technique and caught something the others missed. I chose the technique; the agent did the reading."
     skimNote: "In Full: the technique behind each source, and what it caught."
     blocks:
       - type: points
@@ -109,12 +109,12 @@ chapters:
     nav: "Rule 3: decide on record"
     kicker: Rule 3
     title: "The agent stops, and I decide on record"
-    lede: "The audit raised questions only a person could answer, like whether the blue was intentional. The agent asked; I answered once; the answer became a numbered decision it reads on every run. My corrections work the same way: said once, they become rules."
+    lede: "The audit raised questions only a person could answer, like whether the blue was intentional. The agent asked, I answered once, and the answer became a numbered decision it reads on each run. My corrections work the same way and become rules."
     skimNote: "In Full: four corrections that became rules."
     blocks:
       - type: cards
         items:
-          - { label: "HD-01", tone: accent, body: "Nexus tokens are authoritative for colour. The Ant blue is residue, so it's removed, not tokenised." }
+          - { label: "HD-01", tone: accent, body: "Nexus tokens are authoritative for colour. The Ant blue is residue, so we removed it instead of tokenising it." }
           - { label: "HD-02", tone: accent, body: "Invoicing builds on antd 5 with radius 0. The record is the only authority for it." }
           - { label: "HD-03", tone: accent, body: "Every detachment was accidental. Re-attach instead of preserving the drift." }
       - type: table
@@ -130,14 +130,14 @@ chapters:
     nav: "Rule 4: no memory"
     kicker: Rule 4
     title: "Write the system for a reader with no memory"
-    lede: "An agent can't look at a Figma file and infer intent. So Nexus ships as files it can read cold: tokens with usage notes, a contract per component, layout rules and template recipes."
+    lede: "An agent can't look at a Figma file and infer intent. So Nexus ships as files it can read cold: tokens with usage notes, a contract for each component, layout rules and template recipes."
     blocks:
       - type: points
         cols: 2
         items:
           - { title: "`tokens.json`", body: ["**Values carry their own rules.** `status-warning-fg` notes its 3.54:1 contrast is below 4.5:1: production value kept, pair with an icon or word.", "142 semantic tokens alias 135 primitives, so an agent never needs to pick a hex value."] }
           - { title: "Table `README.md`", body: ["**Every component has a contract.** What the consumer supplies, the measured production metrics, the tokens, accessibility, and the drift that's still open.", "The README is paraphrased from the description on the Figma component, so designers and agents read the same rules."] }
-          - { title: "`Layouts.md`", body: ["**Layout is written down, not implied.** Spacing isn't tokenised yet, so the real gaps from the templates are recorded as numbers to reuse, not invent.", "Twenty templates act as composition recipes: a new screen starts from one."] }
+          - { title: "`Layouts.md`", body: ["**Layout is written down.** Spacing isn't tokenised yet, so the real gaps from the templates are recorded as numbers to reuse.", "Twenty templates act as composition recipes: a new screen starts from one."] }
           - { title: "`agent-contract.md`", body: ["**The contract is the leash.** It turns \"be careful\" into checkable rules, and it's written so a fresh agent with no memory of the audit can follow it.", "The stop-and-ask rule is why gaps show up as slots instead of made-up components."] }
       - type: list
         full: true
@@ -153,14 +153,14 @@ chapters:
     nav: Real requests
     kicker: In practice
     title: "Ask the agent for something"
-    lede: "These are requests I actually see, and the rule that decides each outcome. When a component exists, the agent places it by name. When it doesn't, I get a slot and a question."
+    lede: "These are requests I see in real work, and the rule that decides each outcome. When a component exists, the agent places it by name. When it doesn't, I get a slot and a question."
     skimNote: "In Full: six requests and what the agent does with each."
     blocks:
       - type: table
         full: true
         cols: [Request, Outcome, What happens]
         rows:
-          - ["\"A primary Save button\"", { chip: "Exact match", tone: accent }, "Button, variant primary. The library has it, so the agent places it by name. It never authors a button."]
+          - ["\"A primary Save button\"", { chip: "Exact match", tone: accent }, "Button, variant primary. The library has it, so the agent places it by name instead of drawing one."]
           - ["\"A notes field on the order form\"", { chip: "Observed prop", tone: accent }, "Input Field, type Multiline. Covered by an observed prop value, with the label rule from the content guide. No new component needed."]
           - ["\"Add an Actions column with Edit and Delete\"", { chip: "Refused by convention", tone: muted }, "The Table README rules out an Actions column. Bulk actions sit in the toolbar and wake up when rows are selected."]
           - ["\"Show order status as a coloured pill in the table\"", { chip: "Refused by record", tone: muted }, "Production has no bounded status pill, so the Tag was removed from Nexus. Table cells use plain text; Badge carries status outside tables."]
@@ -171,7 +171,7 @@ chapters:
     nav: Proof
     kicker: Proof
     title: "Real PRDs, built on the system"
-    lede: "The workflow is only worth something if it holds up on real work. In each of these, the agent built from Nexus components, and I made the calls."
+    lede: "I tested the workflow on real PRDs. In each one, the agent built from Nexus components and I made the calls."
     blocks:
       - type: figs
         cols: 3
@@ -199,7 +199,7 @@ chapters:
     nav: Who does what
     kicker: Outcome
     title: "Who does what now"
-    lede: "The work didn't disappear; it moved. The agent does the reading, the tracing and the production. I spend my time on the decisions that used to get made by accident."
+    lede: "The agent now does the reading, the tracing and the production. I spend my time on the decisions that used to get made by accident."
     skimNote: "In Full: where it still breaks."
     blocks:
       - type: table
@@ -227,9 +227,9 @@ chapters:
       - type: points
         cols: 3
         items:
-          - { title: "Give it less freedom, not more context", body: ["A closed world with a stop point beat every long prompt I wrote before it."] }
+          - { title: "Give it less freedom", body: ["A closed world with a stop point worked better than the long prompts I wrote before it. More context didn't help."] }
           - { title: "Make your opinions files", body: ["Decision records and README rules are what stop plausible-but-wrong output. Tokens alone don't."] }
-          - { title: "Every correction is a rule waiting to be written", body: ["If I said it twice, it belongs in the system, not in my next prompt."] }
+          - { title: "Write repeated corrections down as rules", body: ["If I said it twice, I put it in the system instead of my next prompt."] }
       - type: callout
         body: "Case study 2 of 3. Next: the PRD-to-design plugin that runs this workflow for PMs."
 ---

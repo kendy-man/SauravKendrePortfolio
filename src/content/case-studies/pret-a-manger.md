@@ -84,22 +84,22 @@ chapters:
   nav: Overview
   kicker: ''
   title: Overview
-  lede: Pret A Manger, a prominent coffee chain operating in the UK, France, and the US, offered users the ability to **view the menu and make payments** through their app, with transactions converting into loyalty points.
+  lede: Pret A Manger is a coffee chain in the UK, France, and the US. Its app lets users **view the menu and pay**, and each transaction turns into loyalty points.
   blocks:
   - type: text
     paras:
-    - At Jio, we engaged in discussions with Pret to extend and enhance their loyalty program as part of their **expansion into the Indian market**, where they partnered with us to grow their presence.
+    - Pret partnered with Jio for its **expansion into India**, and we worked with them to extend their loyalty program for this market.
     full: true
   skimNote: There is more detail here in Full.
 - id: approach
   nav: Approach
   kicker: ''
   title: Approach
-  lede: Initially, during our interactions, we were introduced to the culture and methodology employed in the Pret loyalty app.
+  lede: In our first meetings, Pret walked us through the culture and method behind their loyalty app.
   blocks:
   - type: text
     paras:
-    - Our design team (myself, Anjan, and Sanskruti) carried out **preliminary research** and set benchmarks to evaluate how we could roll out the Pret Loyalty program in India.
+    - Our design team (Anjan, Sanskruti and I) ran **preliminary research** and set benchmarks for rolling out the Pret Loyalty program in India.
     full: true
   skimNote: There is more detail here in Full.
 - id: pret-uk
@@ -113,16 +113,16 @@ chapters:
     items:
     - src: img/site/WUHnvqI7YS5J9yWuVXRuMii2Dso.webp
       alt: App snippets from Pret UK, limited to menu viewing, with no in-app ordering. The menu restricts users to specific categories rather than a universal discovery experience.
-      caption: App snippets from Pret UK, limited to menu viewing, with no in-app ordering. The menu restricts users to specific categories rather than a universal discovery experience.
+      caption: App snippets from Pret UK, limited to menu viewing, with no in-app ordering. The menu keeps users inside set categories, with no way to browse across them.
 - id: benchmarking
   nav: Benchmarking
   kicker: ''
   title: Initial Research and Benchmarking
-  lede: We held the belief that ==a basic menu and payment system won't suffice== in this scenario. Given that we already have a **highly efficient and resilient UPI system** in India, shifting to app-based payment is a challenge, we felt obligated to offer something extra.
+  lede: We believed ==a basic menu and payment system wouldn't be enough== here. India already has **a fast, reliable UPI system**, so moving people to paying in an app is hard. Pret had to offer something extra.
   blocks:
   - type: text
     paras:
-    - This led us to study Indian apps that incorporate loyalty programs, such as **Domino's, McD, Starbucks, and Third Wave Coffee**.
+    - So we studied Indian apps with loyalty programs, such as **Domino's, McD, Starbucks, and Third Wave Coffee**.
     full: true
   - type: figs
     cols: 1
@@ -134,22 +134,22 @@ chapters:
   nav: Ideation
   kicker: ''
   title: Initial Ideations and Proposals
-  lede: We began with initial ideation, outlining project approach, defining potential deliverables, and identifying supporting evidence and theoretical frameworks.
+  lede: We started by outlining the approach, defining possible deliverables, and gathering evidence and frameworks to back them.
   blocks:
   - type: text
     paras:
-    - Collaborative brainstorming established a strategic direction **aligning our goals with Pret's business objectives**.
+    - In joint brainstorming, we set a direction that **lined up our goals with Pret's business objectives**.
     full: true
   skimNote: There is more detail here in Full.
 - id: findings
   nav: Findings
   kicker: ''
   title: Initial Findings
-  lede: Competitors like Domino's, Starbucks, and Third Wave Coffee, alongside indirect players such as Zomato and Swiggy, all offered **robust order-placement experiences with seamless customization** and well-established delivery infrastructure.
+  lede: Competitors like Domino's, Starbucks, and Third Wave Coffee, alongside indirect players such as Zomato and Swiggy, all offered **solid ordering with easy customisation** and established delivery networks.
   blocks:
   - type: text
     paras:
-    - Pret needed to align with these standards. Through structured proposals and market-potential data, ==we convinced stakeholders to embrace expanding the app's functionality beyond menu viewing==.
+    - Pret needed to meet that bar. With structured proposals and market data, ==we convinced stakeholders to take the app beyond menu viewing==.
     full: true
   skimNote: There is more detail here in Full.
 - id: final-screens
@@ -173,20 +173,20 @@ chapters:
   nav: Challenges
   kicker: ''
   title: Design Challenges Faced
-  lede: ==Customisation handling was the hard part.==
+  lede: ==Customisation took the most work.==
   blocks:
   - type: points
     cols: 3
     items:
     - title: Benchmarking Data
       body:
-      - Conducted benchmarking for Domino's, Starbucks, Third Wave Coffee, Zomato, and Swiggy to understand customization handling.
+      - We benchmarked Domino's, Starbucks, Third Wave Coffee, Zomato, and Swiggy to see how they handle customisation.
     - title: Challenges
       body:
-      - Observed that parts of the UX were compromised, especially with repetitive customizations, **key elements hidden inside CTAs** or displayed in fonts/layouts that were not user-friendly.
+      - Parts of their UX fell short, especially for repeated customisations. Some hid **key elements inside CTAs**, and some set them in hard-to-read fonts and layouts.
     - title: Solutions
       body:
-      - Maintained consistent layout for customization options with sufficient space and legible font sizes. Implemented **a prominent, sticky CTA** (confirm button) immediately upon any changes being made.
+      - We kept one layout for customisation options, with enough space and legible font sizes. **A sticky confirm button** appears as soon as the user changes anything.
   - type: figs
     cols: 1
     items:
@@ -211,5 +211,5 @@ chapters:
       alt: ''
   - type: text
     paras:
-    - This project is **currently a work in progress**. While the detailed screens for the loyalty program are yet to be developed, we have already **mapped out the overall user flow**. The business team is actively defining deliverables and crafting user stories. Once finalized, we will move forward with designing the specific interfaces, ensuring the visual experience aligns with both business strategy and user expectations.
+    - This project is **a work in progress**. We haven't designed the loyalty screens yet, but we have **mapped the overall user flow**. The business team is defining deliverables and writing user stories. Once they finish, we'll design the screens to fit both the business strategy and what users expect.
 ---

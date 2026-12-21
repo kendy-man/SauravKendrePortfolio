@@ -18,7 +18,7 @@ title: "One toolbar for every table"
 subtitle: "I found this problem as a new joiner, hunting for actions during UAT. Row actions hid in a menu at the end of each row. I moved them into one toolbar above the table, tested it with other new joiners, and built it once for every list view in the product."
 readTime: { skim: "2 min", full: "5 min" }
 stats:
-  - { value: "10+", label: "actions per row, pulled out of hiding" }
+  - { value: "10+", label: "actions per row, moved out of a hidden menu" }
   - { value: "4 to 40", label: "columns, one pattern for all of them" }
   - { value: "5", label: "wireframe directions, tested with new joiners" }
   - { value: "1 click", label: "back to the old view, any time" }
@@ -40,20 +40,20 @@ chapters:
     blocks:
       - type: text
         paras:
-          - "Every action was tucked away somewhere, and finding it took far longer than it should have. Most of my time went into discovery, not into the test itself."
+          - "Each action was tucked away somewhere, and finding it took far too long. I spent more time looking for actions than running the test."
           - "**It felt like a problem I could solve.** So I noted it down, to come back and test when I had time."
 
   - id: problem
     nav: The problem
     kicker: The problem
-    title: "The work was in the tables. The actions were hidden."
-    lede: "When I had some spare time, I went back and analysed the current UI properly. Four problems stood out, and they were worth my spare time."
+    title: "Ops work happens in tables, and the actions were hidden"
+    lede: "When I had some spare time, I went back and analysed the current UI properly. Four problems stood out."
     skimNote: "In Full: the four heuristics it failed, and why tables came first."
     blocks:
       - type: points
         cols: 2
         items:
-          - { title: "Invisible", body: ["Every action sat behind an icon at the end of the row. You only found them by opening it."] }
+          - { title: "Invisible", body: ["Each action sat behind an icon at the end of the row. You found them only by opening it."] }
           - { title: "One row at a time", body: ["Most ops jobs are batch jobs: assign 40 orders, notify 12 riders."] }
           - { title: "In the way", body: ["The actions column had to be pinned on wide tables, eating space from the data."] }
           - { title: "Long and nested", body: ["10+ items in one list, with sub-menus under Mark as and Notify."] }
@@ -70,7 +70,7 @@ chapters:
           - "**Minimise cognitive load.** A long, nested list to read through on every click, and a pinned column taking space from the data."
       - type: callout
         full: true
-        body: "**Why tables.** Tables are where ops teams spend most of their shift, so small friction there adds up every day. And every new feature added another item to the row menu. Left alone, it would only get worse."
+        body: "**Why tables.** Tables are where ops teams spend most of their shift, so small friction there adds up each day. Each new feature also added an item to the row menu, so the list kept growing."
       - type: figs
         items:
           - { src: img/table-toolbar/02-before-row-menus.webp, alt: "Before: one menu per row, 10+ actions, some nested.", caption: "Before: one menu per row, 10+ actions, some nested." }
@@ -78,8 +78,8 @@ chapters:
   - id: approach
     nav: The approach
     kicker: The approach
-    title: "Sort every action by what it touches"
-    skimNote: "In Full: why scope, not the menu, was the real fix."
+    title: "Sort actions by what they touch"
+    skimNote: "In Full: why sorting by scope fixed it."
     blocks:
       - type: timeline
         steps:
@@ -89,13 +89,13 @@ chapters:
           - { title: "One rule", body: "Actions always stay visible. What you select decides what's clickable." }
       - type: callout
         full: true
-        body: "**Why this approach.** The real mess wasn't the menu. It was that record actions had no home of their own, so they got crammed into every row. Sorting by scope gave each kind of action a natural place. Ranking by usage, not by the order features were built, put the everyday actions in front. And one availability rule made the toolbar predictable on every table."
+        body: "**Why this approach.** Record actions had no home of their own, so they got crammed into each row. Sorting by scope gave each kind of action a place. Ranking by usage instead of build order put the everyday actions in front. One availability rule made the toolbar behave the same on each table."
 
   - id: wireframes
     nav: Wireframes
     kicker: Wireframes
     title: "Five directions to put in front of people"
-    lede: "I created five directions to give actions a home. Four were dropped. Here is the catch in each."
+    lede: "I created five directions to give actions a home and dropped four. Each had a catch."
     blocks:
       - type: figs
         cols: 2
@@ -121,7 +121,7 @@ chapters:
           - { title: "Errors", body: "The mistakes they made on the way." }
       - type: text
         paras:
-          - "**The data picked the design.** Based on it, I finalised direction E. It kept D's idea that selection deserves its own space, without taking anything away to make room. The new design felt easier, and friendlier to bulk and repeated actions on a table."
+          - "**I let the data pick.** I finalised direction E. It kept D's idea that selection deserves its own space, without taking anything away to make room. The new design felt easier, and friendlier to bulk and repeated actions on a table."
           - "Then I **validated it with the account managers** before it went into the product."
       - type: figs
         items:
@@ -142,7 +142,7 @@ chapters:
           - { title: "Left: row actions", body: ["Directly above the checkboxes that feed them. Frequent ones in front."] }
           - { title: "Right: table tools", body: ["Paging, export, filters, columns. Next to the pager they belong with."] }
           - { title: "Middle: the count", body: ["You know how many records your next click will touch."] }
-          - { title: "Faded, not hidden", body: ["Unavailable actions dim instead of disappearing, so the layout never jumps and fast users can work by position."] }
+          - { title: "Dimmed when unavailable", body: ["Unavailable actions dim instead of disappearing, so the layout never jumps and fast users can work by position."] }
       - type: callout
         full: true
         body: "**Why this layout.** Position tells you scope before you read a label: anything on the left acts on your selection, anything on the right acts on the whole table. Putting the count between them answers the riskiest question, \"how many records will this touch?\", right before you click."
@@ -153,8 +153,8 @@ chapters:
   - id: rollout
     nav: Rollout
     kicker: Rollout
-    title: "A switch, not a swap"
-    lede: "Nobody had their tables changed under them. The new view shipped behind a switch, so people could move over when they were ready."
+    title: "Shipped behind a switch"
+    lede: "We didn't change anyone's tables under them. The new view shipped behind a switch, so people could move over when they were ready."
     blocks:
       - type: timeline
         steps:
@@ -169,7 +169,7 @@ chapters:
     nav: Why it holds up
     kicker: Why it holds up
     title: "Six principles, on every table"
-    lede: "Different data, same toolbar. These are what make it feel the same everywhere."
+    lede: "Different data, same toolbar. These six keep it consistent."
     blocks:
       - type: panel
         metrics: []

@@ -15,11 +15,11 @@ keywords:
 - monitoring
 - exceptions
 - operations
-description: A screen teams keep open all day, built around exceptions so problems surface before anyone goes looking.
+description: A screen teams keep open all day. It leads with exceptions, so people see problems before they go looking.
 placeholder: true
 kicker: Product case study · B2B SaaS · LogiNext
 title: Control Tower dashboard
-subtitle: A screen teams keep open all day, built around exceptions so problems surface before anyone goes looking.
+subtitle: A screen teams keep open all day. It leads with exceptions, so people see problems before they go looking.
 stats: []
 facts:
 - label: Company

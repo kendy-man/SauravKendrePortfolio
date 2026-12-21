@@ -61,13 +61,13 @@ trailer:
     say: At LogiNext, rate charts set the price of every shipment. The estimates that came out of them were read-only.
   - label: Problem
     head: the problem
-    say: So every correction became a Slack thread, and dispatchers started editing the rate charts themselves to push one change through.
+    say: So each correction turned into a Slack thread, and dispatchers started editing the rate charts themselves to push one change through.
   - label: My part
     head: my part
     say: I was the sole designer, over two sprints, with the VP of Product, two PMs and engineering.
   - label: What I did
     head: what I did
-    say: I interviewed dispatchers and shipper ops managers, then designed one popup. You edit only the safe fields, see the math on every row, and every change is logged.
+    say: I interviewed dispatchers and shipper ops managers, then designed one popup. You edit only the safe fields, you see the math on each row, and the system logs each change.
   - label: Result
     head: the result
     say: Tested on twelve accounts, then shipped to everyone. Revising an estimate went from forty-two minutes to eleven, and rate-chart edits went to zero.
@@ -81,22 +81,22 @@ chapters:
     items:
     - label: The problem
       tone: red
-      body: Estimates were **read-only**. Every correction became a Slack thread, and Dispatchers started ==editing the rate charts, the source of truth==, to push one-off changes through.
+      body: Estimates were **read-only**. Each correction turned into a Slack thread, and Dispatchers started ==editing the rate charts, the source of truth==, to push one-off changes through.
     - label: What I did
       tone: accent
-      body: 'Designed **one popup** where a correction can live: **inline edits on the safe fields only**, the math visible on every row, Draft and Final states, and an automatic audit log.'
+      body: 'Designed **one popup** where a correction can live: **inline edits on the safe fields only**, the math visible on each row, Draft and Final states, and an automatic audit log.'
     - label: The result
       tone: green
       body: Tested on **12 accounts against 12 matched accounts** for three weeks, then shipped to everyone. ==Rate-chart edits went from 18 a week to zero== and stayed there.
 - id: framing
   nav: Framing
   kicker: The framing
-  title: What this looked like vs. what it actually was
-  lede: 'At first glance, this was a feature request: **let users edit the cost estimate**. Once I started looking at the system, it was ==a much harder problem than that==.'
+  title: A feature request with a system behind it
+  lede: 'The ticket asked for one thing: **let users edit the cost estimate**. Once I looked at the system behind the number, I found ==a much harder problem==.'
   blocks:
   - type: text
     paras:
-    - Estimates were generated automatically from rate charts that Dispatchers configured during onboarding. Those rate charts were **the source of truth for the entire business**. The minute we made a number on screen editable, we risked one of two things going wrong. A user could **accidentally rewrite the pricing logic** of the company. Or the UI could be **locked down so tightly** that editing was technically possible but practically useless.
+    - Estimates were generated automatically from rate charts that Dispatchers configured during onboarding. Those rate charts were **the source of truth for the business**. Once we made a number on screen editable, we risked one of two failures. A user could **accidentally rewrite the company's pricing logic**. Or we could **lock the UI down so tightly** that nobody could use the edit.
     full: true
   - type: callout
     body: How do you give users meaningful control over a number without giving them control over the system that produced it?
@@ -109,8 +109,8 @@ chapters:
   blocks:
   - type: text
     paras:
-    - Small sample, sharp signal. I wasn't testing a design. I was trying to hear where the read-only estimate hurt in their day.
-    - Each session had three questions. Walk me through the last time an estimate was wrong. What did you do to fix it? What did you wish had been there instead? I took notes, recorded with permission, and stayed away from leading follow-ups. The themes clustered fast.
+    - It was a small sample. I wanted to hear where the read-only estimate hurt in their day, before I had a design to test.
+    - Each session had three questions. Walk me through the last time an estimate was wrong. What did you do to fix it? What did you wish had been there instead? I took notes, recorded with permission, and avoided leading follow-ups. The same themes came up again and again.
     full: true
   - type: quotes
     items:
@@ -128,14 +128,14 @@ chapters:
       note: The absence of a system audit trail forces users to invent one.
   - type: text
     paras:
-    - 'Five conversations produced four insights I hadn''t come in with. The most important one: the fix wasn''t "make the estimate editable." It was ==to build a legitimate place for a correction to live==, with the math, the audit trail, and the two-party handshake all in one surface.'
+    - 'I came out of five conversations with four insights I hadn''t walked in with. The biggest: users needed ==a legitimate place for a correction to live==, with the math, the audit trail, and the two-party handshake on one surface. An editable number alone wouldn''t give them that.'
     full: true
   skimNote: There is more detail here in Full.
 - id: personas
   nav: Personas
   kicker: Personas
   title: Two people on either side of the same number
-  lede: I don't build personas as posters. For me they're **compression**. Five interviews plus product analytics folded into **two archetypes** I could design against without checking notes.
+  lede: I use personas to **compress** research. I folded five interviews and product analytics into **two archetypes** I could design against without checking notes.
   blocks:
   - type: people
     items:
@@ -162,12 +162,12 @@ chapters:
       - label: Goals
         items:
         - Understand why an estimate is what it is, without a call
-        - Propose a correction with evidence, not a paragraph
+        - Propose a correction with evidence instead of a paragraph
         - Have a paper trail for finance without inventing one
       - label: Frustrations
         items:
         - Estimates are opaque, with no visible math
-        - Corrections happen over Slack and email, not in the product
+        - Corrections happen over Slack and email, outside the product
         - No sense of what's a firm price vs. a working draft
       foot: Sees the breakdown. Proposes a change inline. Dispatcher confirms.
       footLabel: What success looks like
@@ -176,15 +176,15 @@ chapters:
 - id: problem
   nav: Problem
   kicker: The problem
-  title: What was actually breaking
+  title: What was breaking
   lede: Before the redesign, estimates were **read-only**. Any correction, whether it was a wrong weight, a missed discount, or a one-off surcharge, kicked off **a chain of Slack messages, tickets, and manual recalculations** between Shippers and Dispatchers.
   blocks:
   - type: text
     paras:
-    - The worse problem was downstream. Dispatchers had started ==editing the rate charts themselves== to push through one-off changes. They were **polluting the source of truth** to solve a single transaction, because that was the only place in the product where the edit could happen.
+    - Downstream, it got worse. Dispatchers had started ==editing the rate charts themselves== to push through one-off changes. They were **polluting the source of truth** to solve a single transaction, because that was the only place in the product where the edit could happen.
     full: true
   - type: callout
-    body: The symptoms looked operational. The cause was a missing surface in the UI.
+    body: The symptoms looked operational, but they traced back to a missing surface in the UI.
   - type: video
     label: Problem walkthrough
     href: https://www.youtube.com/watch?v=s38nu1TmJ3E
@@ -199,7 +199,7 @@ chapters:
   blocks:
   - type: text
     paras:
-    - I wasn't looking for inspiration. I was looking for the specific point at which each of them broke.
+    - I looked for the point where each of them broke.
     full: true
   - type: table
     cols:
@@ -238,18 +238,18 @@ chapters:
       - ✓
       - ✓
       - ◐
-      - The mental model users already have. Zero guardrails.
+      - The mental model users already have, with no guardrails.
     full: true
   - type: text
     paras:
-    - '**Nothing in freight combined** inline edit + visible math + audit trail + two-party review. Stripe Billing came closest, but Stripe is built for a single owner of the price. Freight has two. ==That gap became the design brief.=='
+    - '**Nothing in freight combined** inline edit + visible math + audit trail + two-party review. Stripe Billing came closest, but Stripe assumes a single owner of the price, and freight has two. ==I made that gap the design brief.=='
     full: true
   skimNote: There is more detail here in Full.
 - id: journey
   nav: Journey
   kicker: User journey
   title: Before and after, the same correction
-  lede: I mapped the correction journey twice. Once as it existed, once as I wanted it to feel. Same user, same problem, **different amount of friction** between them and the fix.
+  lede: I mapped the correction journey twice, once as it existed and once as I wanted it to work. Same user and same problem, with **far less friction** between them and the fix.
   blocks:
   - type: steps
     items:
@@ -289,7 +289,7 @@ chapters:
     foot: 'Time to resolution: **Under 3 minutes**. Rate chart untouched.'
     tone: after
   - type: callout
-    body: Cutting six steps to three wasn't the win. ==Cutting three tools to one surface was.== Every tool switch is where context (and trust) leaks out of the workflow.
+    body: Going from six steps to three helped, but ==going from three tools to one surface mattered more==. Each tool switch lost context, and some trust, along the way.
 - id: constraints
   nav: Constraints
   kicker: Constraints
@@ -304,32 +304,32 @@ chapters:
     - - Rate charts to stay immutable
       - To override numbers when reality doesn't match the chart
     - - An audit trail for every change
-      - Speed. Edits in seconds, not forms.
+      - Speed. Edits in seconds, without a form.
     - - Math consistency across slabs
       - A screen simple enough to read at a glance
     full: true
   - type: text
     paras:
-    - Most pricing tools I benchmarked **solved one side of this and broke the other**. ==The interesting design work was in the middle.==
+    - Most pricing tools I benchmarked **solved one side of this and broke the other**. ==I had to design for both columns at once.==
     full: true
   skimNote: There is more detail here in Full.
 - id: mental-models
   nav: Mental models
   kicker: Mental models
   title: Two metaphors that did most of the work
-  lede: Before pixels, I went looking for metaphors that already lived in users' heads. Two of them ended up **shaping almost every layout decision**.
+  lede: Before pixels, I looked for metaphors users already had. Two of them **shaped most of the layout decisions**.
   blocks:
   - type: points
     cols: 2
     items:
     - title: Excel, for the logic
       body:
-      - Dispatchers already think in spreadsheets. Rows, columns, totals, overrides. Excel works because **every cell has a visible reason** for the number it shows.
-      - I borrowed that contract. ==Every number on screen should be traceable== to a rule or an explicit override. No magic. No silent recalculations.
+      - Dispatchers already think in spreadsheets. Rows, columns, totals, overrides. Excel works because **each cell has a visible reason** for the number it shows.
+      - I borrowed that contract. ==Each number on screen traces back== to a rule or an explicit override, and nothing recalculates without showing it.
       tag: Model 1
     - title: City planning, for the density
       body:
-      - 'The estimate packed wildly different row types onto one surface. So I planned the table **the way you''d zone a city block**:'
+      - 'The estimate packed very different row types onto one surface. So I planned the table **the way you''d zone a city block**:'
       - 'Low-density: flat fees, basic surcharges'
       - 'Medium-density: discounts with conditions'
       - 'High-density: slab pricing with internal structure'
@@ -342,14 +342,14 @@ chapters:
       caption: 'Design framework: the density system mapped to row types.'
   - type: text
     paras:
-    - This wasn't decoration. A Dispatcher scanning the estimate could **feel the weight of each line before reading it**. Simple lines looked simple. Complex lines announced their complexity upfront.
+    - A Dispatcher scanning the estimate could **judge the weight of each line before reading it**. Simple lines looked simple, and complex lines showed their structure upfront.
     full: true
   skimNote: There is more detail here in Full.
 - id: system-map
   nav: System map
   kicker: Information architecture
   title: Mapping the system in Figma before touching a screen
-  lede: The estimate isn't a screen. It's ==the visible tip of a system== that starts with rate charts and should end in an audit log.
+  lede: The estimate is ==the visible tip of a system== that starts with rate charts and should end in an audit log.
   blocks:
   - type: figs
     cols: 1
@@ -359,20 +359,20 @@ chapters:
       caption: The system map. The popup can write scoped overrides and nothing else. The rate chart stays read-only from this surface.
   - type: text
     paras:
-    - The estimate isn't a screen. It's the visible tip of a system that starts with rate charts, moves through the estimation engine, lands on the Shipper's screen, and (should) end in an audit log. I mapped that whole chain in Figma before I designed the popup, so the edit surface knew what it was allowed to touch.
-    - The diagram lived on the first Figma page. Every design decision after it had to be reconcilable with the map. When engineering asked "can the popup update the rate chart in edge case X?" the answer was already visible. **No, that arrow doesn't exist.**
+    - The system starts with rate charts, moves through the estimation engine, lands on the Shipper's screen, and (should) end in an audit log. I mapped that whole chain in Figma before I designed the popup, so the edit surface knew what it was allowed to touch.
+    - The diagram lived on the first Figma page, and each later design decision had to agree with it. When engineering asked "can the popup update the rate chart in edge case X?" they could see the answer on the map. **No, that arrow doesn't exist.**
     full: true
   skimNote: There is more detail here in Full.
 - id: wireframes
   nav: Wireframes
   kicker: Wireframes
   title: Wireframing in Figma Make AI, once I knew what to build
-  lede: Wireframing **didn't start on day one**. By the time I opened Figma Make AI it was already **the tail end of Sprint 1**.
+  lede: I opened Figma Make AI at **the tail end of Sprint 1**, after the research.
   blocks:
   - type: text
     paras:
     - The interviews were done, the competitor audit was written up, the system map was on the wall. I knew what the surface had to do. What I didn't know yet was what shape it should take.
-    - Figma Make let me prompt structure instead of drawing it. In an afternoon I had **four candidate layouts** on screen, each loaded with **real production numbers** pulled from a live account (no lorem-ipsum, no placeholder slabs). The point wasn't speed for its own sake. It was to let **the hard rows**, the slab pricing with a discount stacked on top, collide with the layout ==before I fell in love with any of them==.
+    - Figma Make let me prompt structure instead of drawing it. In an afternoon I had **four candidate layouts** on screen, each loaded with **real production numbers** pulled from a live account (no lorem-ipsum, no placeholder slabs). I wanted **the hard rows**, the slab pricing with a discount stacked on top, to collide with each layout ==before I fell in love with one==.
     full: true
   - type: figs
     cols: 1
@@ -391,7 +391,7 @@ chapters:
       caption: 'Wireframe v4: the final structure. Slab handled inline with clear override slots.'
   - type: text
     paras:
-    - I walked a Dispatcher and a PM through v2 and v3 over a screen share on the last day of Sprint 1. The "where does the discount go?" **hesitation on v2 killed it** before I sunk time into visual polish. Sprint 2 was where the surviving structure got pressure-tested with engineering and the edge cases nobody wanted to name.
+    - I walked a Dispatcher and a PM through v2 and v3 over a screen share on the last day of Sprint 1. Their **hesitation over "where does the discount go?"** ruled out v2 before I sank time into visual polish. In Sprint 2, I pressure-tested the surviving structure with engineering and the edge cases nobody wanted to name.
     full: true
   skimNote: There is more detail here in Full.
 - id: decisions
@@ -402,16 +402,16 @@ chapters:
   - type: points
     cols: 2
     items:
-    - title: A popup, not a full edit page
+    - title: A popup instead of a full edit page
       body:
-      - A full page gave more room but **broke the user's mental thread**. The popup keeps the original estimate visible behind it, so editing feels like ==an overlay on reality, not a detour==.
+      - A full page gave more room but **broke the user's train of thought**. The popup keeps the original estimate visible behind it, so ==editing happens on top of the real numbers==.
     - title: Progressive disclosure
       body:
-      - Showing every editable field by default signalled "everything is up for grabs." The default is read-only and calm; a single Edit CTA unlocks the table. **Control is available, not assumed.**
+      - Showing all editable fields by default signalled "everything is up for grabs." The default is read-only and calm; a single Edit CTA unlocks the table, so **users opt in to control**.
     - title: Draft and Final as two states
       body:
       - Stakeholders pushed for one Save button. **I pushed back**, because real revisions are rarely one-shot. Splitting Draft and Final gave the workflow a place to pause without committing.
-    - title: Helper text per row, not a legend
+    - title: Helper text per row instead of a legend
       body:
       - A top legend would have been cleaner but forced a context switch each time a number confused the user. Inline helper text is denser, but **removes the lookup**.
 - id: outcome
@@ -423,7 +423,7 @@ chapters:
   - type: text
     paras:
     - A live cost summary at the bottom that updates as edits happen, so ==the consequence of any change is visible before it's saved==.
-    - The Dispatcher still has final say on their side. The Shipper proposes, the Dispatcher confirms or adjusts. **Asymmetric control, made visible in the layout.**
+    - The Dispatcher still has final say. The Shipper proposes, and the Dispatcher confirms or adjusts. **The layout shows who controls what.**
     full: true
   - type: figs
     cols: 1
@@ -443,7 +443,7 @@ chapters:
 - id: a-b-test
   nav: A/B test
   kicker: A/b testing
-  title: How we knew it was actually better
+  title: How we knew it was better
   lede: Enterprise logistics **doesn't get clean 50/50 traffic splits**. The accounts are too few and too different.
   blocks:
   - type: text
@@ -485,13 +485,13 @@ chapters:
       - 'Time-on-task, edit accuracy, ticket volume, and the one everyone forgets: **rate-chart pollution rate**.'
     - title: What we didn't
       body:
-      - CSAT surveys. Three weeks was too short. We went back for qualitative in week 5.
+      - CSAT surveys. Three weeks was too short, so we went back for qualitative feedback in week 5.
     - title: What surprised us
       body:
       - Dispatchers using the popup started sending fewer Slack messages to each other. **The audit log became the shared reference.**
   - type: text
     paras:
-    - 'The variant shipped to 100% of accounts after week 3. The rate-chart-edits-per-week number ==stayed at zero==. That was the strongest signal the design had done its actual job: it gave a one-off correction a place to live that wasn''t the source of truth.'
+    - 'The variant shipped to 100% of accounts after week 3, and rate-chart edits per week ==stayed at zero==. That told us the design did its job: one-off corrections had a place to live outside the source of truth.'
     full: true
   skimNote: There is more detail here in Full.
 - id: process
@@ -503,7 +503,7 @@ chapters:
   - type: text
     paras:
     - Week two was mapping. I put the whole system on a Figma page (rate charts, estimation engine, the missing edit surface, the audit log) so the team could argue about the same picture. Only after the map settled did I open Figma Make AI and start wireframing, on the last few days of the sprint, with real production numbers loaded straight into the frames.
-    - Sprint 2 was **for pressure**. Interactive prototype in Figma, walkthroughs with engineering, edge cases dragged out of the audit-log and rate-chart integration paths, then the cohorted rollout. I iterated **in front of PMs and engineers** rather than behind closed doors. Faster loop, fewer surprises at handoff.
+    - Sprint 2 was **for pressure-testing**. Interactive prototype in Figma, walkthroughs with engineering, edge cases dragged out of the audit-log and rate-chart integration paths, then the cohorted rollout. I iterated **in front of PMs and engineers**, which shortened the loop and cut surprises at handoff.
     full: true
   skimNote: There is more detail here in Full.
 - id: impact
@@ -529,13 +529,13 @@ chapters:
       - The system owns the math, the user owns the inputs
     - - Rate-chart pollution
       - '**Eliminated**'
-      - One-offs finally had a legitimate place to live
+      - One-offs had a legitimate place to live
     - - Cross-platform consistency
       - '**Reused on mobile**'
       - The density framework scales without redesign
   - type: text
     paras:
-    - ==The pattern is now the default== for any future cost-editing surface in the product.
+    - ==The team now uses this pattern by default== for new cost-editing surfaces in the product.
     full: true
   skimNote: There is more detail here in Full.
 - id: takeaways
@@ -548,16 +548,16 @@ chapters:
     items:
     - title: Density is a design material
       body:
-      - Row height and structure as a designed dimension, not a side effect of content, was **the single most useful decision** in the project.
-    - title: Transparency isn't a feature you bolt on
+      - Treating row height and structure as something to design was **the most useful decision** in the project.
+    - title: Build transparency in from the start
       body:
-      - It's **the system being honest by default**. Every number having a visible reason was the thing that made editing safe to allow at all.
+      - Giving **each number a visible reason** is what made editing safe to allow.
     - title: Metaphors beat rules when the problem is unfamiliar
       body:
-      - '"Like Excel" and "like city planning" moved the team faster than any spec section. People need **a shared picture to argue against**.'
+      - '"Like Excel" and "like city planning" moved the team faster than any spec section. The team needed **a shared picture to argue against**.'
     - title: Friction can be a design choice
       body:
       - Making Edit a deliberate CTA instead of an always-on affordance was friction I added on purpose. The cost of an accidental edit was **higher than one extra click**.
   - type: callout
-    body: When design works, it disappears. The Dispatcher doesn't notice the city plan. They just find the number they were looking for.
+    body: The Dispatcher doesn't notice the city plan. They find the number they came for.
 ---

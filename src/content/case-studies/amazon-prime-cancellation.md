@@ -65,16 +65,16 @@ trailer:
     say: We were three people with five days. I co-led the heuristic audit, ran the error prediction, and built the redesign prototype.
   - label: What I did
     head: what I did
-    say: We pulled the flow apart with four methods, including eye-tracking. Then we rebuilt the path, not the look.
+    say: We pulled the flow apart with four methods, including eye-tracking. Then we rebuilt the path and left the visual style alone.
   - label: Result
     head: the result
-    say: Every participant cancelled faster. Time halved, taps went from eleven to five, and usability went from grade F to grade A, with five participants.
+    say: All five participants cancelled faster. Time halved, taps went from eleven to five, and usability went from grade F to grade A, with five participants.
 chapters:
 - id: glance
   nav: At a glance
   kicker: At a glance
-  title: 3 taps to join. 11 taps to leave. That gap is the whole story.
-  lede: 'Prime is one of the most-used subscriptions in India, and one of the hardest to walk away from. Over a week at IDC School of Design, IIT Bombay, our team pulled the mobile cancellation flow apart using four overlapping methods: task analysis, a heuristic audit, SHERPA error prediction, and Tobii eye-tracking. Then we rebuilt it.'
+  title: Joining Prime takes 3 taps, and leaving takes 11
+  lede: 'Prime is one of the most-used subscriptions in India, and one of the hardest to leave. Over a week at IDC School of Design, IIT Bombay, our team pulled the mobile cancellation flow apart using four overlapping methods: task analysis, a heuristic audit, SHERPA error prediction, and Tobii eye-tracking. Then we rebuilt it.'
   blocks:
   - type: cards
     items:
@@ -86,17 +86,17 @@ chapters:
       body: 'Pulled the mobile flow apart with **four methods**: task analysis, a heuristic audit, SHERPA error prediction and Tobii eye-tracking. Then rebuilt it on four principles.'
     - label: The result
       tone: green
-      body: '**Every participant cancelled faster** on the new flow. Time on task halved, ==taps dropped from 11 to 5==, and the usability score went from **grade F to grade A**.'
+      body: '**All five participants cancelled faster** on the new flow. Time on task halved, ==taps dropped from 11 to 5==, and the usability score went from **grade F to grade A**.'
 - id: framing
   nav: Framing
   kicker: The framing
-  title: What we were really looking at
+  title: What we were looking at
   lede: You sign up for Prime in **three taps**. ==Cancelling takes eleven==, if you find the right path on the first try.
   blocks:
   - type: text
     paras:
-    - The app doesn't even handle the final step itself. It **throws you out to a browser** without telling you it's about to.
-    - 'This isn''t a bug. There''s a name for it: **the roach motel**. Easy in, intentionally hard out. We weren''t satisfied with describing it though. We wanted to measure the friction, predict where people would trip, and show that ==a cleaner version of the flow doesn''t actually cost the business anything real==.'
+    - The app doesn't handle the final step itself. It **throws you out to a browser** without warning.
+    - 'Amazon built it this way on purpose. The pattern has a name: **the roach motel**, easy in and hard out. We wanted to go past describing it: measure the friction, predict where people would trip, and show that ==a cleaner flow costs the business nothing that matters==.'
     full: true
   - type: video
     label: The cancellation journey today, recorded on a phone
@@ -107,12 +107,11 @@ chapters:
   nav: Why it matters
   kicker: Why it matters
   title: A regulatory gap, and a research gap
-  lede: 'India''s DPDP Act, along with newer rules in Germany, France and the UK, is converging on a pretty simple idea: ==ending a subscription should be as easy as starting one==.'
+  lede: 'India''s DPDP Act, along with newer rules in Germany, France and the UK, is converging on a simple idea: ==ending a subscription should be as easy as starting one==.'
   blocks:
   - type: text
     paras:
-    - The existing literature on dark patterns tends to stay abstract, and most Prime audits we found focused on the desktop web. **Nobody had done a careful, step-by-step look at the mobile flow in India** specifically, which is where Prime's bundle (shipping plus content) bites hardest and where most of its users actually live.
-    - That's the gap we wanted to close.
+    - The literature on dark patterns tends to stay abstract, and most Prime audits we found covered the desktop web. **We found no careful, step-by-step study of the mobile flow in India**, where Prime's bundle (shipping plus content) bites hardest and where most of its users live. We set out to fill that gap.
     full: true
   - type: figs
     cols: 1
@@ -125,7 +124,7 @@ chapters:
   nav: Benchmark
   kicker: Benchmark
   title: How does Prime compare?
-  lede: We walked through cancellation on **five OTT apps** on mobile, just to make sure Prime wasn't reflecting an industry norm.
+  lede: We walked through cancellation on **five OTT apps** on mobile, to check whether Prime follows an industry norm.
   blocks:
   - type: table
     cols:
@@ -164,7 +163,7 @@ chapters:
   nav: Method
   kicker: Method
   title: Four lenses, stacked
-  lede: We picked four methods on purpose. **Any one of them has blind spots.** ==Layering them made the findings harder to dismiss.==
+  lede: We picked four methods because **each one has blind spots**. ==Layering them made the findings harder to dismiss.==
   blocks:
   - type: table
     cols:
@@ -187,8 +186,8 @@ chapters:
       caption: Hierarchical Task Analysis tree diagram
   - type: text
     paras:
-    - We tested with 5 users between 18 and 30. When we asked them upfront how easy they'd rate Prime cancellation, the average was about 6.4 out of 10. **Nobody called it easy.** Most assumed the option would live somewhere in Profile or Settings. **None of them were right.**
-    - 'We also ran a parallel survey with **58 respondents** in the same age range. The phrasing changed but the answer didn''t: ==too much hassle, so I just kept paying==.'
+    - We tested with 5 users between 18 and 30. When we asked them upfront how easy they'd rate Prime cancellation, the average was about 6.4 out of 10. **Nobody called it easy.** Most expected the option in Profile or Settings, and **all of them guessed wrong**.
+    - 'We also ran a parallel survey with **58 respondents** in the same age range. People phrased it differently but gave the same answer: ==too much hassle, so I kept paying==.'
     full: true
   - type: quotes
     items:
@@ -205,26 +204,26 @@ chapters:
     items:
     - title: 1. Buried entry point
       body:
-      - '**Cancel sits six taps deep. Sign-up takes one.** The Account screen also looks almost identical to Home, so there''s no signal you''ve changed context. A "Subscriptions" option sits there pretending to be the right path. It isn''t.'
+      - '**Cancel sits six taps deep. Sign-up takes one.** The Account screen also looks almost identical to Home, so there''s no signal you''ve changed context. A "Subscriptions" option sits there looking like the right path, and it leads nowhere useful.'
       tag: High severity
     - title: 2. Misleading "Manage or cancel" label
       body:
-      - It over-promises. The screen gives a renewal-notice toggle and a cancel link, then **silently bounces you out to a browser**. No warning. No auth continuity. No explanation of what cancelling will do.
+      - It over-promises. The screen gives a renewal-notice toggle and a cancel link, then **bounces you out to a browser without warning**. You lose your login on the way, and nothing explains what cancelling will do.
       tag: Moderate severity
     - title: 3. Guilt framing
       body:
-      - On the way to the exit, the app shows a screen called "benefits you enjoyed." **Loss aversion, deployed on purpose.** A few participants visibly stalled when they hit this screen.
+      - On the way to the exit, the app shows a screen called "benefits you enjoyed." **It uses loss aversion on purpose.** A few participants visibly stalled on this screen.
       tag: High severity
     - title: 4. Cancel hidden inside a collapsed row
       body:
-      - The actual cancel action is buried inside a dropdown labelled "Manage membership, cancel and more." **Wrong UI pattern for a destructive action.** Users read it as a settings toggle and scroll right past.
+      - The cancel action sits inside a dropdown labelled "Manage membership, cancel and more." **That's the wrong UI pattern for a destructive action.** Users read it as a settings toggle and scroll past.
       tag: High severity
     - title: 5. Unclear outcome
       body:
-      - The final confirmation **never says when access ends**, what you lose, or whether you can change your mind. You hit the last screen of an exhausting flow and now also have to guess what you just did.
+      - The final confirmation **never says when access ends**, what you lose, or whether you can change your mind. You reach the last screen of a tiring flow and still have to guess what you did.
       tag: Moderate severity
   - type: callout
-    body: SHERPA called every one of these failure points before we ran a single eye-tracking session. ==The heatmaps then confirmed them==, almost gaze for gaze.
+    body: SHERPA predicted all five failure points before we ran any eye-tracking sessions. ==The heatmaps then confirmed them==, almost gaze for gaze.
   - type: figs
     cols: 1
     items:
@@ -240,8 +239,8 @@ chapters:
 - id: redesign
   nav: Redesign
   kicker: Redesign
-  title: Four principles, not a re-skin
-  lede: We didn't redesign the look. ==We redesigned the path.==
+  title: Four principles for the path
+  lede: We left the visual style alone and ==redesigned the path==.
   blocks:
   - type: points
     cols: 2
@@ -264,7 +263,7 @@ chapters:
       foot: Fixes gap 5
   - type: text
     paras:
-    - 'We also added an optional, skippable exit-feedback prompt. It **never blocks the exit**, so it adds no friction, but it gives the business a real signal about why someone is leaving. The argument is straightforward: you don''t need dark patterns to learn why people churn. ==You just need to ask them after they''ve already left freely.=='
+    - 'We also added an optional, skippable exit-feedback prompt. It **never blocks the exit**, so it adds no friction, and it tells the business why someone is leaving. To learn why people churn, ==ask them after they''ve left freely==. Dark patterns don''t help.'
     full: true
   - type: video
     label: The redesigned flow, prototype walkthrough
@@ -301,7 +300,7 @@ chapters:
       - ·
   - type: text
     paras:
-    - '**Every single participant cancelled faster** on the new flow. Every one of them rated it significantly more usable. And ==none of them noticed the absence of the dark patterns== we''d pulled out.'
+    - '**All five participants cancelled faster** on the new flow and rated it far more usable. ==None of them missed the dark patterns== we''d pulled out.'
     full: true
   - type: figs
     cols: 1
@@ -322,18 +321,18 @@ chapters:
   - type: points
     cols: 2
     items:
-    - title: Most friction is order, not absence
+    - title: Most friction comes from order
       body:
-      - The screens were already there. They were just stacked in a way designed to confuse. **Labels and sequence did most of the damage.**
+      - The screens already existed, stacked in a way designed to confuse. **Labels and sequence did most of the damage.**
     - title: SHERPA earned its reputation
       body:
-      - Predicting failure modes on paper and then watching them play out frame by frame in eye-tracking was **the most validating moment of the project**.
-    - title: Users wanted honesty, not fewer screens
+      - We predicted failure modes on paper, then watched them play out frame by frame in eye-tracking. **That was the high point of the project for me.**
+    - title: Users wanted honesty
       body:
       - Nobody asked for a shorter flow. ==They asked for one that told them the truth.==
-    - title: Triangulation is the ethics argument
+    - title: Triangulation makes the ethics case
       body:
-      - For a finding like this, one method isn't enough. **Layering four** is what made the case impossible to wave away.
+      - One method can't carry a finding like this. **Layering four** made the case hard to wave away.
 - id: limitations
   nav: Limitations
   kicker: Limitations
@@ -342,8 +341,8 @@ chapters:
   blocks:
   - type: text
     paras:
-    - The lab setting meant no real billing was at stake, so we couldn't capture genuine cancellation regret. Mobile eye-tracking is also fussier to calibrate than desktop, and we lost some data to that.
-    - For next steps, I'd want to run the same protocol against Hotstar, SonyLIV and JioCinema for a proper cross-OTT benchmark, **A/B test the redesign in a live environment**, and find a way to actually quantify "dark-pattern intensity" so regulators have something to act on, not just describe.
+    - In the lab, no real billing was at stake, so we couldn't capture genuine cancellation regret. Mobile eye-tracking is also fussier to calibrate than desktop, and we lost some data to that.
+    - For next steps, I'd want to run the same protocol against Hotstar, SonyLIV and JioCinema for a proper cross-OTT benchmark, **A/B test the redesign in a live environment**, and find a way to quantify "dark-pattern intensity" so regulators can act on it.
     full: true
   skimNote: There is more detail here in Full.
 - id: why-it-travels
@@ -354,10 +353,10 @@ chapters:
   blocks:
   - type: text
     paras:
-    - Onboarding. Paywalls. Account deletion. Plan downgrades. **Anywhere a product makes leaving harder than arriving**, this stack will surface why and where, before a single redesign decision gets made.
+    - Use it on onboarding, paywalls, account deletion and plan downgrades. **Wherever a product makes leaving harder than arriving**, this stack shows why and where before you make any redesign decisions.
     full: true
   - type: callout
-    body: Dark patterns are a design choice. ==So is the alternative.==
+    body: Designers choose dark patterns, and ==designers can choose the honest flow instead==.
   - type: figs
     cols: 1
     items:

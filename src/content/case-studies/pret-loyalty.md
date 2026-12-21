@@ -17,10 +17,10 @@ keywords:
 - competitor analysis
 - mood board
 - secondary research
-description: Competitor and secondary research to shape a loyalty programme that fits how people in India actually pay and order.
+description: Competitor and secondary research to shape a loyalty programme that fits how people in India pay and order.
 kicker: User research · Loyalty
 title: Pret Loyalty Research
-subtitle: Competitor and secondary research to shape a loyalty programme that fits **how people in India actually pay and order**.
+subtitle: Competitor and secondary research to shape a loyalty programme that fits **how people in India pay and order**.
 readTime:
   skim: 2 min
   full: 3 min
@@ -84,28 +84,28 @@ chapters:
   nav: Overview
   kicker: ''
   title: Overview
-  lede: Pret A Manger partnered with Jio to grow their presence in India. This research project conducted in-depth competitor and secondary analysis to construct a robust loyalty structure **tailored to the expectations of Indian consumers**.
+  lede: Pret A Manger partnered with Jio to grow their presence in India. We ran competitor and secondary research to build a loyalty structure **that fits what Indian consumers expect**.
   blocks: []
 - id: approach
   nav: Approach
   kicker: ''
   title: Approach
-  lede: My team and I began by conducting user research for the Pret Loyalty program, starting with a **competitor analysis** that primarily involved secondary research.
+  lede: My team and I started the Pret Loyalty research with a **competitor analysis**, mostly from secondary sources.
   blocks:
   - type: text
     paras:
-    - From there, we initiated discussions and brainstorming sessions regarding the loyalty program, meticulously documenting all ideas and evaluating them individually. We also created an initial **mood board** to capture the visual and conceptual direction.
+    - From there, we ran brainstorming sessions on the loyalty program, wrote down each idea and evaluated them one by one. We also made an initial **mood board** for the visual and conceptual direction.
     full: true
   skimNote: There is more detail here in Full.
 - id: competitors
   nav: Competitors
   kicker: ''
   title: Competitor Analysis
-  lede: We conducted a competitor analysis that included brands like Domino's, McDonald's, Pizza Hut, Burger King, KFC, Starbucks, and Third Wave Coffee.
+  lede: Our competitor analysis covered Domino's, McDonald's, Pizza Hut, Burger King, KFC, Starbucks, and Third Wave Coffee.
   blocks:
   - type: text
     paras:
-    - Following this, we performed an **in-depth loyalty program analysis** for Nike, Domino's, Starbucks, Pret UK, and Third Wave Coffee to understand different approaches and features that could inform our strategy.
+    - Then we studied the **loyalty programs** of Nike, Domino's, Starbucks, Pret UK, and Third Wave Coffee in depth, to see which approaches and features could shape ours.
     full: true
   - type: figs
     cols: 1
@@ -127,11 +127,11 @@ chapters:
   nav: Benchmarking
   kicker: ''
   title: Initial Research and Benchmarking
-  lede: We recognized that ==a basic menu and payment system would not be sufficient== in this context.
+  lede: We saw early that ==a basic menu and payment system would not be enough== in India.
   blocks:
   - type: text
     paras:
-    - With India's highly efficient UPI system already in place, transitioning users to app-based payment presented a unique challenge, **it was essential to offer additional value**. We focused on Indian apps with integrated loyalty programs to understand how best to enhance Pret's offering.
+    - India already has UPI, and it works well. To move people to paying in an app, **Pret had to offer something more**. We studied Indian apps with built-in loyalty programs to see what Pret could add.
     full: true
   skimNote: There is more detail here in Full.
 - id: mood-board
@@ -145,7 +145,7 @@ chapters:
     items:
     - src: img/site/HIp7lDd3dMpVGRKvNNmEXW7eicg.webp
       alt: Snippets gathered to develop a color palette aligned with Pret's brand identity while appealing to the local market.
-      caption: Snippets gathered to develop a color palette aligned with Pret's brand identity while appealing to the local market.
+      caption: Snippets gathered to build a colour palette that fits Pret's brand and still feels local.
 - id: pain-points
   nav: Pain points
   kicker: ''
@@ -157,13 +157,13 @@ chapters:
     items:
     - title: Awareness Stage
       body:
-      - Difficulty in understanding the **value proposition** of the loyalty program.
-      - Lack of clear communication about how the loyalty program benefits them compared to competitors.
-      - Limited visibility of the loyalty program during initial brand exposure.
+      - People struggle to see the **value** of the loyalty program.
+      - Nothing clearly tells them how it beats competitors' programs.
+      - They barely see the program when they first meet the brand.
     - title: Consideration Stage
       body:
-      - Uncertainty about how to sign up for the loyalty program or the value they would get from joining.
-      - Confusion regarding the terms and conditions of **earning and redeeming points**.
+      - They aren't sure how to sign up or what they'd get from joining.
+      - The terms for **earning and redeeming points** confuse them.
 - id: artefacts
   nav: Artefacts
   kicker: ''
@@ -193,7 +193,7 @@ chapters:
   blocks:
   - type: text
     paras:
-    - Proposed simplified point conversions (e.g., ==1 Rupee = 1 Point==) and **instant rewards for the first purchase** to drive conversion-rate optimization.
+    - We proposed simple point conversions (e.g., ==1 Rupee = 1 Point==) and **an instant reward on the first purchase** to get more people to join.
     full: true
   - type: figs
     cols: 1

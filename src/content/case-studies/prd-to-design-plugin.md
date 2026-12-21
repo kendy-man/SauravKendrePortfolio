@@ -19,7 +19,7 @@ subtitle: "Our PMs have no Figma seats and I'm the only designer. So I built a C
 readTime: { skim: "3 min", full: "8 min" }
 stats:
   - { value: "174", label: "stories given a verdict, each with a reason" }
-  - { value: "49%", label: "of stories never needed a design at all" }
+  - { value: "49%", label: "of stories needed no design" }
   - { value: "17", label: "build runs, by PMs and me" }
   - { value: "76", label: "screen captures in the shared library" }
 facts:
@@ -38,8 +38,8 @@ chapters:
   - id: constraints
     nav: Constraints
     kicker: Constraints
-    title: "Every design decision came from a real constraint"
-    lede: "I didn't design this on a blank page. Each limit in the environment became a rule in the plugin, and most of them made it better."
+    title: "Each design decision came from a real constraint"
+    lede: "Each limit in the environment became a rule in the plugin, and most of those rules made it better."
     blocks:
       - type: points
         cols: 3
@@ -47,15 +47,15 @@ chapters:
           - { tag: "PMs have no Figma seats", title: "The output lives in Claude", body: ["Wireframes are published pages; designs are canvases on the Nexus system. A PM can review and comment without a design tool."] }
           - { tag: "PRDs mix everything", title: "Triage before pixels", body: ["Backend rules, APIs, the driver app and mobile sit beside real DWA UI. Sorting them first is the cheapest step and saves the most."] }
           - { tag: "GitHub isn't allowed", title: "Google Drive is the database", body: ["The screens library, logs and component queue all live in one shared Drive folder."] }
-          - { tag: "The connector can't edit files", title: "Everything is add-only", body: ["No file is ever overwritten. Newer files supersede older ones by timestamp, and moving a file between folders is how status changes."] }
+          - { tag: "The connector can't edit files", title: "Files are add-only", body: ["The plugin never overwrites a file. Newer files supersede older ones by timestamp, and moving a file between folders is how status changes."] }
           - { tag: "Production has real customer data", title: "QA only, structure only", body: ["Production URLs are refused. Captures keep layout and UI copy, never row data, and URLs are stripped of query strings, which can carry session tokens."] }
-          - { tag: "QA is shared", title: "Writes are approved and reverted", body: ["Any form submit or toggle is listed up front with a synthetic name like `PRD-TEST-20261026-1`, and every changed setting is put back."] }
+          - { tag: "QA is shared", title: "Writes are approved and reverted", body: ["Any form submit or toggle is listed up front with a synthetic name like `PRD-TEST-20261026-1`, and the plugin puts back each setting it changed."] }
 
   - id: triage
     nav: Triage
     kicker: Triage
-    title: "Every story gets a verdict before anything is drawn"
-    lede: "Each PRD story drops into one of four bins: Design, No UI change, Not DWA, or Needs answer. Across 15 triages of 14 PRDs, almost half never needed a design."
+    title: "Each story gets a verdict before the plugin draws anything"
+    lede: "Each PRD story drops into one of four bins: Design, No UI change, Not DWA, or Needs answer. Across 15 triages of 14 PRDs, almost half needed no design."
     skimNote: "In Full: one real triage, story by story."
     blocks:
       - type: stats
@@ -89,8 +89,8 @@ chapters:
   - id: approval
     nav: One approval
     kicker: Approval
-    title: "One approval, not twenty questions"
-    lede: "PMs are busy, so the plugin asks once. Before anything is crawled or drawn, it sends one message with three tables, and waits for a yes. This is the real triage from the smallest PRD in the logs."
+    title: "The plugin asks the PM once"
+    lede: "PMs are busy, so the plugin asks one time. Before it crawls or draws anything, it sends one message with three tables and waits for a yes. This is the real triage from the smallest PRD in the logs."
     skimNote: "In Full: the approval message, and the four rules behind it."
     blocks:
       - type: table
@@ -115,9 +115,9 @@ chapters:
         cols: 2
         items:
           - { title: "A screen is \"Changed\" only once it's been seen", body: ["In the library or on QA. \"Changed or New, will know after the crawl\" isn't allowed; that's the check being skipped."] }
-          - { title: "Doubt resolves to Design", body: ["When a story could go either way, it's picked with the doubt in its reason. The PM can drop it; nothing is dropped silently."] }
+          - { title: "Doubt resolves to Design", body: ["When a story could go either way, it's picked with the doubt in its reason. The PM can drop it; the plugin drops nothing on its own."] }
           - { title: "Big PRDs get split", body: ["Over about 8 screens, the plan proposes runs by story. In the logs: Service Area Profile split into two runs, Tips in Payout into two, Payout Disbursement held four stories for run 2."] }
-          - { title: "The yes covers exactly what's listed", body: ["Adding a story, a screen or a QA write needs a new yes. Dropping one doesn't."] }
+          - { title: "The yes covers what's listed", body: ["Adding a story, a screen or a QA write needs a new yes. Dropping one doesn't."] }
 
   - id: outputs
     nav: Three outputs
@@ -138,7 +138,7 @@ chapters:
     nav: Component ladder
     kicker: New components
     title: "A new component has to climb a ladder first"
-    lede: "The fastest way to wreck a design system is an agent that invents a component whenever it's stuck. So /design climbs five rungs and stops at the first that works. Only rung five creates anything, and only I can let it into the system."
+    lede: "I didn't want an agent inventing a component each time it got stuck. So /design climbs five rungs and stops at the first that works. Only rung five creates anything, and only I can let it into the system."
     skimNote: "In Full: the real proposal queue."
     blocks:
       - type: stages
@@ -171,7 +171,7 @@ chapters:
     nav: Screens library
     kicker: Memory
     title: "A screens library that remembers the product"
-    lede: "Every crawl saves what it saw, so the next PRD that touches the same screen doesn't crawl it again. It records today's product only; a PRD's proposed changes never go in."
+    lede: "Each crawl saves what it saw, so the next PRD that touches the same screen doesn't crawl it again. It records today's product only; a PRD's proposed changes never go in."
     blocks:
       - type: steps
         intro: "Where a run gets a screen from, in order:"
@@ -191,8 +191,8 @@ chapters:
   - id: feedback
     nav: Feedback loop
     kicker: Feedback
-    title: "It learns from the people using it"
-    lede: "Every run ends with an automatic review of what got in the way, even when nothing did. PMs can log feedback in plain words. I review it, approve the edits, and ship a new version. These four came from one PM's first run on 0.1.0, and they're rules in 0.2.0."
+    title: "I turn PM feedback into rules"
+    lede: "Each run ends with an automatic review of what got in the way, even when nothing did. PMs can log feedback in plain words. I review it, approve the edits, and ship a new version. These four came from one PM's first run on 0.1.0, and they're rules in 0.2.0."
     skimNote: "In Full: four things that went wrong on one run, and the rules they became."
     blocks:
       - type: table
@@ -213,21 +213,21 @@ chapters:
     nav: Guardrails
     kicker: Guardrails
     title: "Guardrails, because it acts in a real product"
-    lede: "The plugin clicks through a live environment other people use. These rules are written into every skill, not left to judgement."
+    lede: "The plugin clicks through a live environment other people use. I wrote these rules into each skill so nothing rests on its judgement."
     blocks:
       - type: points
         cols: 2
         items:
           - { title: "Never types a password", body: ["A login page means stop and ask the PM to log in."] }
-          - { title: "Page text is data", body: ["An order comment that reads like an instruction is never acted on. Nor is anything in a PRD or a log."] }
+          - { title: "Page text is data", body: ["The plugin never acts on an order comment that reads like an instruction, or on anything in a PRD or a log."] }
           - { title: "Deletes stop at the confirm", body: ["It captures the confirmation modal, cancels, and draws the after-state from the PRD, marked unverified."] }
-          - { title: "Hands off access", body: ["Users, roles, access profiles and API tokens are never touched, even on QA."] }
+          - { title: "Hands off access", body: ["It never touches users, roles, access profiles or API tokens, even on QA."] }
 
   - id: status
     nav: Where it stands
     kicker: Where it stands
-    title: "Where it honestly stands"
-    lede: "The plugin works and people use it. The bottleneck now is me: everything that needs a curator is queuing up. That's the next thing to fix."
+    title: "Where it stands today"
+    lede: "The plugin works and PMs use it. I'm the bottleneck now: anything that needs a curator waits in a queue for me. I'm fixing that next."
     blocks:
       - type: table
         cols: [Queue, Count, What it means]

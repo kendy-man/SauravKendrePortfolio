@@ -20,10 +20,10 @@ keywords:
 - attendee
 - retention
 - csat
-description: Reimagining Jio's virtual events platform end to end. Taking a boilerplate meeting tool and turning it into something organisers, speakers, and attendees actually enjoy using.
+description: A redesign of Jio's virtual events platform, end to end. We took a boilerplate meeting tool and made it into an events product that organisers, speakers, and attendees enjoy using.
 kicker: Product design · Enterprise SaaS
 title: JioEvents Revamp
-subtitle: Reimagining Jio's virtual events platform **end to end**. Taking a boilerplate meeting tool and turning it into ==something organisers, speakers, and attendees actually enjoy using==.
+subtitle: A redesign of Jio's virtual events platform, **end to end**. We took a boilerplate meeting tool and made it into ==an events product that organisers, speakers, and attendees enjoy using==.
 readTime:
   skim: 7 min
   full: 8 min
@@ -66,7 +66,7 @@ trailer:
     say: I led the design, with four designers, for twelve weeks, from research to evaluation.
   - label: What I did
     head: what I did
-    say: We ran research and a competitor sweep across a hundred and twenty-five parameters, then rebuilt the information architecture and every journey, for organisers and attendees.
+    say: We ran research and a competitor sweep across a hundred and twenty-five parameters, then rebuilt the information architecture and the organiser and attendee journeys.
   - label: Result
     head: the result
     say: Six months after launch, organiser retention more than doubled, events grew by almost half, and a first event went live in under a day.
@@ -75,7 +75,7 @@ chapters:
   nav: At a glance
   kicker: At a glance
   title: The short version
-  lede: Organiser retention more than doubled. Event creation grew by almost half. The time it took a first-time organiser to publish an event dropped from over two days to under one. Both organisers and attendees rated the new experience noticeably higher.
+  lede: Organiser retention more than doubled, and event creation grew by almost half. A first-time organiser now publishes an event in under a day, down from over two. Organiser CSAT rose 24 points and attendee CSAT rose 14.
   blocks:
   - type: cards
     items:
@@ -92,11 +92,11 @@ chapters:
   nav: Overview
   kicker: Overview
   title: The project and my role
-  lede: JioEvents is the virtual-events extension of JioMeet, Jio's meeting platform. Every month it serves **1300+ active organisers** and roughly 1.5 to 2 lakh attendees, adding up to **about 4 million cumulative attendee minutes**.
+  lede: JioEvents is the virtual-events extension of JioMeet, Jio's meeting platform. Each month it serves **1300+ active organisers** and roughly 1.5 to 2 lakh attendees, adding up to **about 4 million cumulative attendee minutes**.
   blocks:
   - type: text
     paras:
-    - It started life as a webinar mode bolted onto the meeting tool. That worked to get things off the ground, but it also meant the product looked and felt like a meeting room with an audience, not an event. **Organisers were leaving after their first event.** Attendees showed up, sat through, and left. ==Nobody hated it. Nobody loved it.==
+    - It started life as a webinar mode bolted onto the meeting tool. That got it off the ground, but the product looked and felt like a meeting room with an audience. **Organisers were leaving after their first event.** Attendees showed up, sat through, and left. ==People tolerated it, and nobody came back for more.==
     - I led the redesign as **Product Design Lead, running a team of four designers**. Beyond leading the team, I owned research direction, solution definition, and **hands-on UI execution across most of the modules**. I also stayed close to engineering and PM through the build so that what shipped matched what we designed.
     full: true
   - type: figs
@@ -114,7 +114,7 @@ chapters:
   blocks:
   - type: text
     paras:
-    - Each stage had **a concrete output that fed the next one**, so we were never debating in the abstract.
+    - Each stage had **a concrete output that fed the next one**, so we debated real artefacts.
     full: true
   - type: figs
     cols: 1
@@ -127,11 +127,11 @@ chapters:
   nav: Research
   kicker: Research & analysis
   title: What worked, what hurt, and what the market was doing
-  lede: '**Three tracks running in parallel.** Stakeholder sessions to figure out what people genuinely liked about the current product (==so we didn''t accidentally break it==).'
+  lede: '**We ran three tracks in parallel.** First, stakeholder sessions to find what people liked about the current product, ==so we didn''t break it by accident==.'
   blocks:
   - type: text
     paras:
-    - User interviews and **CSM tracker data** to surface where organisers and attendees were actually stuck. And a **125+ parameter sweep** across Airmeet, Hopin, Hubilo, and BigMarker to see where the market was going.
+    - Second, user interviews and **CSM tracker data** to find where organisers and attendees got stuck. Third, a **125+ parameter sweep** across Airmeet, Hopin, Hubilo, and BigMarker to see where the market was going.
     full: true
   - type: figs
     cols: 1
@@ -150,11 +150,11 @@ chapters:
   nav: Personas
   kicker: Personas & requirements
   title: Three users, one platform
-  lede: Whatever we built had to work equally well for **the organiser setting up an event**, **the speaker delivering it**, and **the attendee sitting through it**.
+  lede: Whatever we built had to work as well for **the organiser setting up an event**, **the speaker delivering it**, and **the attendee sitting through it**.
   blocks:
   - type: text
     paras:
-    - Insights from interviews, personas, journey maps, and an audit of the old UI eventually mapped onto a shared set of requirements for each of them.
+    - We mapped insights from interviews, personas, journey maps, and an audit of the old UI onto a shared set of requirements for each of them.
     full: true
   - type: figs
     cols: 1
@@ -170,11 +170,11 @@ chapters:
   nav: Dashboard
   kicker: Organiser journey
   title: Shristy at the dashboard
-  lede: 'The old dashboard basically offered **two verbs**: start an event, or download a report. Everything else took a click or three to find.'
+  lede: 'The old dashboard offered **two verbs**: start an event, or download a report. Everything else took a click or three to find.'
   blocks:
   - type: text
     paras:
-    - The new home surfaces upcoming events, cross-event analytics, and a quick create action right on the first screen. ==Same organiser, a lot less hunting.==
+    - The new home shows upcoming events, cross-event analytics, and a quick create action on the first screen, ==so the organiser hunts a lot less==.
     full: true
   - type: figs
     cols: 1
@@ -205,7 +205,7 @@ chapters:
   nav: Event creation
   kicker: Organiser journey
   title: Event creation, first impressions
-  lede: The old create-event modal was one cramped form and a slightly sad photo. The new flow splits it into **basic and additional information**, adds **visual category chips**, and treats event creation as a moment worth spending a bit of design on.
+  lede: The old create-event modal was one cramped form and a slightly sad photo. The new flow splits it into **basic and additional information**, adds **visual category chips**, and gives event creation the design attention a first impression needs.
   blocks:
   - type: figs
     cols: 1
@@ -220,11 +220,11 @@ chapters:
   nav: Setup
   kicker: Organiser journey
   title: Setup and customisation, organising the chaos
-  lede: ==Setup was where organisers dropped off.== Too many settings, no grouping, no sense of what belonged with what.
+  lede: ==Organisers dropped off at setup.== It had too many settings, no grouping, and no sense of what belonged with what.
   blocks:
   - type: text
     paras:
-    - I laid out every card the platform exposed, sorted them into **four buckets** (Event and Team, Setup, Customise, Content), and **rebuilt the information architecture** around those groups.
+    - I laid out all the cards the platform exposed, sorted them into **four buckets** (Event and Team, Setup, Customise, Content), and **rebuilt the information architecture** around those groups.
     full: true
   - type: figs
     cols: 1
@@ -258,7 +258,7 @@ chapters:
   blocks:
   - type: text
     paras:
-    - The new live controls surface **the fast actions right where the hand goes**, and keep the rest tucked away until you ask for them.
+    - The new live controls put **the fast actions where the hand goes**, and keep the rest tucked away until you ask for them.
     full: true
   - type: figs
     cols: 1
@@ -286,11 +286,11 @@ chapters:
   nav: Post-event
   kicker: Organiser journey
   title: Post-event, closing the loop
-  lede: 'The old flow ended with a "download reports" button and **a folder full of PDFs**. The new post-event surface ==tells a story instead==: a summary, an engagement timeline, video snippets, and shareable takeaways.'
+  lede: 'The old flow ended with a "download reports" button and **a folder full of PDFs**. The new post-event page ==walks the organiser through what happened==: a summary, an engagement timeline, video snippets, and shareable takeaways.'
   blocks:
   - type: text
     paras:
-    - '**Designed to be read, not filed.**'
+    - '**We designed it for organisers to read and share.**'
     full: true
   - type: figs
     cols: 1
@@ -306,11 +306,11 @@ chapters:
   nav: Attendee
   kicker: Attendee journey
   title: 'Sohan: arrive, join, engage, connect'
-  lede: Attendees don't sign up for logistics. ==They sign up for the event.==
+  lede: Attendees ==sign up for the event==, so the flow gets them there fast.
   blocks:
   - type: text
     paras:
-    - The new attendee flow leads with a branded landing page, opens straight into the main stage, and layers in networking, contests, and booths **without ever getting in the way** of what people came for.
+    - The new attendee flow leads with a branded landing page, opens straight into the main stage, and layers in networking, contests, and booths **without getting in the way** of what people came for.
     full: true
   - type: figs
     cols: 1
@@ -353,12 +353,12 @@ chapters:
   nav: Results
   kicker: Did it work?
   title: Measuring against the old product
-  lede: To know whether the redesign actually moved the needle, we set up **a clean before and after**.
+  lede: To see whether the redesign worked, we set up **a clean before and after**.
   blocks:
   - type: text
     paras:
-    - '**Six months of pre-launch analytics, then six months of post-launch analytics**, for the same set of metrics. Alongside that, user observations and interviews gave us the qualitative side of the story.'
-    - 'The metrics we cared about were the ones **tied to the pain we''d heard in research**: organiser retention, number of events created, time to publish the first event, CSAT for both sides, and how much attendees were actually clicking during a live event.'
+    - '**Six months of pre-launch analytics, then six months of post-launch analytics**, for the same set of metrics. Alongside that, we ran user observations and interviews for the qualitative side.'
+    - 'The metrics we cared about were the ones **tied to the pain we''d heard in research**: organiser retention, number of events created, time to publish the first event, CSAT for both sides, and how much attendees clicked during a live event.'
     full: true
   - type: metrics
     items:
@@ -397,7 +397,7 @@ chapters:
   nav: Reflection
   kicker: Reflection
   title: What I'm taking with me
-  lede: A revamp of this size only lands with **tight planning**, **honest conversations with stakeholders**, and **a team that trusts each other** enough to execute in parallel.
+  lede: A revamp of this size needs **tight planning**, **honest conversations with stakeholders**, and **a team that trusts each other** enough to work in parallel.
   blocks:
   - type: text
     paras:
@@ -408,10 +408,10 @@ chapters:
     items:
     - title: Planning and execution
       body:
-      - A 12-week plan sounds like a lot of scaffolding until you're in week four and everyone knows what "done" means for the current stage. **Time spent up front kept us out of loops later.**
+      - A 12-week plan sounds like a lot of scaffolding until week four, when everyone knows what "done" means for the current stage. **Time spent up front kept us out of loops later.**
     - title: Stakeholder collaboration
       body:
-      - Product, engineering, CSM, and business each had their own version of what "better" meant. Getting to a shared version took **real conversations, not just kickoff decks**.
+      - Product, engineering, CSM, and business each had their own version of what "better" meant. Getting to a shared version took **real conversations beyond the kickoff deck**.
     - title: Team co-ordination
       body:
       - Four designers moving in parallel needed clear ownership, **one source of truth for the design system**, and short daily loops so we caught drift before it compounded.
